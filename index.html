@@ -261,12 +261,16 @@ h1 b{font-weight:600}
   <form class="porta-caixa" id="porta-form" novalidate>
     <svg width="44" height="44" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.5" fill="none" stroke="#f2f5f9" stroke-width=".8"/><path d="M1.5 9a7.5 7.5 0 0 1 15 0" fill="none" stroke="#ffb15c" stroke-width="1.1"/></svg>
     <h2 id="porta-titulo">Seu <b>segundo</b> cérebro</h2>
-    <p>Manual by NASCO. Deixe o seu e-mail para abrir o manual e baixar o kit.</p>
+    <p>Manual by NASCO. Deixe seus dados para abrir o manual e baixar o kit.</p>
+    <label for="porta-nome">Seu nome</label>
+    <input id="porta-nome" name="nome" type="text" autocomplete="name" placeholder="Como você se chama" required>
     <label for="porta-email">Seu e-mail</label>
     <input id="porta-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="voce@exemplo.com" required>
+    <label for="porta-telefone">Seu WhatsApp</label>
+    <input id="porta-telefone" name="telefone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(73) 99999-9999" required>
     <p class="porta-erro" id="porta-erro" role="alert"></p>
     <button type="submit">Abrir o manual</button>
-    <small>Usado só para avisar de novas versões do manual. Nada de spam.</small>
+    <small>Usado para avisar de novas versões do manual e novidades do NASCO. Nada de spam.</small>
   </form>
 </div>
 <style>
@@ -277,7 +281,7 @@ h1 b{font-weight:600}
 .porta-caixa h2{font:200 48px/1 var(--display);letter-spacing:-.045em}
 .porta-caixa h2 b{font-weight:600}
 .porta-caixa p{color:#c8d1dc;font-size:16px}
-.porta-caixa label{text-align:left;font:500 13px var(--display);color:var(--texto-2);margin-top:10px}
+.porta-caixa label{text-align:left;font:500 13px var(--display);color:var(--texto-2);margin-top:6px}
 .porta-caixa input{font:17px var(--texto-fonte);color:var(--texto);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:14px 16px}
 .porta-caixa input:focus{outline:2px solid #ffb15c;outline-offset:2px}
 .porta-caixa button{font:600 16px var(--display);background:var(--texto);color:#04060a;border:0;border-radius:999px;padding:15px 20px;cursor:pointer}
@@ -293,15 +297,17 @@ body.travado{overflow:hidden}
   function abrir(){porta.remove();document.body.classList.remove('travado')}
   if(liberado()){abrir();return}
   document.body.classList.add('travado');
-  var form=document.getElementById('porta-form'),campo=document.getElementById('porta-email'),erro=document.getElementById('porta-erro');
-  setTimeout(function(){campo.focus()},50);
+  var form=document.getElementById('porta-form'),campoNome=document.getElementById('porta-nome'),campo=document.getElementById('porta-email'),campoTelefone=document.getElementById('porta-telefone'),erro=document.getElementById('porta-erro');
+  setTimeout(function(){campoNome.focus()},50);
   form.addEventListener('submit',function(ev){
     ev.preventDefault();
-    var email=campo.value.trim();
+    var nome=campoNome.value.trim(),email=campo.value.trim(),telefone=campoTelefone.value.trim(),digitos=telefone.replace(/\D/g,'');
+    if(nome.length<2){erro.textContent='Escreva o seu nome.';campoNome.focus();return}
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){erro.textContent='Confira o e-mail: falta o @ ou o final (ex: .com).';campo.focus();return}
+    if(digitos.length<10||digitos.length>13){erro.textContent='Confira o telefone: coloque o DDD e o número (ex: 73 99999-9999).';campoTelefone.focus();return}
     erro.textContent='';
     var botao=form.querySelector('button');botao.disabled=true;botao.textContent='Abrindo...';
-    var dados=new URLSearchParams();dados.append('email',email);dados.append('versao','so-email');
+    var dados=new URLSearchParams();dados.append('nome',nome);dados.append('email',email);dados.append('telefone',telefone);dados.append('versao','so-email');
     var fim=function(){try{localStorage.setItem('manual-liberado','sim')}catch(e){}abrir()};
     var url='https://script.google.com/macros/s/AKfycbytjR27q9jtmfLHECIRRQaqcmpAAkfZlaMkGOJyUjbojGHH4K7prHAGdu_1hJsfO3_S/exec',feito=false;
     var sair=function(){if(!feito){feito=true;fim()}};
