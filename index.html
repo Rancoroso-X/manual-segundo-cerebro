@@ -303,8 +303,11 @@ body.travado{overflow:hidden}
     var botao=form.querySelector('button');botao.disabled=true;botao.textContent='Abrindo...';
     var dados=new URLSearchParams();dados.append('email',email);dados.append('versao','so-email');
     var fim=function(){try{localStorage.setItem('manual-liberado','sim')}catch(e){}abrir()};
-    fetch('https://script.google.com/macros/s/AKfycbytjR27q9jtmfLHECIRRQaqcmpAAkfZlaMkGOJyUjbojGHH4K7prHAGdu_1hJsfO3_S/exec',{method:'POST',mode:'no-cors',body:dados}).then(fim,fim);
-    setTimeout(fim,4000);
+    var url='https://script.google.com/macros/s/AKfycbytjR27q9jtmfLHECIRRQaqcmpAAkfZlaMkGOJyUjbojGHH4K7prHAGdu_1hJsfO3_S/exec',feito=false;
+    var sair=function(){if(!feito){feito=true;fim()}};
+    var reserva=function(){fetch(url,{method:'POST',mode:'no-cors',body:dados}).then(sair,sair)};
+    fetch(url,{method:'POST',body:dados}).then(function(r){return r.text()}).then(function(txt){if(txt.trim()==='ok')sair();else reserva()},reserva);
+    setTimeout(sair,8000);
   });
 })();
 </script>
