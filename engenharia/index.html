@@ -1,0 +1,1202 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manual Segundo Cérebro · Engenharia e Arquitetura · by NASCO</title>
+<meta name="description" content="Do zero ao seu segundo cérebro de obra e projeto: o que é IA, como o Claude trabalha nas suas pastas, responsabilidade técnica e o kit para engenheiros e arquitetos.">
+<meta name="theme-color" content="#0b0a09">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0a09'/%3E%3Cpath d='M8 26V9M14 26V9M20 26V9M26 26V9' stroke='%23e3c89a' stroke-width='2.4'/%3E%3Cpath d='M5 28h24' stroke='%23f3efe8' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Inter Tight";src:url(assets/fonts/inter-tight-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url(assets/fonts/inter-tight-latin-ext.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-024F}
+:root{
+  --display:"SF Pro Display",-apple-system,BlinkMacSystemFont,"Inter Tight",sans-serif;
+  --texto-fonte:"SF Pro Text",-apple-system,BlinkMacSystemFont,"Inter Tight",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --vazio:#0b0a09; --texto:#f3efe8; --texto-2:#aaa398; --linha:rgba(240,228,210,.15);
+  --areia:#e3c89a; --pedra:#cfc6b6; --tijolo:#e8896b; --aco:#a9bfd0; --cobre:#dba36c; --luz:#f2c46d; --cal:#ece6da;
+  --cor:var(--areia);
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--vazio);scroll-behavior:smooth;scroll-padding-top:70px}
+body{color:var(--texto);font:17px/1.62 var(--texto-fonte);background:var(--vazio);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
+::selection{background:var(--cor);color:#0b0a09}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--cor);outline-offset:3px;border-radius:6px}
+code{font:.92em var(--mono);background:rgba(255,245,230,.07);padding:1px 6px;border-radius:5px}
+html{scrollbar-color:#3a352f var(--vazio)}
+.pular{position:absolute;left:-999px;top:8px;background:var(--texto);color:#0b0a09;padding:8px 14px;border-radius:8px;z-index:20}
+.pular:focus{left:16px}
+.cenas-guardadas{position:absolute;width:0;height:0;overflow:hidden}
+
+/* topo */
+.topo{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;gap:20px;padding:14px 36px;background:linear-gradient(#0b0a09e8,#0b0a0900)}
+.marca{font:600 14px var(--display);letter-spacing:-.01em;display:flex;align-items:center;gap:10px;text-decoration:none}
+.trilho-partes{display:flex;gap:4px;margin-left:auto;align-items:center}
+.trilho-partes a{width:24px;height:14px;display:flex;align-items:center}
+.trilho-partes a::before{content:"";width:100%;height:3px;border-radius:2px;background:var(--c);opacity:.35;transition:opacity .3s,height .3s}
+.trilho-partes a[aria-current]::before{opacity:1;height:4px}
+.trilho-partes span{font:500 12px var(--mono);color:var(--texto-2);margin-left:10px;min-width:52px}
+.seletor{display:flex;gap:2px;padding:3px;border-radius:999px;border:1px solid var(--linha);background:rgba(11,10,9,.6);backdrop-filter:blur(10px)}
+.seletor button{font:500 13px var(--display);color:var(--texto-2);background:none;border:0;padding:6px 12px;border-radius:999px;cursor:pointer}
+.seletor button[aria-pressed=true]{background:var(--texto);color:#0b0a09}
+
+/* conteúdo por programa */
+body[data-programa=vscode] [data-prog]:not([data-prog~=vscode]),body[data-programa=app] [data-prog]:not([data-prog~=app]){display:none!important}
+
+/* cenas de luz e sombra */
+.cena{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+
+/* abertura */
+.abertura{position:relative;min-height:100vh;display:grid;place-items:start center;overflow:hidden;text-align:center;padding:124px 24px 34vh}
+.abertura .cena{transform:translate3d(0,calc(var(--rolar)*.18),0) scale(1.06);filter:brightness(.58) contrast(1.08)}
+.abertura::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(70% 55% at 50% 22%,rgba(11,10,9,.82),rgba(11,10,9,.25) 70%,transparent),linear-gradient(transparent 70%,var(--vazio))}
+.abertura .dentro{position:relative;z-index:2;max-width:1000px}
+h1{font:200 clamp(54px,9vw,138px)/.9 var(--display);letter-spacing:-.05em}
+h1 b{font-weight:600}
+.assina{font:500 13px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--areia);margin-top:20px}
+.abre{max-width:54ch;margin:22px auto 0;color:#d9d2c6;font-size:19px}.abre-curta{display:none}
+.botoes{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+.acao{display:inline-flex;align-items:center;gap:14px;padding:8px 8px 8px 22px;border-radius:999px;border:1px solid var(--linha);background:rgba(255,248,236,.06);backdrop-filter:blur(10px);font:500 15px var(--display);text-decoration:none;transition:background .25s}
+.acao:hover{background:rgba(255,248,236,.12)}
+.acao b{width:36px;height:36px;border-radius:50%;background:var(--texto);display:grid;place-items:center}
+.acao.clara{background:var(--texto);color:#0b0a09;padding:8px 22px;min-height:52px}
+.nota{position:absolute;z-index:3;display:flex;gap:12px;font-size:14px;color:#c9c1b4;max-width:230px;text-align:left}
+.nota i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--areia);box-shadow:0 0 0 5px rgba(227,200,154,.14);margin-top:4px}
+.nota strong{display:block;color:var(--texto);font:600 15px var(--display)}
+.nota.dir{left:6%;top:34%}.nota.esq{left:6%;top:58%}
+
+/* capas */
+.capas{max-width:1240px;margin:0 auto;padding:40px 36px 110px}
+.titulo-secao{font:300 clamp(32px,3.6vw,48px)/1.05 var(--display);letter-spacing:-.035em;text-align:center}
+.titulo-secao span{color:var(--texto-2)}
+.grade-capas{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+.capa{position:relative;aspect-ratio:3/4;border-radius:18px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;border:1px solid var(--linha);isolation:isolate;transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.capa:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--c) 60%,transparent)}
+.capa .cena{z-index:-2;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.capa:hover .cena{transform:scale(1.05)}
+.capa::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 30%,rgba(11,10,9,.72) 58%,rgba(11,10,9,.95) 80%)}
+.capa small{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+.capa strong{font:600 22px/1.1 var(--display);letter-spacing:-.02em;margin-top:6px}
+.capa span{font-size:14px;color:#d2cabd;margin-top:4px}
+.capa:not(.kit) strong{min-height:2lh;display:flex;align-items:flex-end}
+.capa:not(.kit) span{min-height:2lh}
+.capa.kit{background:radial-gradient(80% 60% at 50% 20%,#f2c46d30,transparent 70%),#14110e;justify-content:center;text-align:center;align-items:center;gap:6px}
+.capa.kit::before{display:none}
+
+/* abertura de parte */
+.cena-parte{position:relative;height:76vh;min-height:520px;overflow:hidden;display:flex;align-items:flex-end}
+.cena-parte .cena{transform:translate3d(0,var(--foto-y,0px),0) scale(1.14);will-change:transform;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 66%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 66%,transparent)}
+.cena-parte::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 46%,rgba(11,10,9,.82) 86%),radial-gradient(60% 50% at 30% 80%,color-mix(in srgb,var(--cor) 18%,transparent),transparent 70%)}
+.cena-parte .titulo{position:relative;z-index:2;max-width:1240px;width:100%;margin:0 auto;padding:0 36px 9vh;text-shadow:0 2px 30px rgba(11,10,9,.9);transform:translate3d(0,var(--titulo-y,0px),0)}
+.rotulo{display:flex;align-items:center;gap:12px;font:500 13px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--cor)}
+.rotulo::before{content:"";width:44px;height:1px;background:var(--cor)}
+.cena-parte .rotulo{background:rgba(14,12,10,.86);padding:4px 8px;border-radius:6px;width:fit-content;text-shadow:none}
+.cena-parte h2{font:200 clamp(48px,7.4vw,112px)/.92 var(--display);letter-spacing:-.05em;margin-top:18px;max-width:13ch}
+.cena-parte h2 b{font-weight:600}
+.cena-parte .resumo{max-width:50ch;margin-top:18px;color:#e0d9cd;font-size:18px}
+
+/* slides: luz rasante entrando pela quina, sombra no resto */
+.parte{position:relative;padding:0 36px 110px}
+.slide{position:relative;max-width:1240px;margin:0 auto 24px;border-radius:22px;overflow:hidden;border:1px solid var(--linha);background:linear-gradient(var(--angulo,104deg),transparent 0 var(--corte,61%),rgba(0,0,0,.34) var(--corte,61%) 100%),radial-gradient(70% 90% at 0% 0%,color-mix(in srgb,var(--cor) 11%,transparent),transparent 65%),linear-gradient(160deg,#17140f,#0d0b0a 70%)}
+.parte .slide:nth-of-type(2n){--corte:47%;--angulo:98deg}.parte .slide:nth-of-type(3n){--corte:70%;--angulo:110deg}
+.barra{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:16px 28px;font:500 13px var(--display);color:#cfc7ba;border-bottom:1px solid var(--linha)}
+.barra .meio{text-align:center;color:var(--texto-2)}.barra .fim{text-align:right;font-family:var(--mono);font-size:12px;color:var(--cor)}
+.corpo{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;padding:44px 40px 48px;align-items:center}
+.corpo>*,.passos li>*{min-width:0}
+.corpo.topo-alinhado{align-items:start}
+.corpo.cheio{grid-template-columns:1fr;gap:0}
+.corpo.cheio>*+*{margin-top:22px}
+.corpo h3,.cena-parte h2,.titulo-secao,.fim-manual h2{text-wrap:balance}
+.corpo h3{font:300 clamp(32px,3.6vw,54px)/1.03 var(--display);letter-spacing:-.04em}
+.corpo h3 b{font-weight:600}
+.corpo p{color:#d0c8bb;margin-top:16px;max-width:56ch}
+.corpo p strong{color:var(--texto)}
+.corpo ul,.corpo ol{color:#d0c8bb;margin-top:14px;padding-left:20px;max-width:58ch}
+.corpo li+li{margin-top:6px}
+.corpo li::marker{color:var(--cor)}
+.defs{margin-top:26px;display:grid;gap:14px}
+.def{display:grid;grid-template-columns:14px 1fr;gap:14px;color:#d0c8bb}
+.def i{width:10px;height:10px;border-radius:2px;background:var(--cor);margin-top:7px}
+.def strong{font-weight:600;color:var(--texto)}
+.vidro{background:linear-gradient(160deg,rgba(255,246,230,.08),rgba(255,246,230,.02));border:1px solid rgba(255,240,220,.13);border-radius:18px;padding:22px;backdrop-filter:blur(14px)}
+.vidro+.vidro,.vidro+.janela,.janela+.vidro{margin-top:16px}
+.legenda{font-size:14px;color:var(--texto-2);margin-top:12px}
+.tokens{display:flex;flex-wrap:wrap;gap:8px}
+.tk{font:500 15px var(--mono);padding:8px 11px;border-radius:9px;border:1px solid color-mix(in srgb,var(--cor) 55%,transparent);background:color-mix(in srgb,var(--cor) calc(var(--n)*7%),transparent)}
+.cont{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:16px;padding-top:14px;border-top:1px solid var(--linha)}
+.cont strong{font:200 52px/1 var(--display);letter-spacing:-.04em}
+.cont span{font-size:14px;color:var(--texto-2);max-width:30ch;text-align:right}
+.janela{border-radius:14px;overflow:hidden;border:1px solid rgba(255,240,220,.13);background:#100e0c;box-shadow:0 30px 60px -30px #000}
+.janela header{display:flex;align-items:center;gap:8px;padding:11px 14px;background:#1a1714;font:500 12px var(--display);color:var(--texto-2)}
+.janela header i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.janela header i:nth-child(2){background:#febc2e}.janela header i:nth-child(3){background:#28c840}
+.janela header span{margin-left:8px}
+.janela .tela{padding:16px 18px;font:13.5px/1.7 var(--mono);color:#d6cfc3}
+.janela .voce{color:var(--texto-2)}.janela .ia{color:var(--cor)}
+.vagao{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;height:48px}
+.vagao span{border-radius:4px;background:color-mix(in srgb,var(--cor) 55%,#100e0c)}
+.vagao span.novo{background:var(--cor)}
+.vagao span.saiu{background:transparent;border:1.5px dashed rgba(255,240,220,.28)}
+.rotulos{display:flex;justify-content:space-between;font:500 12px var(--mono);color:var(--texto-2);margin-top:8px}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}
+.duas .vidro+.vidro{margin-top:0}
+.duas .vidro h4{font:600 17px var(--display)}
+.duas .vidro p{font-size:15px;margin-top:6px}
+.duas .vidro ul{font-size:15px;margin-top:8px}
+.pilula-o{position:absolute;display:flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:999px;background:rgba(255,246,230,.1);border:1px solid rgba(255,240,220,.2);backdrop-filter:blur(8px);font:500 14px var(--display)}
+.pilula-o b{width:22px;height:22px;border-radius:50%;background:var(--texto)}
+.arvore{font:14.5px/1.9 var(--mono);color:#ddd6ca}
+.arvore .p{color:var(--cor)}
+.arvore .c{color:var(--texto-2);font-family:var(--texto-fonte);font-size:13.5px}
+.tabela{width:100%;border-collapse:collapse;font-size:15px;border:1px solid var(--linha);border-radius:14px;overflow:hidden}
+.tabela th{font:500 12px var(--mono);letter-spacing:.04em;color:var(--texto-2);text-align:left;padding:13px 16px;border-bottom:1px solid var(--linha);background:rgba(255,246,230,.03)}
+.tabela td{padding:14px 16px;border-bottom:1px solid var(--linha);color:#e2dbcf;vertical-align:top}
+.tabela td:first-child{font-weight:600;color:var(--texto)}
+.tabela tr:last-child td{border-bottom:0}
+.tabela code{font-size:12.5px}
+.selo{display:inline-block;font:600 11px var(--display);letter-spacing:.02em;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--cor) 24%,transparent);color:var(--texto);margin-left:6px;vertical-align:2px}
+.escada{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:end}
+.degrau{border:1px solid color-mix(in srgb,var(--cor) 45%,transparent);border-radius:14px;padding:14px;background:color-mix(in srgb,var(--cor) calc(var(--n)*6%),transparent);display:flex;flex-direction:column;justify-content:flex-end}
+.degrau small{font:500 12px var(--mono);color:var(--cor)}
+.degrau strong{font:600 16px/1.2 var(--display);margin-top:4px}
+.degrau span{font-size:13.5px;color:var(--texto-2);margin-top:6px}
+.fontes{display:grid;gap:0;border-top:1px solid var(--linha)}
+.fonte{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;padding:14px 4px;border-bottom:1px solid var(--linha)}
+.fonte b{font:600 13px/26px var(--mono);color:var(--cor)}
+.fonte strong{display:block;font:600 16px var(--display)}
+.fonte span{font-size:14px;color:var(--texto-2)}
+.fonte.nao{margin-top:12px;padding:14px 16px;border:1px dashed rgba(255,240,220,.28);border-radius:12px}
+.fonte.nao b{color:var(--texto-2)}
+.vagas{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+.vagas span{aspect-ratio:1;border-radius:6px;border:1px solid color-mix(in srgb,var(--cor) 55%,transparent);background:color-mix(in srgb,var(--cor) 30%,transparent)}
+.vagas span.livre{background:none;border-style:dashed}
+.reserva{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.reserva span{font:500 12.5px var(--mono);padding:5px 9px;border-radius:7px;border:1px dashed rgba(255,240,220,.25);color:var(--texto-2)}
+.dia{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative}
+.dia::before{content:"";position:absolute;left:8%;right:8%;top:11px;height:1px;background:linear-gradient(90deg,var(--cor),color-mix(in srgb,var(--cor) 30%,transparent))}
+.dia div{position:relative;padding:34px 10px 0;text-align:center}
+.dia div::before{content:"";position:absolute;left:50%;top:4px;width:14px;height:14px;margin-left:-7px;border-radius:3px;background:var(--vazio);border:2px solid var(--cor)}
+.dia strong{display:block;font:600 16px var(--display)}
+.dia span{font-size:14px;color:var(--texto-2)}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.skill{border:1px solid var(--linha);border-radius:14px;padding:14px 16px;background:rgba(255,246,230,.025);display:flex;flex-direction:column;align-items:flex-start}
+.skill strong{font:600 15px var(--mono);color:var(--cor)}
+.skill p{font-size:14px;margin-top:6px !important;color:#cbc3b6}
+.skill em{display:block;font-style:normal;font-size:13px;color:var(--texto-2);margin-top:6px}
+.skill small{display:inline-block;font:500 11px var(--mono);color:var(--texto-2);border:1px solid var(--linha);border-radius:5px;padding:1px 6px;margin-top:auto}
+.skill em{margin-bottom:10px}
+.modulos-prompts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.modulos-prompts .vidro+.vidro{margin-top:0}
+.prompt header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.prompt-nome{font:600 16px var(--display)}
+.prompt-info{display:grid;gap:10px;margin-top:14px}
+.prompt-info dt{font:600 14px var(--display);color:var(--cor)}
+.prompt-info dd{font-size:14.5px;color:#d0c8bb;margin-top:2px}
+.prompt details{margin-top:14px;border-top:1px solid var(--linha);padding-top:12px}
+.prompt summary{cursor:pointer;font:500 14px var(--display);color:var(--texto-2)}
+.prompt summary:hover{color:var(--texto)}
+.prompt pre{margin-top:12px;font:13.5px/1.65 var(--mono);white-space:pre-wrap;color:#ece5da;max-height:380px;overflow:auto;padding-right:6px}
+.copiar{display:inline-flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:999px;border:1px solid var(--linha);background:rgba(255,246,230,.06);color:var(--texto);font:500 14px var(--display);cursor:pointer;transition:background .25s}
+.copiar:hover{background:rgba(255,246,230,.12)}
+.copiar b{width:28px;height:28px;border-radius:50%;background:var(--cor);display:grid;place-items:center}
+.copiar b::before{content:"";width:10px;height:12px;border:1.6px solid #0b0a09;border-radius:2px;box-shadow:-3px -3px 0 -1.6px #0b0a09}
+.copiar.feito b::before{width:10px;height:5px;border-width:0 0 2px 2px;border-radius:0;transform:rotate(-45deg) translate(1px,-1px);box-shadow:none}
+.passos{counter-reset:p;list-style:none;padding:0 !important;display:grid;gap:12px}
+.passos li{counter-increment:p;display:grid;grid-template-columns:30px 1fr;gap:12px}
+.passos li::before{content:counter(p);width:28px;height:28px;border-radius:50%;border:1px solid var(--cor);color:var(--cor);display:grid;place-items:center;font:600 13px var(--display)}
+.aviso{margin-top:16px;border:1px solid color-mix(in srgb,var(--cor) 50%,transparent);border-radius:14px;padding:14px 16px;font-size:15px;color:#ddd5c9;background:color-mix(in srgb,var(--cor) 8%,transparent)}
+.aviso strong{color:var(--texto)}
+.troca{display:inline-flex;gap:2px;padding:3px;border-radius:999px;border:1px solid var(--linha);margin-top:18px}
+.troca button{font:500 13px var(--display);color:var(--texto-2);background:none;border:0;padding:6px 12px;border-radius:999px;cursor:pointer}
+.troca button[aria-pressed=true]{background:var(--texto);color:#0b0a09}
+.glossario{max-width:1240px;margin:0 auto;padding:110px 36px 80px;--cor:var(--cal)}
+.glossario dl{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:44px;border-top:1px solid var(--linha)}
+.glossario dl div{padding:20px 20px 22px 0;border-bottom:1px solid var(--linha)}
+.glossario dt{font:600 18px var(--display);letter-spacing:-.01em}
+.glossario dd{color:#cbc3b6;font-size:15px;margin-top:6px;max-width:40ch}
+.baixar{max-width:1240px;margin:0 auto 40px;padding:0 36px;--cor:var(--luz)}
+.fim-manual{position:relative;overflow:hidden;text-align:center;padding:150px 24px 110px;border-top:1px solid var(--linha);isolation:isolate}
+.fim-manual .cena{z-index:-2;opacity:.3}
+.fim-manual::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 70% at 50% 40%,rgba(11,10,9,.85),rgba(11,10,9,.55) 70%,rgba(11,10,9,.3))}
+.fim-manual h2{font:200 clamp(42px,6vw,88px)/1 var(--display);letter-spacing:-.05em}
+.fim-manual h2 b{font-weight:600}
+.fim-manual p{color:#d6cec1;margin:18px auto 0;max-width:56ch}
+.contato{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:980px;margin:44px auto 0;text-align:left}
+.contato .vidro+.vidro{margin-top:0}
+.contato .vidro h3{font:600 18px var(--display)}
+.contato .vidro p{font-size:15px;margin:8px 0 0;max-width:none}
+.contato a{color:var(--areia)}
+.fim-manual .credito-final{color:var(--texto);font:500 16px var(--display);margin-top:36px}
+.fim-manual .credito-final strong{font-weight:700}
+.rodape{font:500 12px var(--mono);color:#948b7e;text-align:center;padding:0 24px 40px}
+.aviso-copia{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--texto);color:#0b0a09;font:600 14px var(--display);padding:10px 18px;border-radius:999px;transition:.3s;z-index:30;pointer-events:none}
+.aviso-copia.mostrar{opacity:1;transform:translate(-50%,0)}
+
+/* movimento com a rolagem */
+.abertura{--sol:0;--rolar:0px}
+.abertura .dentro{transform:translate3d(0,calc(var(--rolar)*.2),0);opacity:calc(1 - var(--sol)*.85)}
+.nota{transform:translate3d(0,calc(var(--rolar)*.12),0)}
+.com-movimento .slide,.com-movimento .grade-capas{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.com-movimento .slide.visivel,.com-movimento .grade-capas.visivel{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.abertura{--sol:.4}}
+@media (max-width:1000px){.skills{grid-template-columns:1fr 1fr}.glossario dl{grid-template-columns:1fr 1fr}.contato{grid-template-columns:1fr}}
+@media (max-width:860px){
+  html{scroll-padding-top:110px}
+  .topo{padding:10px 14px;flex-wrap:wrap;gap:8px 12px}
+  .trilho-partes{order:3;width:100%;margin:0}.trilho-partes a{flex:1}.trilho-partes span{display:none}
+  .seletor{margin-left:auto}.seletor button{padding:5px 9px;font-size:12px}
+  .marca span{display:none}
+  .nota{display:none}.abertura{padding:128px 16px 30vh}
+  .abertura .cena{object-position:62% 50%}
+  .assina span{display:block}.assina .ponto{display:none}.abre-longa{display:none}.abre-curta{display:block!important;font-size:18px;line-height:26px}
+  .abertura::before{background:linear-gradient(rgba(11,10,9,.9) 0,rgba(11,10,9,.8) 62%,rgba(11,10,9,.2) 82%,var(--vazio))}
+  .capas{padding:24px 16px 70px}.grade-capas{grid-template-columns:1fr 1fr;gap:10px}
+  .capa{padding:14px}.capa strong{font-size:18px}.capa span{font-size:13px}
+  .cena-parte{height:66vh;min-height:440px}.cena-parte .titulo{padding:0 16px 7vh}
+  .parte{padding:0 10px 70px}
+  .barra{padding:12px 16px;grid-template-columns:1fr auto}.barra .meio{display:none}
+  .corpo{grid-template-columns:1fr;padding:26px 18px 30px;gap:26px}
+  .duas,.skills,.glossario dl,.modulos-prompts{grid-template-columns:1fr}
+  .escada{grid-template-columns:1fr 1fr}
+  .dia{grid-template-columns:1fr;gap:18px}.dia::before{left:11px;right:auto;top:8%;bottom:8%;width:1px;height:auto}
+  .dia div{text-align:left;padding:0 0 0 34px}.dia div::before{left:4px;top:4px;margin:0}
+  .glossario{padding:80px 16px 60px}.baixar{padding:0 10px}
+  .tabela{font-size:14px}.tabela .some{display:none}
+  .fim-manual{padding:110px 16px 80px}
+}
+@media (max-width:480px){.escada{grid-template-columns:1fr;gap:12px}.degrau{min-height:0!important}.vagas{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body data-programa="vscode">
+<div class="porta" id="porta" role="dialog" aria-modal="true" aria-labelledby="porta-titulo">
+  <div class="porta-ceu" aria-hidden="true"></div>
+  <form class="porta-caixa" id="porta-form" novalidate>
+    <svg width="44" height="44" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.5" fill="none" stroke="#f2f5f9" stroke-width=".8"/><path d="M1.5 9a7.5 7.5 0 0 1 15 0" fill="none" stroke="#ffb15c" stroke-width="1.1"/></svg>
+    <h2 id="porta-titulo">Seu <b>segundo</b> cérebro</h2>
+    <p>Manual by NASCO. Deixe seus dados para abrir o manual e baixar o kit.</p>
+    <label for="porta-nome">Seu nome</label>
+    <input id="porta-nome" name="nome" type="text" autocomplete="name" placeholder="Como você se chama" required>
+    <label for="porta-email">Seu e-mail</label>
+    <input id="porta-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="voce@exemplo.com" required>
+    <label for="porta-telefone">Seu WhatsApp</label>
+    <input id="porta-telefone" name="telefone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(73) 99999-9999" required>
+    <p class="porta-erro" id="porta-erro" role="alert"></p>
+    <button type="submit">Abrir o manual</button>
+    <small>Usado para avisar de novas versões do manual e novidades do NASCO. Nada de spam.</small>
+  </form>
+</div>
+<style>
+.porta{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:#04060a;overflow:auto}
+.porta-ceu{position:absolute;inset:0;background:radial-gradient(60% 40% at 50% 110%,#5b8fff40,transparent 70%),radial-gradient(1px 1px at 20% 30%,#fff7 50%,transparent),radial-gradient(1px 1px at 75% 20%,#fff6 50%,transparent),radial-gradient(1.5px 1.5px at 60% 70%,#fff5 50%,transparent)}
+.porta-caixa{position:relative;width:100%;max-width:420px;text-align:center;display:grid;gap:12px}
+.porta-caixa svg{margin:0 auto 6px}
+.porta-caixa h2{font:200 48px/1 var(--display);letter-spacing:-.045em}
+.porta-caixa h2 b{font-weight:600}
+.porta-caixa p{color:#c8d1dc;font-size:16px}
+.porta-caixa label{text-align:left;font:500 13px var(--display);color:var(--texto-2);margin-top:6px}
+.porta-caixa input{font:17px var(--texto-fonte);color:var(--texto);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:14px 16px}
+.porta-caixa input:focus{outline:2px solid #ffb15c;outline-offset:2px}
+.porta-caixa button{font:600 16px var(--display);background:var(--texto);color:#04060a;border:0;border-radius:999px;padding:15px 20px;cursor:pointer}
+.porta-caixa button[disabled]{opacity:.6;cursor:wait}
+.porta-erro{color:#ff9b85 !important;font-size:14px !important;min-height:1em;text-align:left}
+.porta-caixa small{color:#7d8898;font-size:13px}
+body.travado{overflow:hidden}
+</style>
+<script>
+(function(){
+  var porta=document.getElementById('porta');
+  // Liberação vale 24 horas. Chave nova (liberado-ate) zera quem entrou antes de 01/12/2026.
+  var VALIDADE_EM_MS=24*60*60*1000;
+  function liberado(){try{return Number(localStorage.getItem('manual-liberado-ate'))>Date.now()}catch(e){return false}}
+  function abrir(){porta.remove();document.body.classList.remove('travado')}
+  if(liberado()){abrir();return}
+  document.body.classList.add('travado');
+  var form=document.getElementById('porta-form'),campoNome=document.getElementById('porta-nome'),campo=document.getElementById('porta-email'),campoTelefone=document.getElementById('porta-telefone'),erro=document.getElementById('porta-erro');
+  setTimeout(function(){campoNome.focus()},50);
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var nome=campoNome.value.trim(),email=campo.value.trim(),telefone=campoTelefone.value.trim(),digitos=telefone.replace(/\D/g,'');
+    if(nome.length<2){erro.textContent='Escreva o seu nome.';campoNome.focus();return}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){erro.textContent='Confira o e-mail: falta o @ ou o final (ex: .com).';campo.focus();return}
+    if(digitos.length<10||digitos.length>13){erro.textContent='Confira o telefone: coloque o DDD e o número (ex: 73 99999-9999).';campoTelefone.focus();return}
+    erro.textContent='';
+    var botao=form.querySelector('button');botao.disabled=true;botao.textContent='Abrindo...';
+    var dados=new URLSearchParams();dados.append('nome',nome);dados.append('email',email);dados.append('telefone',telefone);dados.append('versao','engenharia-so-email');
+    var fim=function(){try{localStorage.setItem('manual-liberado-ate',String(Date.now()+VALIDADE_EM_MS))}catch(e){}abrir()};
+    var url='https://script.google.com/macros/s/AKfycbytjR27q9jtmfLHECIRRQaqcmpAAkfZlaMkGOJyUjbojGHH4K7prHAGdu_1hJsfO3_S/exec',feito=false;
+    var sair=function(){if(!feito){feito=true;fim()}};
+    var reserva=function(){fetch(url,{method:'POST',mode:'no-cors',body:dados}).then(sair,sair)};
+    fetch(url,{method:'POST',body:dados}).then(function(r){return r.text()}).then(function(txt){if(txt.trim()==='ok')sair();else reserva()},reserva);
+    setTimeout(sair,8000);
+  });
+})();
+</script>
+
+<a class="pular" href="#parte-1">Pular para o conteúdo</a>
+<header class="topo">
+  <a class="marca" href="#inicio"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 15V4M8 15V4M12 15V4M16 15V4" stroke="#e3c89a" stroke-width="1.5"/><path d="M1.5 16.5h15" stroke="#f3efe8" stroke-width="1.3"/></svg><span>Segundo cérebro · Engenharia e Arquitetura</span></a>
+  <nav class="trilho-partes" aria-label="Partes do manual">
+    <a href="#parte-1" style="--c:var(--areia)" aria-label="Parte 1: A IA e o Claude"></a><a href="#parte-2" style="--c:var(--pedra)" aria-label="Parte 2: O cérebro de obra"></a><a href="#parte-3" style="--c:var(--tijolo)" aria-label="Parte 3: Responsabilidade técnica"></a><a href="#parte-4" style="--c:var(--aco)" aria-label="Parte 4: Programa e segurança"></a><a href="#parte-5" style="--c:var(--cobre)" aria-label="Parte 5: Instalação"></a><a href="#parte-6" style="--c:var(--luz)" aria-label="Parte 6: Entrevista e módulos"></a><a href="#parte-7" style="--c:var(--cal)" aria-label="Parte 7: O dia a dia"></a>
+    <span id="parte-atual">início</span>
+  </nav>
+  <div class="seletor" role="group" aria-label="Onde você usa o Claude">
+    <button type="button" data-escolher="vscode" aria-pressed="true">VS Code</button><button type="button" data-escolher="app" aria-pressed="false">App do Claude</button>
+  </div>
+</header>
+
+<main>
+<section class="abertura" id="inicio">
+  <img class="cena" src="assets/cenas/abertura.webp" alt="" decoding="async">
+  <div class="nota dir"><i></i><span><strong>Quem assina é você</strong>O cérebro prepara, confere e organiza. Norma, área e preço saem como rascunho para a sua conferência.</span></div>
+  <div class="nota esq"><i></i><span><strong>Do zero</strong>Nada de programação. Você copia, cola e o Claude explica cada passo antes de fazer.</span></div>
+  <div class="dentro">
+    <h1>Seu <b>segundo</b><br>cérebro</h1>
+    <p class="assina"><span>Engenharia e Arquitetura</span><span class="ponto"> · </span><span>Manual by NASCO</span></p>
+    <p class="abre abre-curta">O assistente que conhece as suas obras: diário de obra pelo áudio, quadro de áreas conferido, orçamento com SINAPI.</p>
+    <p class="abre abre-longa">Um assistente que conhece as suas obras, os seus projetos e o seu jeito de trabalhar. Monta o diário de obra a partir do seu áudio, confere quadro de áreas, orça com SINAPI e guarda cada decisão. Este manual leva você do zero até ele funcionando.</p>
+    <div class="botoes"><a class="acao clara" href="#parte-1">Começar pela parte 1</a><a class="acao" href="#baixar">Baixar o kit <b><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v8M3.5 6.5 7 10l3.5-3.5M2 12h10" stroke="#0b0a09" stroke-width="1.6" fill="none"/></svg></b></a></div>
+  </div>
+</section>
+
+<section class="capas" aria-label="As partes do manual">
+  <h2 class="titulo-secao">Sete partes, <span>do que é IA até o<br>primeiro diário de obra</span></h2>
+  <div class="grade-capas">
+    <a class="capa" href="#parte-1" style="--c:var(--areia)"><img class="cena" src="assets/cenas/horizonte-capa.webp" alt="" loading="lazy" decoding="async"><small>Parte 1</small><strong>A IA e o Claude</strong><span>Como ela pensa e por que esquece.</span></a>
+    <a class="capa" href="#parte-2" style="--c:var(--pedra)"><img class="cena" src="assets/cenas/monolitos-capa.webp" alt="" loading="lazy" decoding="async"><small>Parte 2</small><strong>O cérebro de obra</strong><span>A pasta, o Obsidian e os módulos.</span></a>
+    <a class="capa" href="#parte-3" style="--c:var(--tijolo)"><img class="cena" src="assets/cenas/colunata-capa.webp" alt="" loading="lazy" decoding="async"><small>Parte 3</small><strong>Responsabilidade técnica</strong><span>O que a IA faz e o que é seu.</span></a>
+    <a class="capa" href="#parte-4" style="--c:var(--aco)"><img class="cena" src="assets/cenas/escada-capa.webp" alt="" loading="lazy" decoding="async"><small>Parte 4</small><strong>Programa e segurança</strong><span>VS Code ou app, e você no controle.</span></a>
+    <a class="capa" href="#parte-5" style="--c:var(--cobre)"><img class="cena" src="assets/cenas/pilares-capa.webp" alt="" loading="lazy" decoding="async"><small>Parte 5</small><strong>Instalação</strong><span>Programas, kit e os dois primeiros prompts.</span></a>
+    <a class="capa" href="#parte-6" style="--c:var(--luz)"><img class="cena" src="assets/cenas/arcos-capa.webp" alt="" loading="lazy" decoding="async"><small>Parte 6</small><strong>Entrevista e módulos</strong><span>O cérebro se monta pelo seu perfil.</span></a>
+    <a class="capa" href="#parte-7" style="--c:var(--cal)"><img class="cena" src="assets/cenas/geometria-capa.webp" alt="" loading="lazy" decoding="async"><small>Parte 7</small><strong>O dia a dia</strong><span>RDO, prancha, orçamento e a semana.</span></a>
+    <a class="capa kit" href="#baixar" style="--c:var(--luz)"><small>Kit</small><strong>Baixar o kit</strong><span>Zip com o cofre-modelo, skills e prompts.</span></a>
+  </div>
+</section>
+
+<!-- ANTES DE COMEÇAR: QUEM SOMOS E O QUE É O SEGUNDO CÉREBRO -->
+<section class="parte" id="quem-somos" style="--cor:var(--luz)">
+  <article class="slide">
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">Antes de começar</span><span class="fim">1 de 2</span></div>
+    <div class="corpo">
+      <div>
+        <h3>Um cérebro que <b>trabalha com você</b></h3>
+        <p>A <strong>Nasco Company</strong> é um laboratório de IA aplicada. Desenhamos assistentes, agentes e segundos cérebros para empresas e profissionais, o trabalho que o mercado chama de engenharia de prompt e de contexto. Este kit nasceu do segundo cérebro que usamos todos os dias e foi adaptado para a rotina de engenheiros e arquitetos.</p>
+        <p>Um <strong>segundo cérebro</strong> é um pequeno clone da sua mente e da sua empresa: uma pasta no seu computador com o que você sabe, decide e faz. As obras, os clientes, as normas que você usa, o jeito como você escreve um RDO. E também a vida fora do escritório: agenda, ideias, contas, viagens. A IA lê essa pasta antes de responder, então responde como alguém que já conhece você.</p>
+      </div>
+      <div>
+        <div class="janela" aria-label="Exemplo de chat comum que esqueceu a conversa de outro dia">
+          <header><i></i><i></i><i></i><span>Chat comum · quinta-feira</span></header>
+          <div class="tela"><span class="voce">› como ficou o cronograma da obra do Jardim?</span><br><span class="ia">●</span> Não tenho informações sobre essa obra. Pode me contar mais sobre o projeto?<br><br><span class="voce">Na segunda você explicou tudo. Era outra conversa, então ela não sabe.</span></div>
+        </div>
+        <div class="janela" style="margin-top:16px" aria-label="O mesmo pedido com o segundo cérebro">
+          <header><i></i><i></i><i></i><span>Claude Code · cerebro</span></header>
+          <div class="tela"><span class="voce">› como ficou o cronograma da obra do Jardim?</span><br><span class="ia">●</span> Pela ficha da obra e pelo RDO de 27/11: a concretagem da laje passou para 05/12 por causa da chuva, e o cliente já foi avisado. (exemplo ilustrativo)</div>
+        </div>
+        <div class="aviso"><strong>É a diferença entre</strong> contratar um estagiário novo toda manhã, que não sabe nada de ontem, e trabalhar com um braço direito que já leu todos os seus cadernos de obra.</div>
+      </div>
+    </div>
+  </article>
+  <article class="slide">
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">Antes de começar</span><span class="fim">2 de 2</span></div>
+    <div class="corpo">
+      <div>
+        <h3>Como ele <b>ajuda</b></h3>
+        <div class="defs">
+          <div class="def"><i></i><span><strong>Registra.</strong> Um áudio no fim da visita vira RDO na pasta da obra.</span></div>
+          <div class="def"><i></i><span><strong>Confere.</strong> Soma o quadro de áreas e traz norma e preço sempre com a fonte.</span></div>
+          <div class="def"><i></i><span><strong>Lembra.</strong> Prazos, pendências e o que cada cliente pediu.</span></div>
+          <div class="def"><i></i><span><strong>Organiza a vida também.</strong> Compromissos, ideias e afazeres no mesmo lugar, longe da cabeça.</span></div>
+        </div>
+      </div>
+      <div class="vidro">
+        <h4>Para onde vai</h4>
+        <p>A ideia não é a IA fazer o seu trabalho. É tirar de você a parte repetitiva (digitar, procurar, lembrar) para sobrar tempo para o que só você faz: decidir, assinar e cuidar da obra.</p>
+        <p>Quanto mais você usa, mais o cérebro conhece o seu jeito. Com o tempo, ele vira a memória da sua empresa: o que um dia estava só na sua cabeça passa a estar escrito, organizado e pronto para consultar.</p>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- PARTE 1 -->
+<section class="cena-parte" id="parte-1" data-parte="1" style="--cor:var(--areia)">
+  <img class="cena" src="assets/cenas/horizonte.webp" alt="" loading="lazy" decoding="async">
+  <div class="titulo"><div class="rotulo">Parte 1 · A IA e o Claude</div><h2>Como a IA <b>pensa</b></h2><p class="resumo">Antes de instalar qualquer coisa: o que a IA faz de verdade, o que é token e por que ela esquece.</p></div>
+</section>
+<section class="parte" style="--cor:var(--areia)">
+  <article class="slide">
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">A IA e o Claude</span><span class="fim">Parte 1 · 1 de 4</span></div>
+    <div class="corpo">
+      <div>
+        <h3>Ela não pensa. Ela <b>prevê</b>.</h3>
+        <p>Um modelo de linguagem (o "cérebro" por trás do Claude e do ChatGPT) leu uma quantidade enorme de texto e aprendeu a prever qual pedaço vem depois. Quando responde, escreve um pedaço por vez, sempre o mais provável para aquela conversa.</p>
+        <p>Por isso escreve bem e por isso às vezes inventa: se não sabe o fck da laje ou a edição da norma, ela continua prevendo. A saída é dar a ela as informações certas, com fonte. É isso que o segundo cérebro faz.</p>
+      </div>
+      <div>
+        <div class="vidro" role="img" aria-label="A frase Faz o RDO da obra do Jardim cortada em 9 tokens">
+          <div class="tokens"><span class="tk" style="--n:2">Faz</span><span class="tk" style="--n:1">␣o</span><span class="tk" style="--n:3">␣R</span><span class="tk" style="--n:2">DO</span><span class="tk" style="--n:1">␣da</span><span class="tk" style="--n:3">␣obra</span><span class="tk" style="--n:1">␣do</span><span class="tk" style="--n:4">␣Jard</span><span class="tk" style="--n:2">im</span></div>
+          <div class="cont"><strong>9</strong><span>tokens nesta frase. A IA não lê letras nem palavras: lê pedaços. Cada IA corta de um jeito (exemplo ilustrativo).</span></div>
+        </div>
+        <div class="defs">
+          <div class="def"><i></i><span><strong>Token.</strong> O pedaço de texto que a IA lê e escreve. Mede o custo e o limite de uso.</span></div>
+          <div class="def"><i></i><span><strong>Modelo.</strong> O "motor" da IA. O Claude tem versões mais rápidas e mais caprichadas.</span></div>
+        </div>
+      </div>
+    </div>
+  </article>
+  <article class="slide">
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">A IA e o Claude</span><span class="fim">Parte 1 · 2 de 4</span></div>
+    <div class="corpo">
+      <div>
+        <h3>O que cabe na <b>cabeça</b> dela</h3>
+        <p>A IA não lembra de você entre uma conversa e outra. Ela enxerga só o que está no <strong>contexto</strong> agora: a sua mensagem, os arquivos que leu e o histórico daquela conversa.</p>
+        <p>Esse espaço tem limite, a <strong>janela de contexto</strong>. Quando enche, o que entrou primeiro sai, ou a conversa é resumida e perde detalhe. Conversa muito longa fica mais lenta e mais esquecida.</p>
+      </div>
+      <div class="vidro" role="img" aria-label="A janela de contexto como um vagão com 10 lugares: quando entra coisa nova, a mais antiga sai">
+        <div class="vagao"><span class="saiu"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="novo"></span></div>
+        <div class="rotulos"><span>mensagem que saiu</span><span>sua última mensagem</span></div>
+        <p class="legenda">Quando o vagão enche, o que entrou primeiro desce. Por isso o cérebro guarda tudo em arquivos: a ficha da obra, os RDOs, as decisões. O Claude relê só o que precisa.</p>
+        <div class="aviso"><strong>Dica que economiza muito:</strong> assunto novo, conversa nova. Uma conversa para o RDO, outra para o orçamento.</div>
+      </div>
+    </div>
+  </article>
+  <article class="slide">
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">A IA e o Claude</span><span class="fim">Parte 1 · 3 de 4</span></div>
+    <div class="corpo">
+      <div>
+        <h3>Do chat ao <b>agente</b></h3>
+        <p>No site do Claude você conversa e copia a resposta. O <strong>Claude Code</strong> é um agente: trabalha dentro de uma pasta do seu computador, lê a ficha da obra, cria o RDO no lugar certo, organiza as pastas e roda contas, sempre pedindo o seu ok no começo.</p>
+        <p>É essa diferença que torna o segundo cérebro possível: o Claude escreve direto nos seus arquivos, e não numa conversa que some.</p>
+      </div>
+      <div class="duas">
+        <div class="vidro"><h4>Chat</h4><p>Site ou app de conversa.</p><ul><li>Você cola o contexto toda vez</li><li>A resposta fica na conversa</li><li>Não mexe nos seus arquivos</li></ul></div>
+        <div class="vidro" style="border-color:color-mix(in srgb,var(--cor) 50%,transparent)"><h4>Agente</h4><p>Claude Code.</p><ul><li>Lê a pasta do cérebro sozinho</li><li>Grava o RDO na pasta da obra</li><li>Pede o seu ok antes de agir</li></ul></div>
+      </div>
+    </div>
+  </article>
+  <article class="slide">
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">A IA e o Claude</span><span class="fim">Parte 1 · 4 de 4</span></div>
+    <div class="corpo">
+      <div>
+        <h3>O plano <b>Pro</b></h3>
+        <p>O kit funciona só com o Claude, na assinatura <strong>Pro</strong> ou maior. O plano gratuito não inclui o Claude Code, que é a parte que trabalha nos arquivos do seu computador.</p>
+        <ul><li>Valor fixo por mês, sem chave de API e sem surpresa na fatura (o preço atual está em claude.com, em Planos).</li><li>Tem um limite de uso que renova a cada poucas horas e a cada semana. Para um profissional no dia a dia, o Pro costuma bastar; quem usar muito sobe para o Max depois.</li></ul>
+        <p>Para render mais: conversas curtas, um assunto por conversa, e deixar o Claude buscar só as notas que importam.</p>
+      </div>
+      <div class="janela" aria-label="Exemplo de conversa com o Claude">
+        <header><i></i><i></i><i></i><span>Claude Code · cerebro</span></header>
+        <div class="tela"><span class="voce">› o que eu decidi sobre o piso da Loja Centro?</span><br><span class="ia">●</span> Achei 1 nota: 04-DECISOES/2026-11-25-porcelanato-loja-centro.md. Você e o cliente aprovaram porcelanato 60x60 no salão, na reunião de 25/11 com o Paulo…<br><br><span class="voce">Leu 1 nota em vez de 300. Menos tokens, resposta com fonte. (exemplo ilustrativo)</span></div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- PARTE 2 -->
+<section class="cena-parte" id="parte-2" data-parte="2" style="--cor:var(--pedra)">
+  <img class="cena" src="assets/cenas/monolitos.webp" alt="" loading="lazy" decoding="async">
+  <div class="titulo"><div class="rotulo">Parte 2 · O cérebro de obra</div><h2>Uma pasta que <b>lembra</b></h2><p class="resumo">O que é o segundo cérebro, como ele organiza obras e empresas, e por que o cofre é o índice e não a cópia.</p></div>
+</section>
+<section class="parte" style="--cor:var(--pedra)">
+  <article class="slide">
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">O cérebro de obra</span><span class="fim">Parte 2 · 1 de 3</span></div>
+    <div class="corpo">
+      <div>
+        <h3>Três peças, <b>uma pasta só</b></h3>
+        <p>Tudo vive em arquivos de texto (<code>.md</code>, o Markdown) numa pasta do seu computador. O <strong>Obsidian</strong> mostra essa pasta bonita para você ler e ligar as notas. O <strong>Claude</strong> lê e escreve nela.</p>
+        <p>Nada fica preso num aplicativo nem numa empresa: são arquivos seus, no seu computador.</p>
+      </div>
+      <div class="orbita" style="position:relative;aspect-ratio:1;max-width:420px;width:100%;justify-self:center">
+        <svg viewBox="0 0 400 400" role="img" aria-label="A pasta do cérebro no centro, com você, o Claude e o Obsidian em volta" style="width:100%;height:100%;overflow:visible">
+          <g fill="none" stroke="rgba(240,228,210,.24)" stroke-width="1"><rect x="10" y="10" width="380" height="380"/><rect x="60" y="60" width="280" height="280"/><rect x="110" y="110" width="180" height="180"/><path d="M200 0v400M0 200h400"/></g>
+          <g fill="#f3efe8"><rect x="196" y="6" width="8" height="8"/><rect x="386" y="196" width="8" height="8"/><rect x="56" y="196" width="8" height="8"/><rect x="196" y="336" width="8" height="8"/></g>
+          <rect x="150" y="160" width="100" height="80" rx="8" fill="rgba(207,198,182,.2)" stroke="#e8e0d2" stroke-width="1.5"/>
+          <path d="M150 178h34l8-10h58" fill="none" stroke="#e8e0d2" stroke-width="1.5"/>
+          <text x="200" y="215" text-anchor="middle" font-family="-apple-system,Inter Tight,sans-serif" font-size="16" font-weight="600" fill="#fff">cerebro/</text>
+        </svg>
+        <span class="pilula-o" style="left:2%;top:18%"><b></b>Você</span>
+        <span class="pilula-o" style="right:0;top:44%"><b></b>Claude</span>
+        <span class="pilula-o" style="left:28%;bottom:2%"><b></b>Obsidian</span>
+      </div>
+    </div>
+  </article>
+  <article class="slide">
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">O cérebro de obra</span><span class="fim">Parte 2 · 2 de 3</span></div>
+    <div class="corpo topo-alinhado">
+      <div>
+        <h3>O mapa do <b>cofre</b></h3>
+        <p>O kit já vem com estas pastas. A entrevista da parte 6 descobre se você trabalha numa empresa só ou atende várias, e cria <code>01-EMPREENDIMENTOS</code> (uma pasta por obra) ou <code>01-EMPRESAS</code> (uma pasta por empresa, com as obras dentro).</p>
+        <p>Regra de ouro: toda nota aponta para a nota de cima (a ficha da obra, a ficha da empresa), para nada ficar solto.</p>
+      </div>
+      <div class="vidro arvore" role="img" aria-label="Árvore de pastas do cérebro">
+        <div><span class="p">cerebro/</span></div>
+        <div>├ CLAUDE.md <span class="c">as regras que o Claude lê primeiro</span></div>
+        <div>├ MODULOS.md <span class="c">os módulos ligados para você</span></div>
+        <div>├ INICIO · HOJE · TAREFAS · PESSOAS <span class="c">os painéis</span></div>
+        <div>├ <span class="p">00-ENTRADA/</span> <span class="c">foto, áudio e PDF sem lugar ainda</span></div>
+        <div>├ <span class="p">01-EMPREENDIMENTOS/</span> <span class="c">uma pasta por obra</span></div>
+        <div>├ <span class="p">01-EMPRESAS/</span> <span class="c">se atende várias empresas</span></div>
+        <div>├ <span class="p">02-AREAS/</span> <span class="c">empresa, finanças, vida pessoal</span></div>
+        <div>├ <span class="p">03-CONHECIMENTO/</span> <span class="c">normas, leis da cidade, preços</span></div>
+        <div>├ <span class="p">04-DECISOES/</span> <span class="c">o que foi decidido e por quê</span></div>
+        <div>├ <span class="p">05-DIARIO/</span> <span class="c">uma nota por dia</span></div>
+        <div>├ <span class="p">06-PORTFOLIO/</span> <span class="c">obras e projetos já feitos</span></div>
+        <div>└ <span class="p">99-MODELOS/</span> <span class="c">RDO, FVS, ata, orçamento, proposta</span></div>
+      </div>
+    </div>
+  </article>
+  <article class="slide">
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">O cérebro de obra</span><span class="fim">Parte 2 · 3 de 3</span></div>
+    <div class="corpo topo-alinhado">
+      <div>
+        <h3>O cofre é o <b>índice</b>, não a cópia</h3>
+        <p>DWG, RVT, PDF de prancha, planilha e foto continuam onde estão (no Drive da construtora, no servidor, no seu HD). A nota diz o que é, em que revisão está e onde está o arquivo.</p>
+        <p>Assim o cérebro fica leve, não duplica o que é da empresa, e o Claude acha a prancha certa quando você pergunta.</p>
+        <div class="aviso"><strong>Empregado?</strong> Os dados da obra são do empregador. O cérebro pergunta antes de guardar o resumo de um arquivo da empresa.</div>
+      </div>
+      <div class="vidro arvore" role="img" aria-label="Pasta de um empreendimento">
+        <div><span class="p">residencial-jardim-atlantico/</span></div>
+        <div>├ 00-ficha-do-empreendimento.md <span class="c">fase, prazo, cliente, equipe</span></div>
+        <div>├ <span class="p">02-projetos/</span> <span class="c">índice de pranchas e revisões</span></div>
+        <div>├ <span class="p">06-orcamento-e-cronograma/</span></div>
+        <div>├ <span class="p">07-obra/</span></div>
+        <div>│ ├ <span class="p">diario/</span> <span class="c">rdo-2026-12-01.md</span></div>
+        <div>│ ├ <span class="p">fvs/</span> · <span class="p">medicoes/</span> · <span class="p">fotos/</span></div>
+        <div>│ └ <span class="p">nao-conformidades/</span></div>
+        <div>└ <span class="p">atas/</span> <span class="c">reuniões com o cliente</span></div>
+        <p class="legenda">Só nascem as subpastas dos módulos que você ligou (exemplo ilustrativo).</p>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- PARTE 3 -->
+<section class="cena-parte" id="parte-3" data-parte="3" style="--cor:var(--tijolo)">
+  <img class="cena" src="assets/cenas/colunata.webp" alt="" loading="lazy" decoding="async">
+  <div class="titulo"><div class="rotulo">Parte 3 · Responsabilidade técnica</div><h2>Quem assina é <b>você</b></h2><p class="resumo">As regras que já vêm escritas no kit: de onde vem preço, como o cérebro trata norma, lei, conta e estrutura.</p></div>
+</section>
+<section class="parte" style="--cor:var(--tijolo)">
+  <article class="slide">
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">Responsabilidade técnica</span><span class="fim">Parte 3 · 1 de 4</span></div>
+    <div class="corpo">
+      <div>
+        <h3>Quem prepara e quem <b>decide</b></h3>
+        <p>A IA não assina e não substitui o responsável técnico. ART e RRT são suas. O Claude prepara, confere e organiza; quem decide e assina é você.</p>
+        <p>Por isso toda saída sobre norma, área, quantitativo, estrutura ou preço termina com a mesma frase:</p>
+        <div class="aviso"><strong>"Rascunho para conferência do responsável técnico."</strong></div>
+      </div>
+      <div class="duas">
+        <div class="vidro"><h4>O Claude faz</h4><ul><li>Monta RDO, ata e relatório</li><li>Confere somas do quadro de áreas</li><li>Lista o que a norma pede para conferir</li><li>Orça com preço de fonte oficial</li></ul></div>
+        <div class="vidro" style="border-color:color-mix(in srgb,var(--cor) 50%,transparent)"><h4>O Claude nunca faz</h4><ul><li>Assinar ou emitir ART e RRT</li><li>Dizer se a laje "aguenta"</li><li>Inventar número, artigo ou lei</li><li>Dar preço de cabeça</li></ul></div>
+      </div>
+    </div>
+  </article>
+  <article class="slide">
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">Responsabilidade técnica</span><span class="fim">Parte 3 · 2 de 4</span></div>
+    <div class="corpo">
+      <div>
+        <h3>De onde vem o <b>preço</b></h3>
+        <p>Preço nunca vem da memória da IA nem de busca na internet. Só destas três fontes, sempre com tabela, estado e mês. Sem elas, o Claude não dá número nenhum, nem aproximado: ele diz que não tem e oferece montar o pedido de cotação.</p>
+        <p>Quantidade ele calcula (em Python, mostrando a conta). Preço, só de fonte.</p>
+      </div>
+      <div>
+        <div class="fontes">
+          <div class="fonte"><b>1</b><div><strong>SINAPI, pela ferramenta sinapi-mcp</strong><span>Tabela da Caixa do seu estado, com código, mês e desoneração. O kit traz o instalador.</span></div></div>
+          <div class="fonte"><b>2</b><div><strong>CUB do Sinduscon do seu estado</strong><span>Para custo por m² de construção, com link e mês.</span></div></div>
+          <div class="fonte"><b>3</b><div><strong>Cotação que você mandar</strong><span>Fornecedor, empreiteiro, proposta recebida.</span></div></div>
+          <div class="fonte nao"><b>✕</b><div><strong>Site de loja, blog, "mais ou menos"</strong><span>Não vale. O cérebro recusa.</span></div></div>
+        </div>
+      </div>
+    </div>
+  </article>
+  <article class="slide">
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">Responsabilidade técnica</span><span class="fim">Parte 3 · 3 de 4</span></div>
+    <div class="corpo">
+      <div>
+        <h3>Norma e lei, <b>com fonte</b></h3>
+        <ul>
+          <li><strong>Norma:</strong> o cofre guarda resumo e checklist próprios, com número, ano e link. O texto da ABNT não entra no cérebro. Se o ano guardado tiver mais de um ano, ele avisa para conferir.</li>
+          <li><strong>Índice de normas:</strong> o kit traz 26 normas com para que serve, a edição encontrada e o grau de certeza (confirmado, provável ou divergente).</li>
+          <li><strong>Leis nacionais:</strong> 22 leis e regras com o link oficial do Planalto.</li>
+          <li><strong>Sua cidade:</strong> a skill <code>minha-cidade</code> guarda plano diretor, código de obras e uso do solo com link e data, e marca "a confirmar" o que não achou.</li>
+        </ul>
+      </div>
+      <div class="janela" aria-label="Exemplo de resposta sobre norma">
+        <header><i></i><i></i><i></i><span>Claude Code · cerebro</span></header>
+        <div class="tela"><span class="voce">› qual o item da NBR 5410 sobre DR no banheiro? vou pôr no memorial</span><br><span class="ia">●</span> O cofre não tem o texto da norma. Fontes secundárias (com link) apontam o item 5.1.3.2.2 da edição 2004. Confira no seu exemplar antes de emitir. O índice registra 2004, com revisão em andamento.<br>Rascunho para conferência do responsável técnico.<br><br><span class="voce">(exemplo ilustrativo)</span></div>
+      </div>
+    </div>
+  </article>
+  <article class="slide">
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">Responsabilidade técnica</span><span class="fim">Parte 3 · 4 de 4</span></div>
+    <div class="corpo topo-alinhado">
+      <div>
+        <h3>Conta, estrutura e <b>sigilo</b></h3>
+        <ul>
+          <li><strong>Conta</strong> de área, volume e soma de quadro roda em Python e aparece para você conferir. Se não der para rodar, ele diz que não fez a conta.</li>
+          <li><strong>Estrutura, fundação e carga</strong> ("aguenta?", "qual a bitola?") nunca recebem sim ou não. O Claude mostra a regra de pré-dimensionamento com a fonte, lista os dados que faltam e diz que a verificação é do projetista estrutural.</li>
+        </ul>
+      </div>
+      <div>
+        <ul style="margin-top:0">
+          <li><strong>Várias empresas:</strong> sigilo entre clientes. Pergunta sobre uma empresa é respondida só com o que é dela.</li>
+          <li><strong>LGPD:</strong> CPF, RG, contrato e dado de comprador ficam no sistema da empresa. O cofre guarda só a referência ("contrato da unidade 302 no Sienge").</li>
+          <li><strong>Senha e dado bancário</strong> nunca entram em nota.</li>
+        </ul>
+        <div class="aviso">Essas regras moram no <code>CLAUDE.md</code> do seu cérebro. Você pode ajustar o jeito de trabalhar; estas, de responsabilidade técnica, o kit recomenda não mexer.</div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- PARTE 4 -->
+<section class="cena-parte" id="parte-4" data-parte="4" style="--cor:var(--aco)">
+  <img class="cena" src="assets/cenas/escada.webp" alt="" loading="lazy" decoding="async">
+  <div class="titulo"><div class="rotulo">Parte 4 · Programa e segurança</div><h2>Você no <b>controle</b></h2><p class="resumo">Onde conversar com o Claude, o que ele pode e não pode fazer, e como você libera mais aos poucos.</p></div>
+</section>
+<section class="parte" style="--cor:var(--aco)">
+  <article class="slide">
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">Programa e segurança</span><span class="fim">Parte 4 · 1 de 3</span></div>
+    <div class="corpo cheio">
+      <h3>VS Code ou <b>app do Claude</b></h3>
+      <table class="tabela" style="margin-top:26px">
+        <thead><tr><th></th><th>VS Code com a extensão Claude Code</th><th>App oficial do Claude</th></tr></thead>
+        <tbody>
+          <tr><td>Para quem</td><td>Quem já usa ou não se importa com uma tela de programador</td><td>Quem quer o mais simples</td></tr>
+          <tr><td>Como instala</td><td>Baixe o VS Code e instale a extensão "Claude Code" na aba de extensões</td><td>Baixe em claude.com/download e entre com a sua conta</td></tr>
+          <tr><td>Como abre o cérebro</td><td>Arquivo &gt; Abrir pasta, e abre o painel do Claude</td><td>Aba <strong>Code</strong>, escolha a pasta do cérebro</td></tr>
+          <tr><td>Mac ou Windows</td><td>Os dois</td><td>Os dois</td></tr>
+        </tbody>
+      </table>
+      <p>Os prompts são os mesmos nos dois. Escolha um no topo da página e o manual mostra os passos do seu.</p>
+    </div>
+  </article>
+  <article class="slide">
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">Programa e segurança</span><span class="fim">Parte 4 · 2 de 3</span></div>
+    <div class="corpo">
+      <div>
+        <h3>As regras que <b>não mudam</b></h3>
+        <ul>
+          <li>O Claude trabalha só dentro da pasta do cérebro. Ler fora dela, só perguntando e dizendo o caminho.</li>
+          <li>No começo pede o seu ok para cada ação e explica antes o que vai fazer (o "modo professor").</li>
+          <li>Apagar, mover ou renomear: lista o que vai mudar e espera o seu "pode".</li>
+          <li>Comando que instala programa: mostra o comando e de onde vem antes de rodar.</li>
+          <li>Conector (Gmail, Agenda, Drive) entra depois, e só lendo.</li>
+        </ul>
+      </div>
+      <div class="vidro">
+        <p style="margin-top:0">Quando o Claude pedir permissão, ele mostra exatamente o que quer fazer. Leia, e na dúvida pergunte:</p>
+        <div class="janela" style="margin-top:14px"><header><i></i><i></i><i></i><span>Pedido de permissão</span></header>
+          <div class="tela"><span class="ia">●</span> Quero criar <span style="color:#fff">07-obra/diario/rdo-2026-12-01.md</span><br><span class="voce">1. Sim &nbsp; 2. Sim, e não perguntar de novo &nbsp; 3. Não</span><br><br><span class="voce">› por que você precisa criar esse arquivo?</span></div></div>
+      </div>
+    </div>
+  </article>
+  <article class="slide">
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">Programa e segurança</span><span class="fim">Parte 4 · 3 de 3</span></div>
+    <div class="corpo cheio">
+      <h3>A escada de <b>liberdade</b></h3>
+      <p>Você começa no degrau 1 e sobe quando se sentir seguro. Toda liberação se desfaz ("volta a trava X"), e o cérebro só sugere subir quando você estiver aprovando a mesma coisa toda hora.</p>
+      <div class="escada" style="margin-top:26px">
+        <div class="degrau" style="--n:1;min-height:150px"><small>Degrau 1</small><strong>Pede ok para tudo</strong><span>Já vem assim</span></div>
+        <div class="degrau" style="--n:2;min-height:190px"><small>Degrau 2</small><strong>Edita notas sem pedir</strong><span>Modo "aceitar edições"; comandos ainda pedem</span></div>
+        <div class="degrau" style="--n:3;min-height:230px"><small>Degrau 3</small><strong>Para de pedir no que você usa muito</strong><span>"Sempre permitir" no aviso, ou diga "libera X"</span></div>
+        <div class="degrau" style="--n:4;min-height:270px"><small>Degrau 4</small><strong>Automático</strong><span>Modo automático: o Claude decide o que é seguro</span></div>
+      </div>
+      <p>E a rede de segurança: o kit liga o <strong>Git</strong> no cérebro, um histórico que tira uma "foto" da pasta todo dia. Se algo der errado, dá para voltar no tempo. Fica só no seu computador, nada vai para a internet.</p>
+    </div>
+  </article>
+</section>
+
+<!-- PARTE 5 -->
+<section class="cena-parte" id="parte-5" data-parte="5" style="--cor:var(--cobre)">
+  <img class="cena" src="assets/cenas/pilares.webp" alt="" loading="lazy" decoding="async">
+  <div class="titulo"><div class="rotulo">Parte 5 · Instalação</div><h2>Preparar o <b>canteiro</b></h2><p class="resumo">Os programas, o kit e os dois primeiros prompts. Uns 30 minutos.</p></div>
+</section>
+<section class="parte" style="--cor:var(--cobre)">
+  <article class="slide">
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">Instalação</span><span class="fim">Parte 5 · 1 de 3</span></div>
+    <div class="corpo topo-alinhado">
+      <div>
+        <h3>O que <b>instalar</b></h3>
+        <p>Instruções para <strong data-prog="vscode">o VS Code</strong><strong data-prog="app">o app do Claude</strong>. Troque no topo se usar o outro.</p>
+        <div class="aviso">Os passos de instalação mudam de vez em quando. Se algo falhar, o prompt 00 confere o seu computador e diz como resolver, com o link oficial.</div>
+      </div>
+      <ol class="passos">
+        <li><div><strong>Assinatura do Claude</strong> (Pro ou maior) em <a href="https://claude.com" target="_blank" rel="noopener">claude.com</a>, em Planos.</div></li>
+        <li><div><strong>Obsidian</strong> (grátis): baixe em <a href="https://obsidian.md" target="_blank" rel="noopener">obsidian.md</a> e instale.</div></li>
+        <li data-prog="vscode"><div><strong>VS Code</strong>: baixe em <a href="https://code.visualstudio.com" target="_blank" rel="noopener">code.visualstudio.com</a>. Depois, na barra da esquerda, abra <em>Extensões</em>, procure <strong>Claude Code</strong> (da Anthropic) e clique em Instalar.</div></li>
+        <li data-prog="app"><div><strong>App do Claude</strong>: baixe em <a href="https://claude.com/download" target="_blank" rel="noopener">claude.com/download</a> (Mac ou Windows) e entre com a sua conta.</div></li>
+        <li><div><strong>Git e Python</strong>: no Mac costumam vir; se faltar, cole <code>xcode-select --install</code> no Terminal. No Windows, o Claude te guia no prompt 00.</div></li>
+        <li><div><strong>Ditado por voz</strong> (opcional): falar em vez de digitar, inclusive na obra. Mac: VoiceInk ou o ditado do sistema. Windows: tecla Windows + H.</div></li>
+      </ol>
+    </div>
+  </article>
+  <article class="slide" id="baixar-dentro">
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">Instalação</span><span class="fim">Parte 5 · 2 de 3</span></div>
+    <div class="corpo">
+      <div>
+        <h3>Baixar o kit e <b>abrir a pasta</b></h3>
+        <ol class="passos" style="margin-top:20px">
+          <li><div>Baixe o zip e descompacte na pasta <strong>Downloads</strong>. Vai aparecer a pasta <code>kit-cerebro-engenharia-e-arquitetura</code> (se o nome ficar diferente, renomeie).</div></li>
+          <li><div>Crie uma pasta vazia para o seu cérebro, por exemplo <code>Documentos/cerebro</code>.</div></li>
+          <li data-prog="vscode"><div>No VS Code: Arquivo &gt; Abrir Pasta &gt; escolha <code>cerebro</code>. Depois clique no ícone do Claude e entre com a sua conta.</div></li>
+          <li data-prog="app"><div>No app do Claude: abra a aba <strong>Code</strong> e escolha a pasta <code>cerebro</code>.</div></li>
+        </ol>
+      </div>
+      <div class="vidro" style="text-align:center;padding:34px 24px">
+        <p style="margin:0 auto;color:var(--texto-2)">kit-cerebro-engenharia-e-arquitetura.zip</p>
+        <p style="margin:8px auto 22px;font:300 30px/1.1 var(--display);letter-spacing:-.03em;color:var(--texto)">Cofre-modelo, 25 skills, 10 prompts, 21 modelos e o índice de normas e leis</p>
+        <a class="acao clara" href="https://drive.google.com/uc?export=download&id=1n2k_cyj5FSrPSGiuZrPA4EB3xa5E1-10" target="_blank" rel="noopener">Baixar o kit no Google Drive</a>
+      </div>
+    </div>
+  </article>
+  <article class="slide">
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">Instalação</span><span class="fim">Parte 5 · 3 de 3</span></div>
+    <div class="corpo topo-alinhado">
+      <div>
+        <h3>Os dois primeiros <b>prompts</b></h3>
+        <p>Um prompt é a mensagem que você cola para o Claude. Copie o 00, cole e espere tudo ficar ✅. Depois o 01, que monta o cérebro e explica cada passo.</p>
+        <p>Leia o que o Claude explicar antes de aceitar cada permissão. Ele vai pedir muitas vezes de propósito: é o degrau 1 da escada.</p>
+        <div class="aviso">No fim do 01, feche e abra o Claude de novo na pasta do cérebro. As regras de permissão só valem depois disso.</div>
+      </div>
+      <div><div class="vidro prompt" id="prompt-00"><header><span class="prompt-nome">Prompt 00 · conferir o ambiente</span><button class="copiar" type="button" data-copiar="texto-00"><b aria-hidden="true"></b><span>Copiar prompt</span></button></header><dl class="prompt-info"><div><dt>Quando mandar</dt><dd>a primeira mensagem, com a pasta vazia do cérebro (ex: <code>Documentos/cerebro</code>) aberta no VS Code ou na aba Code do app do Claude.</dd></div><div><dt>O que faz</dt><dd>confere se está tudo instalado, sem instalar nada e sem mexer em arquivo.</dd></div><div><dt>O que você deve ver no fim</dt><dd>uma lista com ✅ ou ❌ para cada item e o passo a passo dos ❌.</dd></div></dl><details><summary>Ver o texto do prompt</summary><pre id="texto-00">Oi, Claude. Sou engenheiro (ou arquiteto) e vou montar meu segundo cérebro com você, começando do zero.
+
+Antes de qualquer coisa, só confira o meu ambiente, sem instalar nada e sem mexer em nenhum arquivo:
+1. Se estou no Mac ou no Windows, em que pasta você está e se ela está vazia.
+2. Se tenho git, python3 (no Windows pode ser python) e o Obsidian instalados (só verificar).
+3. Que versão do Claude Code estou usando e se estou no VS Code ou no app do Claude.
+4. Se existe a pasta &quot;kit-cerebro-engenharia-e-arquitetura&quot; em Downloads (só dizer se existe, sem abrir nada ainda).
+
+Me devolva uma lista com ✅ ou ❌ em cada item. Para cada ❌, me diga exatamente como resolver no meu sistema, passo a passo e com o link oficial, mas não rode nada.
+
+Importante: me preocupo com segurança e com o sigilo das minhas obras. Sempre que for pedir permissão para alguma coisa, me explique antes o que é e por que precisa.</pre></details></div><div class="vidro prompt" id="prompt-01"><header><span class="prompt-nome">Prompt 01 · fundação do cérebro</span><button class="copiar" type="button" data-copiar="texto-01"><b aria-hidden="true"></b><span>Copiar prompt</span></button></header><dl class="prompt-info"><div><dt>Quando mandar</dt><dd>depois do prompt 0 com tudo ✅.</dd></div><div><dt>O que faz</dt><dd>copia o cofre-modelo do kit para a sua pasta, liga o histórico (Git local), instala as regras de como o Claude deve trabalhar e explica a segurança e a responsabilidade técnica.</dd></div><div><dt>O que você deve ver no fim</dt><dd>as pastas no Obsidian, a página INICIO aberta e um resumo do que o Claude pode e não pode fazer.</dd></div><div><dt>Vai pedir permissão para</dt><dd>quase tudo, de propósito (você aprova cada ação no começo). Por exemplo: ler a pasta do kit em Downloads (fora do cérebro) e gravar 4 arquivos de regras em <code>~/.claude/rules/</code>. Leia o que ele explicar antes de aceitar.</dd></div></dl><details><summary>Ver o texto do prompt</summary><pre id="texto-01">Agora vamos criar a fundação. Ligue o modo professor: antes de cada passo me explique o que vai fazer e por quê, e depois me diga o que mudou.
+
+1. Leia o LEIA-ME.md da pasta ~/Downloads/kit-cerebro-engenharia-e-arquitetura e me diga, em 5 linhas, o que tem no kit.
+2. Copie todo o conteúdo de ~/Downloads/kit-cerebro-engenharia-e-arquitetura/cofre-modelo/ para a pasta atual (inclusive as pastas ocultas .claude e o .gitignore). Não apague nada que já exista aqui.
+3. Leia o CLAUDE.md que acabou de chegar e me explique, com suas palavras, como esse cérebro funciona: o que é cada pasta, o que é o modo professor e o que são os módulos (MODULOS.md).
+4. Me explique a seção 3 do CLAUDE.md (responsabilidade técnica): o que você faz, o que nunca faz, de onde vem preço e como você trata norma e estrutura.
+5. Abra o .claude/settings.json e a seção 4 do CLAUDE.md e me explique, em português simples, o que fica liberado de cara (só coisas inofensivas), que todo o resto pede o meu ok, e como funciona a escada de liberdade para eu liberar mais quando quiser.
+6. Me mostre as 4 regras de ~/Downloads/kit-cerebro-engenharia-e-arquitetura/regras-globais/ e explique que elas vão valer em qualquer pasta onde eu usar o Claude. Pergunte se pode copiar para ~/.claude/rules/. Só copie com o meu ok.
+7. Ligue o histórico com Git só neste computador: git init (se o git pedir nome e e-mail, configure só para esta pasta, com o meu nome e um e-mail que eu indicar) e o primeiro ponto salvo com a mensagem &quot;fundacao do cerebro&quot;. Me explique por que isso é a minha rede de segurança e confirme que nada vai para a internet.
+8. Crie a nota do diário de hoje pelo modelo e registre o que fizemos.
+9. Me ensine a abrir esta pasta como cofre no Obsidian (passo a passo de onde clicar).
+10. Me avise que as configurações do settings.json só passam a valer quando o Claude é aberto de novo nesta pasta, e me diga como fazer isso no que estou usando (VS Code ou app do Claude).
+
+No fim, me dê um resumo de 5 linhas e me diga qual é o próximo prompt.</pre></details></div></div>
+    </div>
+  </article>
+</section>
+
+<!-- PARTE 6 -->
+<section class="cena-parte" id="parte-6" data-parte="6" style="--cor:var(--luz)">
+  <img class="cena" src="assets/cenas/arcos.webp" alt="" loading="lazy" decoding="async">
+  <div class="titulo"><div class="rotulo">Parte 6 · Entrevista e módulos</div><h2>O cérebro conhece <b>você</b></h2><p class="resumo">Oito perguntas de perfil, as suas empresas e obras, a sua cidade. No fim, só o que você usa fica ligado.</p></div>
+</section>
+<section class="parte" style="--cor:var(--luz)">
+  <article class="slide">
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">Entrevista e módulos</span><span class="fim">Parte 6 · 1 de 4</span></div>
+    <div class="corpo">
+      <div>
+        <h3>Oito perguntas, <b>uma por vez</b></h3>
+        <p>A entrevista acontece na própria conversa com o Claude, sem planilha nem formulário: você cola o prompt 02 do kit e ele pergunta uma coisa por vez, sempre com opções em letras para você responder rápido. Pode anexar planilha, cronograma ou PDF.</p>
+        <p>Depois vêm a sua cidade, as empresas e obras, a sua rotina e, se quiser, o lado pessoal. No fim de cada parte, o Claude mostra o que entendeu e só então grava.</p>
+        <div class="aviso"><strong>Neste momento, fale em vez de digitar.</strong> Use o microfone do app do Claude ou o ditado do computador (Win+H no Windows, tecla de ditado no Mac) e conte do jeito que sair. Não se preocupe com erro de palavra nem com o tamanho do áudio: quanto mais detalhe, melhor o cérebro fica.</div>
+      </div>
+      <ol class="passos">
+        <li><div>Engenheiro civil, arquiteto ou os dois?</div></li>
+        <li><div>Empregado, autônomo ou dono de construtora ou escritório?</div></li>
+        <li><div>Para quantas empresas presta serviço?</div></li>
+        <li><div>Quantas obras ou projetos ao mesmo tempo?</div></li>
+        <li><div>O que faz: toca obra, projeta, orça, incorpora, aprova na prefeitura?</div></li>
+        <li><div>Quais programas usa (AutoCAD, Revit, SketchUp, TQS, Sienge…)?</div></li>
+        <li><div>Quer o lado pessoal junto?</div></li>
+        <li><div>Quer cuidar de portfólio e redes?</div></li>
+      </ol>
+    </div>
+  </article>
+  <article class="slide">
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">Entrevista e módulos</span><span class="fim">Parte 6 · 2 de 4</span></div>
+    <div class="corpo cheio">
+      <h3>Os <b>módulos</b></h3>
+      <p>Um kit só, com um núcleo que todo mundo tem e módulos que a entrevista liga pelo que você respondeu.</p>
+      <table class="tabela" style="margin-top:22px">
+        <thead><tr><th>Módulo</th><th>Liga quando você</th><th class="some">Skills no dia 1</th></tr></thead>
+        <tbody>
+          <tr><td>Núcleo</td><td>Sempre</td><td class="some">busca no cérebro, diário, decisões, ata, sua cidade e mais 6</td></tr>
+          <tr><td>Obra</td><td>Toca obra</td><td class="some"><code>diario-de-obra</code>, <code>relatorio-semanal-ao-cliente</code></td></tr>
+          <tr><td>Projeto</td><td>Faz projeto</td><td class="some"><code>ler-prancha</code>, <code>conferir-quadro-de-areas</code></td></tr>
+          <tr><td>Orçamento e prazo</td><td>Orça ou cuida de prazo</td><td class="some"><code>orcamento-sinapi</code></td></tr>
+          <tr><td>Empresa</td><td>É dono ou sócio</td><td class="some"><code>fechamento-financeiro</code></td></tr>
+          <tr><td>Incorporação</td><td>Incorpora e vende</td><td class="some">pastas de viabilidade e incorporação</td></tr>
+          <tr><td>Arquitetura</td><td>É arquiteto ou aprova na prefeitura</td><td class="some"><code>briefing-de-cliente</code></td></tr>
+          <tr><td>Pessoal</td><td>Quer o lado pessoal junto</td><td class="some"><code>fechamento-financeiro</code> (pessoal)</td></tr>
+          <tr><td>Carreira</td><td>Quer cuidar de portfólio e redes</td><td class="some"><code>portfolio</code>, <code>conteudo-e-copy</code>, propostas</td></tr>
+        </tbody>
+      </table>
+      <p class="legenda">Mais de um perfil? Liga mais de um módulo. A checklist de norma entra junto com obra, projeto ou arquitetura.</p>
+    </div>
+  </article>
+  <article class="slide">
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">Entrevista e módulos</span><span class="fim">Parte 6 · 3 de 4</span></div>
+    <div class="corpo">
+      <div>
+        <h3>No máximo <b>16</b> no dia 1</h3>
+        <p>Skill é uma habilidade pronta: um passo a passo que o Claude segue quando você pede algo parecido. O kit tem 25, mas liga no máximo 16 no começo, para não confundir.</p>
+        <p>As outras esperam na <strong>reserva</strong>. Quando o uso pedir, a skill <code>qualskill</code> oferece uma de lá e troca com o seu ok ("liga a skill ler-prancha"). Nada é apagado.</p>
+      </div>
+      <div class="vidro" role="img" aria-label="Dezesseis vagas de skill, quatorze ocupadas, e a reserva com as demais">
+        <div class="vagas"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="livre"></span><span class="livre"></span></div>
+        <p class="legenda">Ativas no dia 1 (exemplo: engenheiro de obra autônomo, 14 de 16).</p>
+        <div class="reserva"><span>ler-prancha</span><span>conferir-quadro-de-areas</span><span>memorial-descritivo</span><span>controle-de-alteracoes-e-horas</span><span>proposta-e-contrato-por-etapa</span><span>portfolio</span><span>pesquisa-profunda</span></div>
+        <p class="legenda">Na reserva, prontas para ligar.</p>
+      </div>
+    </div>
+  </article>
+  <article class="slide">
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">Entrevista e módulos</span><span class="fim">Parte 6 · 4 de 4</span></div>
+    <div class="corpo topo-alinhado">
+      <div>
+        <h3>Fazer e <b>testar</b></h3>
+        <p>Cole o prompt 02 e reserve uns 30 minutos. Quando terminar, abra uma <strong>conversa nova</strong> e pergunte:</p>
+        <div class="janela" style="margin-top:16px"><header><i></i><i></i><i></i><span>Conversa nova</span></header><div class="tela"><span class="voce">› quem sou eu e quais obras eu toco?</span><br><span class="ia">●</span> Você é engenheiro civil autônomo em Ilhéus e atende a Construtora Mar Azul. Duas obras: Residencial Jardim Atlântico (alvenaria do térreo, entrega 30/04/2027) e Reforma da Loja Centro (entrega 20/12/2026).<br><span class="voce">(exemplo ilustrativo)</span></div></div>
+        <p>Se ele acertar, o cérebro está funcionando. Já tem planilha, cronograma ou pranchas em outro lugar? O prompt 03 traz o resumo para dentro, sem mexer nos originais.</p>
+      </div>
+      <div><div class="vidro prompt" id="prompt-02"><header><span class="prompt-nome">Prompt 02 · entrevista</span><button class="copiar" type="button" data-copiar="texto-02"><b aria-hidden="true"></b><span>Copiar prompt</span></button></header><dl class="prompt-info"><div><dt>Quando mandar</dt><dd>depois da fundação, com o Claude aberto de novo na pasta do cérebro.</dd></div><div><dt>O que faz</dt><dd>o Claude te entrevista sobre como você trabalha, liga os módulos certos, cria as pastas das suas empresas e obras, e guarda a legislação da sua cidade.</dd></div><div><dt>O que você deve ver no fim</dt><dd>a seção &quot;Quem é o dono&quot; do CLAUDE.md preenchida, os módulos marcados no MODULOS.md, uma pasta por empresa ou empreendimento com a ficha, e a lista de skills ligadas no INICIO.</dd></div></dl><details><summary>Ver o texto do prompt</summary><pre id="texto-02">Agora me entreviste para o cérebro me conhecer. Modo professor ligado. Leia antes o CLAUDE.md e o MODULOS.md.
+
+Regras da entrevista:
+- Uma pergunta por vez nas perguntas de perfil, sempre com as opções em letras para eu responder rápido. Nas outras partes, no máximo 4 perguntas por mensagem.
+- Depois de cada parte, me mostre o que entendeu em 3 linhas e grave na nota certa. Me diga onde gravou.
+- O que eu não souber fica &quot;a-confirmar&quot;. Não invente.
+- Dado de comprador ou cliente final (CPF, RG, contrato) não entra: só a referência de onde está.
+
+Parte 1. Perfil (as 8 perguntas do MODULOS.md, uma por vez):
+1. Você é: a) engenheiro civil, b) arquiteto, c) os dois.
+2. Como trabalha: a) empregado de uma empresa, b) autônomo ou consultor, c) dono ou sócio de construtora ou escritório.
+3. Para quantas empresas presta serviço hoje: a) uma, b) duas ou mais.
+4. Quantas obras ou projetos ao mesmo tempo: a) um, b) de 2 a 5, c) mais de 5.
+5. O que faz no empreendimento (pode marcar várias): a) toco obra, b) faço projeto, c) orço ou cuido de prazo, d) incorporo e vendo, e) aprovo na prefeitura.
+6. Quais programas usa (AutoCAD, Revit, SketchUp, Archicad, TQS, Eberick, MS Project, Sienge, outro, nenhum).
+7. Quer o lado pessoal junto (finanças e vida pessoal): a) sim, b) só trabalho.
+8. Quer cuidar de portfólio e redes: a) sim, b) depois.
+Depois das 8, me diga quais módulos vai ligar e por quê, e espere o meu ok.
+
+Parte 2. Onde atua: cidade e estado (ou as cidades, se forem várias).
+
+Parte 3. Empresas e empreendimentos:
+- Para cada empresa que atendo (ou a minha): nome, o que ela faz, meu papel, quem é meu contato lá.
+- Para cada empreendimento ativo: nome, tipo (residencial, comercial, reforma, casa, loteamento, projeto), cidade, fase (viabilidade, projeto, aprovação, obra, entrega, pós-obra), prazo, cliente e onde ficam os arquivos (pranchas, planilhas, fotos).
+
+Parte 4. Eu: rotina da semana, o que mais esqueço, como prefiro que você fale comigo e as 3 coisas que mais quero que você resolva.
+
+Parte 5 (só se liguei o módulo pessoal): como separo o dinheiro da empresa e o pessoal, contas fixas, metas, o que mais quiser da vida pessoal.
+
+Parte 6 (só se liguei o módulo carreira): link do meu LinkedIn e das redes que uso. Leia só o que for público e me diga em 3 linhas como meu trabalho aparece hoje. A estratégia de conteúdo fica para o prompt 5.
+
+No fim, monte o cérebro:
+1. Preencha a seção &quot;Quem é o dono&quot; do CLAUDE.md.
+2. Marque os módulos ligados na tabela &quot;Ligados neste cérebro&quot; do MODULOS.md, com a data.
+3. Crie a estrutura de trabalho pelo jeito que eu trabalho (seção &quot;Pastas de trabalho&quot; do MODULOS.md): 01-EMPRESAS/&lt;empresa&gt;/ com 00-ficha-da-empresa.md pelo 99-MODELOS/modelo-ficha-da-empresa.md, e/ou 01-EMPREENDIMENTOS/&lt;empreendimento&gt;/ com 00-ficha-do-empreendimento.md pelo 99-MODELOS/modelo-ficha-do-empreendimento.md. Dentro de cada empreendimento, só as subpastas dos módulos ligados. Nomes de pasta em minúsculas, com hífen e sem acento.
+4. Crie as áreas dos módulos ligados em 02-AREAS/, cada uma com a nota central pelo modelo-area.md, e ponha o link de cada área no INICIO.md.
+5. Ligue as skills: mova de .claude/skills-reserva/ para .claude/skills/ só as da coluna &quot;Skills ativas no dia 1&quot; dos módulos ligados, mais a checklist-de-norma se liguei obra, projeto ou arquitetura. Se uma das 3 coisas que mais quero resolver depende de uma skill da reserva, proponha trocar por uma ativa que eu vá usar menos. Se passar de 16 ativas, pare e me mostre quais deixaria para a segunda semana. Skill que ainda não existir na reserva: só anote no MODULOS.md como &quot;chega numa atualização do kit&quot;.
+6. Preencha a tabela &quot;Skills dos módulos&quot; do INICIO.md com as skills que ligou: para quê serve e a frase que chama.
+7. Crie uma seção por empreendimento ativo no TAREFAS.md e ponha lá os prazos que eu citei.
+8. Coloque as pessoas que eu citei em PESSOAS.md (sem telefone nem documento).
+9. Rode a skill minha-cidade para a cidade onde atuo (se ela estiver ligada), e me diga o que guardou e o que ficou &quot;a-confirmar&quot;.
+10. Registre no diário e salve um ponto no histórico com a mensagem &quot;entrevista&quot;.
+11. Me diga quais módulos ativar primeiro no prompt 5 e por quê, olhando as 3 coisas que eu mais quero resolver.</pre></details></div><div class="vidro prompt" id="prompt-03"><header><span class="prompt-nome">Prompt 03 · importar o que já existe</span><button class="copiar" type="button" data-copiar="texto-03"><b aria-hidden="true"></b><span>Copiar prompt</span></button></header><dl class="prompt-info"><div><dt>Quando mandar</dt><dd>quando quiser trazer para o cérebro o que você já tem: planilhas de orçamento, cronogramas, pranchas, contratos, fotos de obra, anotações.</dd></div><div><dt>O que faz</dt><dd>lê os arquivos que você indicar e cria notas-resumo, sem copiar dados sensíveis e sem mexer nos originais.</dd></div></dl><details><summary>Ver o texto do prompt</summary><pre id="texto-03">Quero trazer o que já tenho para o cérebro, uma fonte por vez. A primeira é: [CAMINHO DA PASTA OU ARQUIVO, ou arraste o arquivo aqui].
+
+Regras:
+1. Antes de ler, me diga o que vai abrir.
+2. Não altere, não mova e não apague os originais. Só leia.
+3. Para cada coisa importante, crie ou atualize a nota certa (ficha do empreendimento, ficha da empresa, área, pessoa), dizendo onde está o arquivo original. O cofre é o índice, não a cópia: DWG, RVT, PDF de prancha e planilha continuam onde estão.
+4. Pranchas: monte o índice de pranchas do empreendimento (folha, título, revisão, data) em vez de copiar o desenho.
+5. Senha, número de cartão, extrato bancário linha a linha, documento pessoal e dado de comprador (CPF, contrato): não copie. Só diga que existem e onde.
+6. Se a empresa que me contratou for dona desses arquivos, pergunte antes se posso guardar o resumo no cérebro.
+7. Tarefas abertas e prazos que encontrar vão para TAREFAS.md (me pergunte o prazo das que não tiverem).
+
+No fim, me mostre o que criou e pergunte qual é a próxima fonte.</pre></details></div></div>
+    </div>
+  </article>
+</section>
+
+<!-- PARTE 7 -->
+<section class="cena-parte" id="parte-7" data-parte="7" style="--cor:var(--cal)">
+  <img class="cena" src="assets/cenas/geometria.webp" alt="" loading="lazy" decoding="async">
+  <div class="titulo"><div class="rotulo">Parte 7 · O dia a dia</div><h2>Todo dia, <b>um pouco</b></h2><p class="resumo">A rotina, as skills de obra e projeto, os módulos um por um e como o cérebro cresce.</p></div>
+</section>
+<section class="parte" style="--cor:var(--cal)">
+  <article class="slide">
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">O dia a dia</span><span class="fim">Parte 7 · 1 de 5</span></div>
+    <div class="corpo topo-alinhado">
+      <div>
+        <h3>O seu <b>dia</b></h3>
+        <p>O prompt 04 organiza as tarefas por obra e monta a rotina. Depois disso, basta falar com o Claude com naturalidade.</p>
+        <div class="dia" style="margin-top:30px">
+          <div><strong>Manhã</strong><span>"bom dia": o dia em até 10 linhas, com prazos e o que espera alguém</span></div>
+          <div><strong>Na obra</strong><span>"diário de obra: fui no Jardim e…", "anota isso", "tarefa: …"</span></div>
+          <div><strong>Fim do dia</strong><span>"fecha o dia": diário, tarefas de amanhã e a foto do histórico</span></div>
+        </div>
+      </div>
+      <div><div class="vidro prompt" id="prompt-04"><header><span class="prompt-nome">Prompt 04 · tarefas e rotina do dia</span><button class="copiar" type="button" data-copiar="texto-04"><b aria-hidden="true"></b><span>Copiar prompt</span></button></header><dl class="prompt-info"><div><dt>Quando mandar</dt><dd>logo depois da entrevista. É o que você mais vai usar.</dd></div><div><dt>O que faz</dt><dd>organiza as suas tarefas por obra e por área, ensina as frases do dia a dia, liga (se quiser) o app Lembretes no Mac e monta o dicionário do ditado.</dd></div><div><dt>Vai pedir permissão para</dt><dd>controlar o app Lembretes (opcional, só no Mac). O Mac mostra um aviso; o Claude explica antes.</dd></div></dl><details><summary>Ver o texto do prompt</summary><pre id="texto-04">Vamos ligar a rotina do dia a dia.
+
+1. Me pergunte tudo que está aberto na minha cabeça agora, obra por obra e área por área, e organize em TAREFAS.md com prazo. Afazer dos próximos 7 dias também vai na seção &quot;Esta semana&quot; do HOJE.md. O que depende de outra pessoa (cliente, prefeitura, empreiteiro, fornecedor) vai em &quot;Esperando outra pessoa&quot;.
+2. Me ensine as frases do dia a dia da seção 8 do CLAUDE.md com um exemplo de cada, usando as minhas tarefas reais.
+3. Lembretes (opcional): se eu estiver no Mac, me explique o que é ligar o app Lembretes, o que você passa a poder fazer nele e o que não pode. Se eu aceitar, crie uma lista por empresa ou área e combine a regra: tarefa nova vai para TAREFAS.md e para o Lembretes; o TAREFAS.md é quem vale quando os dois discordarem. Grave essa regra no CLAUDE.md. No Windows, pule este passo: o TAREFAS.md basta.
+4. Capturas da obra: me explique como mandar foto, áudio e anotação da obra para o cérebro (jogar em 00-ENTRADA ou direto na pasta 07-obra/ do empreendimento) e o que acontece depois. Caderno de obra: foto da página em 00-ENTRADA.
+5. Ditado: monte uma lista com as palavras que o ditado pode errar (nomes das empresas, das obras, de empreiteiros e fornecedores, e termos técnicos como fck, FVS, RDO, SINAPI, ART, RRT, NBR) e salve em 03-CONHECIMENTO/dicionario-do-ditado.md. Me diga onde colocar essa lista no ditado que eu uso (VoiceInk no Mac, ou o do sistema).
+6. Faça agora um &quot;bom dia&quot; de teste e depois um &quot;fecha o dia&quot; de teste, para eu ver como funciona.</pre></details></div></div>
+    </div>
+  </article>
+  <article class="slide">
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">O dia a dia</span><span class="fim">Parte 7 · 2 de 5</span></div>
+    <div class="corpo cheio">
+      <h3>As skills de <b>obra e projeto</b></h3>
+      <p>Você não precisa decorar nada: peça com as suas palavras. Estas são as que mais trabalham; as do núcleo (busca, diário, decisões, revisão) cuidam do resto.</p>
+      <div class="skills" style="margin-top:24px">
+        <div class="skill"><strong>diario-de-obra</strong><p>Áudio ou texto da visita vira RDO no modelo, sem inventar efetivo nem clima.</p><em>"diário de obra: fui no Jardim e…"</em><small>Obra</small></div>
+        <div class="skill"><strong>relatorio-semanal-ao-cliente</strong><p>Junta os RDOs da semana num relatório para você revisar e enviar.</p><em>"relatório semanal do Jardim"</em><small>Obra</small></div>
+        <div class="skill"><strong>ler-prancha</strong><p>Lê carimbo, quadros, cotas e notas do PDF e monta o índice de pranchas.</p><em>"lê essa prancha"</em><small>Projeto</small></div>
+        <div class="skill"><strong>conferir-quadro-de-areas</strong><p>Refaz as somas em Python e mostra cada diferença.</p><em>"confere o quadro de áreas"</em><small>Projeto</small></div>
+        <div class="skill"><strong>orcamento-sinapi</strong><p>Orça com preço do SINAPI pela ferramenta, com código, estado e mês.</p><em>"orça 180 m² de alvenaria"</em><small>Orçamento</small></div>
+        <div class="skill"><strong>checklist-de-norma</strong><p>O que conferir pela norma, sem copiar o texto da ABNT.</p><em>"checklist de norma da alvenaria"</em><small>Obra e projeto</small></div>
+        <div class="skill"><strong>minha-cidade</strong><p>Plano diretor, código de obras e uso do solo da sua cidade, com link e data.</p><em>"o que a lei da cidade diz do lote X?"</em><small>Núcleo</small></div>
+        <div class="skill"><strong>ata-de-reuniao</strong><p>Separa decisões, ações e prazos, e pede ok antes de levar para as tarefas.</p><em>"faz a ata dessa reunião"</em><small>Núcleo</small></div>
+        <div class="skill"><strong>briefing-de-cliente</strong><p>Programa de necessidades a partir da conversa com o cliente.</p><em>"monta o briefing"</em><small>Arquitetura</small></div>
+      </div>
+    </div>
+  </article>
+  <article class="slide">
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">O dia a dia</span><span class="fim">Parte 7 · 3 de 5</span></div>
+    <div class="corpo cheio">
+      <h3>Ligar cada <b>módulo</b></h3>
+      <p>O prompt 05 tem um bloco por módulo. Mande só os dos módulos que a entrevista ligou, um por conversa, começando pelo mais urgente. Cada bloco organiza o módulo e testa a skill com um caso real seu.</p>
+      <div class="modulos-prompts"><div class="vidro prompt" id="prompt-05a"><header><span class="prompt-nome">Prompt 05A · Módulo Obra</span><button class="copiar" type="button" data-copiar="texto-05a"><b aria-hidden="true"></b><span>Copiar prompt</span></button></header><details><summary>Ver o texto do prompt</summary><pre id="texto-05a">Vamos ativar o módulo de obra. Modo professor ligado.
+1. Escolha comigo um empreendimento em obra e confira se a ficha dele está completa (fase, prazo, cliente, equipe, empreiteiros). Me pergunte o que faltar.
+2. Teste a skill diario-de-obra: vou te mandar um áudio (ou texto) da visita de hoje e as fotos. Monte o RDO pelo modelo e salve em 07-obra/ do empreendimento.
+3. Teste a skill relatorio-semanal-ao-cliente com o que já tiver da semana.
+4. Combine comigo o dia fixo do relatório semanal e ponha em TAREFAS.md.
+5. Me diga o que mais dá para fazer neste módulo depois (medição de empreiteiro, FVS, pós-obra) e quando faz sentido ligar cada uma.</pre></details></div><div class="vidro prompt" id="prompt-05b"><header><span class="prompt-nome">Prompt 05B · Módulo Projeto</span><button class="copiar" type="button" data-copiar="texto-05b"><b aria-hidden="true"></b><span>Copiar prompt</span></button></header><details><summary>Ver o texto do prompt</summary><pre id="texto-05b">Vamos ativar o módulo de projeto. Modo professor ligado.
+1. Escolha comigo um empreendimento e monte o índice de pranchas em 02-projetos/ (folha, título, revisão, data, onde está o arquivo).
+2. Teste a skill ler-prancha com uma prancha em PDF que eu mandar (de preferência o PDF exportado do CAD, não escaneado).
+3. Teste a skill conferir-quadro-de-areas com o quadro de áreas dessa prancha: confira as somas em Python e me mostre qualquer diferença.
+4. Teste a skill checklist-de-norma com as normas que se aplicam a esse projeto.
+5. Me diga o que mais dá para fazer neste módulo depois (interferências, pedido de esclarecimento, extrair quadros).</pre></details></div><div class="vidro prompt" id="prompt-05c"><header><span class="prompt-nome">Prompt 05C · Módulo Orçamento e prazo</span><button class="copiar" type="button" data-copiar="texto-05c"><b aria-hidden="true"></b><span>Copiar prompt</span></button></header><details><summary>Ver o texto do prompt</summary><pre id="texto-05c">Vamos ativar o módulo de orçamento e prazo. Modo professor ligado.
+1. Instale o sinapi-mcp seguindo ~/Downloads/kit-cerebro-engenharia-e-arquitetura/ferramentas/sinapi-mcp/LEIA-ME.md. Antes, me diga de onde vem, a licença, o que acessa e mostre o comando. Só rode com o meu ok.
+2. Me pergunte e guarde em 03-CONHECIMENTO/precos-de-referencia/: o estado e a tabela que uso (SINAPI desonerado ou não, outra tabela estadual), meu BDI e encargos, e o CUB do Sinduscon do meu estado com o mês.
+3. Teste a skill orcamento-sinapi com um serviço real meu (ex: um m² de alvenaria ou um m³ de concreto): preço só vindo do sinapi-mcp, com tabela, estado e mês.
+4. Me diga o que mais dá para fazer neste módulo depois (cronograma, comparar propostas, orçado x realizado).</pre></details></div><div class="vidro prompt" id="prompt-05d"><header><span class="prompt-nome">Prompt 05D · Módulo Empresa</span><button class="copiar" type="button" data-copiar="texto-05d"><b aria-hidden="true"></b><span>Copiar prompt</span></button></header><details><summary>Ver o texto do prompt</summary><pre id="texto-05d">Vamos ativar o módulo da empresa. Modo professor ligado.
+1. Me ajude a montar em 02-AREAS/minha-empresa/: equipe (em PESSOAS.md), empreiteiros e fornecedores principais, contratos em andamento (sem valor de terceiro que eu não queira guardar), certidões com vencimento, contas fixas com dia.
+2. Certidão ou conta que vence nos próximos 7 dias vai para o HOJE.md.
+3. Teste a skill fechamento-financeiro com o mês passado da empresa (vou te passar planilha ou export).
+4. Me ajude a montar o resumo mensal que mando ao contador, para eu só encaminhar.
+Lembre: valor pode entrar; senha, número de cartão e extrato linha a linha nunca.</pre></details></div><div class="vidro prompt" id="prompt-05e"><header><span class="prompt-nome">Prompt 05E · Módulo Incorporação</span><button class="copiar" type="button" data-copiar="texto-05e"><b aria-hidden="true"></b><span>Copiar prompt</span></button></header><details><summary>Ver o texto do prompt</summary><pre id="texto-05e">Vamos ativar o módulo de incorporação. Modo professor ligado.
+1. Para cada empreendimento em incorporação, complete a ficha: terreno, matrícula (só o número e o cartório), fase (viabilidade, aprovação, registro, vendas, obra), patrimônio de afetação (sim ou não).
+2. Crie 01-viabilidade/ e 05-incorporacao/ dentro dele e me diga o que guardar em cada uma.
+3. Me diga o que este módulo vai ganhar nas próximas atualizações (viabilidade de terreno, quadro de áreas NBR 12721, checklist de incorporação).
+Lembre: dado de comprador fica no sistema de vendas, nunca no cérebro.</pre></details></div><div class="vidro prompt" id="prompt-05f"><header><span class="prompt-nome">Prompt 05F · Módulo Arquitetura</span><button class="copiar" type="button" data-copiar="texto-05f"><b aria-hidden="true"></b><span>Copiar prompt</span></button></header><details><summary>Ver o texto do prompt</summary><pre id="texto-05f">Vamos ativar o módulo de arquitetura. Modo professor ligado.
+1. Escolha comigo um projeto e teste a skill briefing-de-cliente: vou te contar o que o cliente pediu (ou mandar o áudio da reunião). Monte o briefing e o programa de necessidades em 01-briefing/.
+2. Teste a skill memorial-descritivo com esse projeto.
+3. Use a skill minha-cidade no modo terreno para o lote desse projeto: zoneamento, recuos, taxa de ocupação e coeficiente de aproveitamento, com link e data da fonte.
+4. Me diga o que mais dá para fazer neste módulo depois (controle de alterações e horas, aprovação na prefeitura, relatório de visita).</pre></details></div><div class="vidro prompt" id="prompt-05g"><header><span class="prompt-nome">Prompt 05G · Módulo Pessoal</span><button class="copiar" type="button" data-copiar="texto-05g"><b aria-hidden="true"></b><span>Copiar prompt</span></button></header><details><summary>Ver o texto do prompt</summary><pre id="texto-05g">Vamos ativar o lado pessoal. Modo professor ligado.
+1. Me ajude a escrever em 02-AREAS/financeiro-pessoal/ como separo o dinheiro pessoal do da empresa, as contas fixas com dia de vencimento e as metas.
+2. Contas que vencem nos próximos 7 dias vão para o HOJE.md.
+3. Teste a skill fechamento-financeiro com o meu mês passado (vou te passar planilha ou export).
+4. Em 02-AREAS/vida-pessoal/, anote o que eu quiser acompanhar (saúde, família, casa, estudos).
+Lembre: valor pode entrar; senha, número de cartão e extrato linha a linha nunca.</pre></details></div><div class="vidro prompt" id="prompt-05h"><header><span class="prompt-nome">Prompt 05H · Módulo Carreira</span><button class="copiar" type="button" data-copiar="texto-05h"><b aria-hidden="true"></b><span>Copiar prompt</span></button></header><details><summary>Ver o texto do prompt</summary><pre id="texto-05h">Vamos ativar o módulo de carreira. Modo professor ligado.
+1. Ligue as skills portfolio, conteudo-e-copy e proposta-e-contrato-por-etapa (estão na reserva). Me explique cada uma antes.
+2. Portfólio: escolha comigo 3 obras ou projetos já feitos e monte a ficha de cada um em 06-PORTFOLIO/ a partir das fotos e do que eu contar (meu papel, números, desafio, resultado).
+3. Conteúdo: olhe o que é público no meu LinkedIn e nas minhas redes, me sugira 3 pilares de conteúdo e 5 ideias tiradas do meu diário de obra e do portfólio. Escreva uma legenda curta para a primeira. Nada de dado de cliente sem autorização dele.
+4. Proposta: monte o modelo da minha proposta por etapa com o que eu costumo cobrar (valor só se eu disser).</pre></details></div></div>
+    </div>
+  </article>
+  <article class="slide">
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">O dia a dia</span><span class="fim">Parte 7 · 4 de 5</span></div>
+    <div class="corpo topo-alinhado">
+      <div>
+        <h3>A semana e os <b>erros comuns</b></h3>
+        <p>Uma vez por semana, o prompt 08 revisa tudo: distribui a entrada, aponta obras paradas e tarefas sem prazo. Depois da primeira vez, basta dizer <strong>"faz a revisão da semana"</strong>.</p>
+        <ul>
+          <li><strong>Configurar em vez de usar.</strong> O valor está nos RDOs e nas decisões guardadas, não no sistema bonito.</li>
+          <li><strong>Ligar tudo de uma vez.</strong> Use uma semana, anote o que faltou, só então ligue mais.</li>
+          <li><strong>Copiar a prancha para dentro.</strong> O cofre é o índice: a nota diz onde está o arquivo.</li>
+          <li><strong>Conversa infinita.</strong> Assunto novo, conversa nova.</li>
+        </ul>
+      </div>
+      <div><div class="vidro prompt" id="prompt-08"><header><span class="prompt-nome">Prompt 08 · revisão semanal</span><button class="copiar" type="button" data-copiar="texto-08"><b aria-hidden="true"></b><span>Copiar prompt</span></button></header><dl class="prompt-info"><div><dt>Quando mandar</dt><dd>uma vez por semana (sugestão: sexta à tarde ou segunda de manhã). Depois da primeira vez, basta dizer &quot;faz a revisão da semana&quot;.</dd></div><div><dt>O que faz</dt><dd>limpa o cofre, distribui a entrada, aponta tarefas, obras e planos parados e sugere a evolução do sistema.</dd></div></dl><details><summary>Ver o texto do prompt</summary><pre id="texto-08">Faz a revisão da semana com a skill revisar-cofre. Primeiro só me mostre a lista, sem mexer em nada.
+
+Depois da faxina, responda:
+1. Qual obra ou plano ficou parado e o que está travando (eu, cliente, prefeitura, empreiteiro)?
+2. Qual tarefa eu repeti esta semana que poderia virar skill?
+3. Tem skill na reserva que eu deveria ligar, pelo que fiz esta semana?
+4. Alguma norma ou lei guardada com mais de 1 ano sem conferir?
+5. Qual é o próximo passo para o cérebro evoluir, olhando o como-o-sistema-evolui.md?
+
+Salve o resumo no diário e um ponto no histórico.</pre></details></div></div>
+    </div>
+  </article>
+  <article class="slide">
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">O dia a dia</span><span class="fim">Parte 7 · 5 de 5</span></div>
+    <div class="corpo topo-alinhado">
+      <div>
+        <h3>Como o cérebro <b>evolui</b></h3>
+        <ol class="passos" style="margin-top:20px">
+          <li><div><strong>Agora:</strong> cofre, skills e o hábito diário. Prompt 07 quando entrar obra nova ou um plano longo (uma certificação, o site do escritório).</div></li>
+          <li><div><strong>Depois de uns dias:</strong> skills de fora, opcionais, uma por vez (prompt 06).</div></li>
+          <li><div><strong>Depois de umas 2 semanas:</strong> conectores, só lendo: Agenda, Drive e, se quiser, Gmail (prompt 09). Empregado só liga o que lê dado da empresa com autorização dela.</div></li>
+          <li><div><strong>Sempre:</strong> tarefa feita duas vezes vira candidata a skill nova. O Claude sugere quando perceber a repetição.</div></li>
+        </ol>
+      </div>
+      <div><div class="vidro prompt" id="prompt-07"><header><span class="prompt-nome">Prompt 07 · obra nova e planos longos</span><button class="copiar" type="button" data-copiar="texto-07"><b aria-hidden="true"></b><span>Copiar prompt</span></button></header><dl class="prompt-info"><div><dt>Quando mandar</dt><dd>quando entrar um empreendimento novo, ou quando tiver um trabalho que vai levar mais de uma conversa e não é obra (tirar uma certificação, montar o site, mudar de escritório).</dd></div><div><dt>O que faz</dt><dd>cria a pasta e a ficha do empreendimento, ou o cartão do plano, com passos que qualquer conversa nova retoma de onde parou.</dd></div></dl><details><summary>Ver o texto do prompt</summary><pre id="texto-07">Tenho [UM EMPREENDIMENTO NOVO / UM PLANO QUE VAI LEVAR VÁRIAS CONVERSAS]: [DESCREVA].
+
+Se for empreendimento:
+1. Me faça até 4 perguntas: empresa (se atendo várias), tipo, cidade, fase, prazo, cliente e onde ficam os arquivos.
+2. Crie a pasta em 01-EMPREENDIMENTOS/ (ou dentro da empresa em 01-EMPRESAS/) com a 00-ficha-do-empreendimento.md pelo 99-MODELOS/modelo-ficha-do-empreendimento.md e só as subpastas dos módulos que tenho ligados.
+3. Se for numa cidade que ainda não está em 03-CONHECIMENTO/legislacao-municipal/, rode a skill minha-cidade para ela.
+4. Crie a seção dele no TAREFAS.md com os primeiros passos e prazos.
+
+Se for plano:
+1. Me faça até 4 perguntas para entender o objetivo, o prazo e o que já foi decidido.
+2. Crie o cartão em 07-PLANOS/ pelo modelo-plano.md, com os passos numerados (cada um com &quot;depende de&quot; e &quot;como saber que deu certo&quot;).
+
+Nos dois casos: me explique como retomar numa conversa nova (&quot;continua a obra [nome]&quot; ou &quot;continua o plano [nome]&quot;) e comece pelo primeiro passo livre, se eu disser que pode.</pre></details></div><div class="vidro prompt" id="prompt-06"><header><span class="prompt-nome">Prompt 06 · skills de fora (opcionais)</span><button class="copiar" type="button" data-copiar="texto-06"><b aria-hidden="true"></b><span>Copiar prompt</span></button></header><dl class="prompt-info"><div><dt>Quando mandar</dt><dd>quando o básico estiver rodando (uns dias de uso).</dd></div><div><dt>O que faz</dt><dd>instala skills prontas de repositórios públicos e conhecidos, uma por vez, com explicação e o seu ok.</dd></div></dl><details><summary>Ver o texto do prompt</summary><pre id="texto-06">Quero instalar skills de fora, uma por vez, nesta ordem: obsidian-bases + json-canvas + obsidian-markdown, depois watch, depois agent-reach.
+
+Para cada uma:
+1. Me diga de qual repositório oficial vem, a licença e o que a skill acessa no meu computador.
+2. Baixe o repositório numa pasta temporária, leia o SKILL.md e me diga se tem algo estranho (comando que manda dado para fora, pede senha, mexe fora da pasta).
+3. Copie só a pasta da skill para .claude/skills/ deste cofre. Se isso passar de 16 skills ativas, me pergunte qual pode ir para a reserva.
+4. Se precisar instalar programa (ffmpeg, yt-dlp, python), me mostre o comando e de onde vem, e só rode com o meu ok.
+5. No agent-reach: só os canais sem login. Nunca ligar conta minha de rede social.
+6. Teste a skill com um exemplo real e acrescente na tabela de skills do INICIO.md.
+7. Com a obsidian-bases instalada, monte um painel com todos os meus empreendimentos por fase e prazo.</pre></details></div><div class="vidro prompt" id="prompt-09"><header><span class="prompt-nome">Prompt 09 · conectores (fase 2)</span><button class="copiar" type="button" data-copiar="texto-09"><b aria-hidden="true"></b><span>Copiar prompt</span></button></header><dl class="prompt-info"><div><dt>Quando mandar</dt><dd>depois de umas 2 semanas usando a fase 1.</dd></div><div><dt>O que faz</dt><dd>liga, só para leitura e um por vez, o que você topar: <strong>Google Agenda</strong>, <strong>Drive</strong> (planilhas e pastas de obra) e, se quiser, <strong>Gmail</strong>. Conta bancária e e-mail pessoal: nunca.</dd></div></dl><details><summary>Ver o texto do prompt</summary><pre id="texto-09">Quero começar a fase 2: conectores. Modo professor ligado.
+
+1. Me explique o que é um conector, o que você passa a ler em cada um (Google Agenda, Drive, Gmail) e o que continua sem acesso.
+2. Se eu trabalho como empregado ou atendo empresas, me lembre de conferir se posso ligar conector que lê arquivo ou e-mail delas.
+3. Me guie para ligar um por vez: primeiro a Agenda, depois o Drive, e o Gmail só se eu quiser.
+4. Grave no CLAUDE.md a regra: conectores só leem; enviar e-mail, criar evento ou mexer em arquivo só quando eu pedir naquela conversa.
+5. Teste cada um com uma pergunta real (&quot;o que tenho amanhã?&quot;, &quot;qual a última revisão da planta da obra X no Drive?&quot;, &quot;tem e-mail do cliente sem resposta?&quot;).
+6. Pelo como-o-sistema-evolui.md, me diga o que mais faz sentido para mim nesta fase: Sienge (só leitura), IFC, planilha financeira, e as skills da reserva que o meu uso pede.</pre></details></div></div>
+    </div>
+  </article>
+</section>
+
+<section class="glossario" aria-labelledby="titulo-glossario">
+  <h2 class="titulo-secao" id="titulo-glossario">Glossário, <span>para voltar quando precisar</span></h2>
+  <dl>
+    <div><dt>Agente</dt><dd>IA que trabalha numa pasta do seu computador: lê, escreve e roda comandos com a sua permissão.</dd></div>
+    <div><dt>Contexto</dt><dd>Tudo que a IA enxerga numa conversa: mensagem, arquivos lidos e histórico.</dd></div>
+    <div><dt>Token</dt><dd>O pedaço de texto que a IA lê e escreve. Mede o custo e o limite.</dd></div>
+    <div><dt>Prompt</dt><dd>A mensagem que você manda para a IA.</dd></div>
+    <div><dt>Skill</dt><dd>Habilidade pronta: um passo a passo que o Claude segue quando você pede algo parecido.</dd></div>
+    <div><dt>Módulo</dt><dd>Um pacote de pastas, skills e modelos (obra, projeto, orçamento…) que a entrevista liga.</dd></div>
+    <div><dt>Cofre</dt><dd>A pasta do seu segundo cérebro (no Obsidian se chama "vault").</dd></div>
+    <div><dt>CLAUDE.md</dt><dd>As regras do cérebro, que o Claude lê antes de tudo, inclusive as de responsabilidade técnica.</dd></div>
+    <div><dt>Git</dt><dd>Histórico da pasta: guarda fotos do cérebro para voltar no tempo. Fica só no seu computador.</dd></div>
+    <div><dt>Conector</dt><dd>Ligação do Claude com outro serviço, como agenda ou Drive. Começa só lendo.</dd></div>
+    <div><dt>RDO</dt><dd>Relatório diário de obra: clima, efetivo, serviços, ocorrências. Mora na pasta da obra.</dd></div>
+    <div><dt>FVS</dt><dd>Ficha de verificação de serviço, com as tolerâncias do projeto ou do procedimento.</dd></div>
+    <div><dt>SINAPI</dt><dd>Tabela de preços e composições da Caixa, por estado e mês. A fonte de preço do kit.</dd></div>
+    <div><dt>CUB</dt><dd>Custo unitário básico de construção por m², publicado pelo Sinduscon de cada estado.</dd></div>
+    <div><dt>Obsidian</dt><dd>App grátis que mostra as notas do cérebro e as ligações entre elas.</dd></div>
+  </dl>
+</section>
+
+<section class="baixar" id="baixar">
+  <article class="slide">
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">Downloads</span><span class="fim">[ kit ]</span></div>
+    <div class="corpo">
+      <div>
+        <h3>Tudo num <b>zip só</b></h3>
+        <ul>
+          <li><strong>cofre-modelo:</strong> as pastas, painéis, modelos de nota, buscador e as permissões iniciais.</li>
+          <li><strong>25 skills</strong>, até 16 ligadas no dia 1 e o resto na reserva.</li>
+          <li><strong>10 prompts</strong>, de 00 a 09, na ordem deste manual.</li>
+          <li><strong>21 modelos</strong>: RDO, FVS, ata, relatório semanal, orçamento, memorial, proposta por etapa e mais.</li>
+          <li><strong>Índice de normas e leis</strong>, com edição, grau de certeza e link oficial.</li>
+          <li><strong>Instalador do sinapi-mcp</strong> para Mac e Windows, e os créditos de cada peça de fora.</li>
+        </ul>
+      </div>
+      <div class="vidro" style="text-align:center;padding:34px 24px">
+        <p style="margin:0 auto 22px;font:300 30px/1.1 var(--display);letter-spacing:-.03em;color:var(--texto)">kit-cerebro-engenharia-e-arquitetura.zip</p>
+        <a class="acao clara" href="https://drive.google.com/uc?export=download&id=1n2k_cyj5FSrPSGiuZrPA4EB3xa5E1-10" target="_blank" rel="noopener">Baixar o kit no Google Drive</a>
+        <p class="legenda" style="margin:16px auto 0">Descompacte em Downloads e siga a parte 5.</p>
+      </div>
+    </div>
+  </article>
+</section>
+</main>
+
+<footer class="fim-manual">
+  <img class="cena" src="assets/cenas/horizonte.webp" alt="" loading="lazy" decoding="async">
+  <h2>Obrigado por chegar <b>até aqui</b>.</h2>
+  <p>Que o seu cérebro de obra cresça junto com a sua carreira: obras bem registradas, projetos conferidos, decisões guardadas e mais tempo para o que só você sabe fazer. Boa trajetória.</p>
+  <div class="contato">
+    <div class="vidro"><h3>Consultoria especializada</h3><p>Quer ajuda para montar e ajustar o cérebro para a sua empresa ou escritório, com a sua equipe? Eu faço junto com você.</p></div>
+    <div class="vidro"><h3>Agente pessoal</h3><p>Um assistente que você chama pelo celular, ligado ao seu cérebro, para registrar a obra e responder no dia a dia.</p></div>
+    <div class="vidro"><h3>Fale comigo</h3><p><a href="mailto:contato@nascocompany.com">contato@nascocompany.com</a><br><a href="https://wa.me/5573999369600" target="_blank" rel="noopener">(73) 99936-9600</a></p></div>
+  </div>
+  <p class="credito-final">Modelo e manual desenvolvidos por <strong>Nasco</strong>.</p>
+</footer>
+<p class="rodape">Fotos do Pexels (licença livre), tratadas para este manual.</p>
+<div class="aviso-copia" role="status" aria-live="polite">Copiado</div>
+
+<script>
+(function(){
+  var corpo=document.body;
+  function guardar(v){try{localStorage.setItem('programa-engenharia',v)}catch(e){}}
+  function ler(){try{return localStorage.getItem('programa-engenharia')}catch(e){return null}}
+  function escolher(p){
+    corpo.dataset.programa=p;
+    document.querySelectorAll('[data-escolher]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.escolher===p?'true':'false')});
+    guardar(p);
+  }
+  var salvo=ler(); if(salvo==='vscode'||salvo==='app')escolher(salvo);
+  document.querySelectorAll('[data-escolher]').forEach(function(b){b.addEventListener('click',function(){escolher(b.dataset.escolher)})});
+
+  var aviso=document.querySelector('.aviso-copia'),tempo;
+  function avisar(t){aviso.textContent=t;aviso.classList.add('mostrar');clearTimeout(tempo);tempo=setTimeout(function(){aviso.classList.remove('mostrar')},1800)}
+  function copiar(texto,botao){
+    var ok=function(){avisar('Copiado. Agora cole no Claude.');if(botao){botao.classList.add('feito');setTimeout(function(){botao.classList.remove('feito')},2000)}};
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(texto).then(ok,function(){reserva(texto)?ok():avisar('Não deu para copiar. Selecione o texto e copie.')})}
+    else{reserva(texto)?ok():avisar('Não deu para copiar. Selecione o texto e copie.')}
+  }
+  function reserva(texto){var a=document.createElement('textarea');a.value=texto;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();var r=false;try{r=document.execCommand('copy')}catch(e){}a.remove();return r}
+  document.querySelectorAll('[data-copiar]').forEach(function(b){b.addEventListener('click',function(){copiar(document.getElementById(b.dataset.copiar).textContent,b)})});
+
+  var marcadores=document.querySelectorAll('.trilho-partes a'),rotulo=document.getElementById('parte-atual');
+  if('IntersectionObserver' in window){
+    var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var n=+e.target.dataset.parte;marcadores.forEach(function(m,i){if(i===n-1)m.setAttribute('aria-current','true');else m.removeAttribute('aria-current')});rotulo.textContent=String(n).padStart(2,'0')+' / 07'}})},{rootMargin:'-40% 0px -55% 0px'});
+    document.querySelectorAll('[data-parte]').forEach(function(s){obs.observe(s)});
+    document.querySelectorAll('.parte').forEach(function(s){var f=s.previousElementSibling;if(f&&f.dataset.parte){s.dataset.parte=f.dataset.parte;obs.observe(s)}});
+  }
+
+  // movimento com a rolagem: o sol da colunata gira e as cenas fazem parallax (desligado com "reduzir movimento")
+  var poucoMovimento=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!poucoMovimento&&'IntersectionObserver' in window){
+    document.documentElement.classList.add('com-movimento');
+    var abertura=document.querySelector('.abertura'),cenasNaTela=new Set(),agendado=false;
+    var revelar=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visivel');revelar.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.slide,.grade-capas').forEach(function(s){revelar.observe(s)});
+    var vigia=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?cenasNaTela.add(e.target):cenasNaTela.delete(e.target)});pedirQuadro()});
+    document.querySelectorAll('.cena-parte').forEach(function(s){vigia.observe(s)});
+    function atualizar(){
+      agendado=false;
+      var alturaTela=innerHeight,y=scrollY,forca=innerWidth<860?.6:1;
+      if(y<alturaTela*1.2){
+        abertura.style.setProperty('--sol',Math.min(1,Math.max(0,y/(alturaTela*.7))).toFixed(3));
+        abertura.style.setProperty('--rolar',(y*forca).toFixed(1)+'px');
+      }
+      cenasNaTela.forEach(function(s){
+        var r=s.getBoundingClientRect(),progresso=(alturaTela-r.top)/(alturaTela+r.height)-.5;
+        s.style.setProperty('--foto-y',(progresso*r.height*.16*forca).toFixed(1)+'px');
+        s.style.setProperty('--titulo-y',(progresso*r.height*-.14*forca).toFixed(1)+'px');
+      });
+    }
+    function pedirQuadro(){if(!agendado){agendado=true;requestAnimationFrame(atualizar)}}
+    addEventListener('scroll',pedirQuadro,{passive:true});
+    addEventListener('resize',pedirQuadro);
+    atualizar();
+  }
+})();
+</script>
+</body>
+</html>
