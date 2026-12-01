@@ -293,7 +293,9 @@ body.travado{overflow:hidden}
 <script>
 (function(){
   var porta=document.getElementById('porta');
-  function liberado(){try{return localStorage.getItem('manual-liberado')==='sim'}catch(e){return false}}
+  // Liberação vale 24 horas. Chave nova (liberado-ate) zera quem entrou antes de 01/12/2026.
+  var VALIDADE_EM_MS=24*60*60*1000;
+  function liberado(){try{return Number(localStorage.getItem('manual-liberado-ate'))>Date.now()}catch(e){return false}}
   function abrir(){porta.remove();document.body.classList.remove('travado')}
   if(liberado()){abrir();return}
   document.body.classList.add('travado');
@@ -308,7 +310,7 @@ body.travado{overflow:hidden}
     erro.textContent='';
     var botao=form.querySelector('button');botao.disabled=true;botao.textContent='Abrindo...';
     var dados=new URLSearchParams();dados.append('nome',nome);dados.append('email',email);dados.append('telefone',telefone);dados.append('versao','so-email');
-    var fim=function(){try{localStorage.setItem('manual-liberado','sim')}catch(e){}abrir()};
+    var fim=function(){try{localStorage.setItem('manual-liberado-ate',String(Date.now()+VALIDADE_EM_MS))}catch(e){}abrir()};
     var url='https://script.google.com/macros/s/AKfycbytjR27q9jtmfLHECIRRQaqcmpAAkfZlaMkGOJyUjbojGHH4K7prHAGdu_1hJsfO3_S/exec',feito=false;
     var sair=function(){if(!feito){feito=true;fim()}};
     var reserva=function(){fetch(url,{method:'POST',mode:'no-cors',body:dados}).then(sair,sair)};
