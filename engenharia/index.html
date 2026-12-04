@@ -288,6 +288,254 @@ h1 b{font-weight:600}
   .fim-manual{padding:110px 16px 80px}
 }
 @media (max-width:480px){.escada{grid-template-columns:1fr;gap:12px}.degrau{min-height:0!important}.vagas{grid-template-columns:repeat(4,1fr)}}
+/* Parte 5: passo a passo com prints (modelo único dos manuais; gerado para dentro do <style> pelo gerar-site.py) */
+.trilho-etapas{max-width:1240px;margin:0 auto 28px;display:flex;gap:10px;flex-wrap:wrap}
+.trilho-etapas a{font:500 13px var(--mono);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:1px solid var(--linha);border-radius:10px;padding:10px 14px;color:var(--texto-2)}
+.trilho-etapas a b{color:var(--cor);font-weight:600;margin-right:6px}
+.etapa-titulo{max-width:1240px;margin:70px auto 22px;display:grid;gap:10px}
+.etapa-titulo h3{font:200 clamp(34px,4.4vw,58px)/1 var(--display);letter-spacing:-.045em}
+.etapa-titulo h3 b{font-weight:600}
+.etapa-titulo p{color:var(--texto-2);max-width:60ch}
+
+.passo .corpo{grid-template-columns:.85fr 1.15fr;align-items:start}
+.passo .num-grande{font:200 64px/1 var(--display);letter-spacing:-.05em;color:var(--cor);margin-bottom:10px}
+.passo h4{font:300 30px/1.12 var(--display);letter-spacing:-.035em;margin-bottom:14px}
+.passo h4 b{font-weight:600}
+.passo .faca{list-style:none;padding:0 !important;display:grid;gap:10px;margin:16px 0 0}
+.passo .faca li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:16px}
+.passo .faca li::before{content:"";width:8px;height:8px;margin:9px 0 0 6px;border-radius:50%;background:var(--cor)}
+.passo .faca li strong{color:var(--texto)}
+.passo .ver{margin-top:18px;border-left:2px solid var(--cor);padding:4px 0 4px 14px;font-size:15px;color:#d7dee8}
+.passo .ver span{display:block;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--cor);margin-bottom:2px}
+.passo .dica{margin-top:14px;font-size:14px;color:var(--texto-2)}
+.passo .dica strong{color:#d7dee8}
+.tecla{display:inline-block;font:500 13px var(--mono);border:1px solid rgba(255,255,255,.25);border-bottom-width:2px;border-radius:6px;padding:0 6px;color:var(--texto)}
+
+/* moldura do print, desenhada em 720x450 e escalada para caber */
+.print{margin:0}
+.print .tela-print{position:relative;width:100%;aspect-ratio:720/450;border-radius:12px;overflow:hidden;box-shadow:0 30px 80px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.14)}
+.print .palco{position:absolute;left:0;top:0;width:720px;height:450px;transform-origin:0 0;transform:scale(var(--s,1));font:13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#ccc}
+.print figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font:500 12px var(--mono);color:#ffffffad;letter-spacing:.03em}
+.print figcaption b{color:var(--cor);font-weight:600}
+
+/* marcador de clique */
+.alvo{position:relative;outline:2px solid var(--cor);outline-offset:3px;border-radius:6px;box-shadow:0 0 0 7px color-mix(in srgb,var(--cor) 22%,transparent)}
+.alvo::after{content:attr(data-n);position:absolute;top:-15px;right:-15px;width:24px;height:24px;border-radius:50%;background:var(--cor);color:#04060a;font:700 13px/24px -apple-system,sans-serif;text-align:center;box-shadow:0 0 0 3px #04060a;z-index:5}
+.alvo.esq::after{right:auto;left:-15px}
+.alvo.baixo::after{top:auto;bottom:-15px}
+
+/* barra de janela do Mac */
+.jan{position:absolute;inset:0;display:flex;flex-direction:column}
+.jan-topo{height:30px;flex:none;display:flex;align-items:center;gap:8px;padding:0 12px;font-size:12px;color:#9a9a9a}
+.jan-topo i{width:11px;height:11px;border-radius:50%;background:#ff5f57}
+.jan-topo i+i{background:#febc2e}.jan-topo i+i+i{background:#28c840}
+.jan-topo span{flex:1;text-align:center;margin-right:50px}
+
+/* Finder e janelas do macOS */
+.mac{background:#1e1e1e}
+.mac .jan-topo{background:#2a2a2a;border-bottom:1px solid #000}
+.dmg{flex:1;display:flex;align-items:center;justify-content:center;gap:90px;background:#232323}
+.icone-app{display:grid;justify-items:center;gap:10px;font-size:13px;color:#eee;padding:10px}
+.icone-app .ic{width:96px;height:96px;border-radius:22px;display:grid;place-items:center}
+.ic-obsidian{background:linear-gradient(150deg,#2b2140,#120d1d);box-shadow:inset 0 0 0 1px #ffffff20}
+.ic-pasta{background:linear-gradient(#5aa9f5,#2c7fd8);border-radius:12px !important;height:80px !important;margin-top:16px}
+.ic-vscode{background:#1f1f1f;box-shadow:inset 0 0 0 1px #ffffff25}
+.seta-arraste{font:300 54px/1 -apple-system,sans-serif;color:var(--cor)}
+.finder{flex:1;display:grid;grid-template-columns:150px 1fr}
+.finder .pa{background:#262626;padding:12px 10px;font-size:12px;color:#bbb;display:grid;align-content:start;gap:6px}
+.finder .pa small{color:#777;font-size:10px;text-transform:uppercase;letter-spacing:.06em;margin:6px 0 2px}
+.finder .pa span{padding:3px 6px;border-radius:5px}
+.finder .pa span.sel{background:#3a3a3a;color:#fff}
+.finder .pm{background:#1e1e1e;padding:14px}
+.linha-arq{display:grid;grid-template-columns:22px 1fr 90px;gap:8px;align-items:center;padding:5px 8px;border-radius:5px;font-size:12.5px;color:#ddd}
+.linha-arq:nth-child(even){background:#232323}
+.linha-arq.sel{background:#0a64d6;color:#fff}
+.linha-arq em{font-style:normal;color:#888;font-size:11px}
+.linha-arq.sel em{color:#dde}
+.mini-pasta{width:18px;height:14px;border-radius:3px;background:#4c9cf0}
+.mini-app{width:18px;height:18px;border-radius:5px;background:#2f6fd0}
+.rodape-dialogo{display:flex;justify-content:flex-end;gap:10px;padding:10px 14px;background:#262626;border-top:1px solid #000}
+.bt-mac{font-size:12.5px;padding:4px 16px;border-radius:6px;background:#4a4a4a;color:#eee}
+.bt-mac.azul{background:#0a64d6;color:#fff}
+
+/* Obsidian */
+.obs{background:#1e1e1e}
+.obs .jan-topo{background:#1e1e1e}
+.obs-boas{flex:1;display:grid;grid-template-columns:200px 1fr}
+.obs-boas .pa{background:#262626;border-right:1px solid #333;padding:16px 12px;color:#777;font-size:12px}
+.obs-boas .pm{padding:26px 34px;display:grid;align-content:start;gap:4px}
+.obs-logo{display:grid;justify-items:center;gap:6px;margin-bottom:16px}
+.obs-logo .gema{width:46px;height:56px;background:linear-gradient(150deg,#a88bfa,#6c4fd8);clip-path:polygon(50% 0,100% 30%,82% 100%,18% 100%,0 30%)}
+.obs-logo strong{font-size:20px;color:#eee;font-weight:600}
+.obs-logo small{color:#777;font-size:11px}
+.obs-op{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;padding:12px 0;border-top:1px solid #333}
+.obs-op strong{display:block;color:#ddd;font-size:13.5px;font-weight:600}
+.obs-op span{color:#888;font-size:12px}
+.bt-obs{font-size:12.5px;padding:6px 16px;border-radius:6px;background:#3a3a3a;color:#ddd}
+.bt-obs.roxo{background:#7f5af0;color:#fff}
+.obs-dialogo{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);width:440px;background:#262626;border:1px solid #3d3d3d;border-radius:10px;padding:20px 22px;box-shadow:0 20px 60px #000c}
+.obs-dialogo h5{font-size:15px;color:#eee;font-weight:600;margin-bottom:16px}
+.campo-obs{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid #333}
+.campo-obs strong{display:block;color:#ddd;font-size:13px;font-weight:600}
+.campo-obs span{font-size:11.5px;color:#888}
+.entrada{background:#1b1b1b;border:1px solid #444;border-radius:6px;padding:5px 10px;font-size:12.5px;color:#eee;min-width:150px}
+.obs-app{flex:1;display:grid;grid-template-columns:42px 210px 1fr}
+.obs-faixa{background:#1b1b1b;border-right:1px solid #303030;display:grid;align-content:start;justify-items:center;gap:14px;padding-top:12px}
+.obs-faixa i{width:16px;height:16px;border:1.6px solid #888;border-radius:4px}
+.obs-lateral{background:#262626;border-right:1px solid #303030;padding:12px}
+.obs-lateral .cofre{font-size:12.5px;color:#ddd;font-weight:600;padding:5px 6px;border-radius:5px}
+.obs-lateral .vazio{font-size:11.5px;color:#777;margin-top:10px;padding:0 6px}
+.obs-centro{display:grid;place-items:center;text-align:center;color:#888;font-size:13px}
+.obs-centro b{display:block;color:#ccc;font-size:17px;font-weight:500;margin-bottom:10px}
+.obs-centro a{display:block;color:#a88bfa;text-decoration:none;margin-top:4px}
+
+/* VSCode (tema Dark Modern) */
+.vsc{background:#1f1f1f}
+.vsc .jan-topo{background:#181818;border-bottom:1px solid #2b2b2b}
+.vsc-corpo{flex:1;display:grid;grid-template-columns:44px 1fr;min-height:0}
+.vsc-corpo.com-lateral{grid-template-columns:44px 230px 1fr}
+.vsc-corpo.com-painel{grid-template-columns:44px 170px 1fr 250px}
+.atividade{background:#181818;border-right:1px solid #2b2b2b;display:grid;align-content:start;justify-items:center;gap:16px;padding-top:12px}
+.atividade i{display:block;width:20px;height:20px;border:1.8px solid #858585;border-radius:4px}
+.atividade i.ext{border:none;background:conic-gradient(#858585 0 0) 0 10px/9px 9px no-repeat,conic-gradient(#858585 0 0) 10px 10px/9px 9px no-repeat,conic-gradient(#858585 0 0) 0 0/9px 9px no-repeat,conic-gradient(#858585 0 0) 12px -2px/8px 8px no-repeat;transform:rotate(0)}
+.atividade i.ativo{border-color:#fff}
+.lateral{background:#181818;border-right:1px solid #2b2b2b;padding:10px;min-width:0}
+.lateral h6{font-size:11px;font-weight:600;letter-spacing:.04em;color:#bbb;margin-bottom:10px}
+.busca{background:#313131;border:1px solid #3c3c3c;border-radius:4px;padding:5px 8px;font-size:12px;color:#eee}
+.ext-item{display:grid;grid-template-columns:38px 1fr;gap:9px;margin-top:12px;padding:8px;border-radius:4px;background:#04395e}
+.ext-item .logo{width:38px;height:38px;border-radius:7px;background:#d97757;display:grid;place-items:center}
+.ext-item strong{display:block;font-size:12.5px;color:#fff;font-weight:600}
+.ext-item span{display:block;font-size:11px;color:#b9c7d6;margin:2px 0 6px}
+.ext-item .pub{color:#9cdcfe;font-size:11px}
+.bt-vsc{display:inline-block;font-size:11.5px;padding:2px 9px;border-radius:2px;background:#0078d4;color:#fff}
+.ext-item.apagado{background:transparent;opacity:.55}
+.ext-item.apagado .logo{background:#555}
+.editor{background:#1f1f1f;padding:30px 40px;min-width:0;position:relative}
+.editor .abas{position:absolute;left:0;right:0;top:0;height:30px;background:#181818;border-bottom:1px solid #2b2b2b;display:flex;align-items:stretch}
+.editor .abas span{padding:0 14px;display:flex;align-items:center;font-size:12px;color:#fff;background:#1f1f1f;border-right:1px solid #2b2b2b;border-top:1px solid #0078d4}
+.editor .abas .acoes{margin-left:auto;display:flex;align-items:center;gap:12px;padding-right:12px;background:none;border:none}
+.editor .abas .acoes span{padding:0;border:0;background:none}
+.faisca{width:20px;height:20px;display:grid;place-items:center}
+.faisca svg{width:16px;height:16px}
+.boas h5{font-size:26px;font-weight:300;color:#ddd;margin-top:30px}
+.boas p{color:#999;font-size:15px;margin-bottom:22px}
+.boas small{display:block;color:#ccc;font-size:13px;margin:14px 0 6px}
+.boas .ln{display:flex;gap:8px;align-items:center;color:#3794ff;font-size:13px;padding:3px 0;width:fit-content}
+.boas .ln i{width:14px;height:14px;border:1.5px solid #3794ff;border-radius:3px}
+.vsc-confia{position:absolute;inset:30px 0 0;background:#0007;display:grid;place-items:center}
+.caixa-confia{width:470px;background:#202020;border:1px solid #454545;border-radius:8px;padding:22px 24px;box-shadow:0 20px 60px #000}
+.caixa-confia h5{font-size:15px;color:#eee;font-weight:600;margin-bottom:10px;display:flex;gap:10px;align-items:center}
+.caixa-confia h5 i{width:20px;height:20px;border-radius:50%;border:2px solid #3794ff;flex:none}
+.caixa-confia p{font-size:12.5px;color:#aaa;margin-bottom:14px}
+.caixa-confia label{display:flex;gap:8px;align-items:center;font-size:12px;color:#bbb;margin-bottom:16px}
+.caixa-confia label i{width:13px;height:13px;border:1px solid #777;border-radius:3px}
+.caixa-confia .bts{display:flex;justify-content:flex-end;gap:10px}
+.caixa-confia .bts span{font-size:12.5px;padding:5px 12px;border-radius:3px;background:#313131;color:#ddd}
+.caixa-confia .bts span.azul{background:#0078d4;color:#fff}
+.painel-claude{background:#181818;border-left:1px solid #2b2b2b;display:flex;flex-direction:column;min-width:0}
+.painel-claude header{height:30px;display:flex;align-items:center;gap:8px;padding:0 10px;font-size:11.5px;color:#ccc;border-bottom:1px solid #2b2b2b}
+.painel-claude .meio{flex:1;padding:14px 12px;display:grid;align-content:start;gap:10px;font-size:12px;overflow:hidden}
+.painel-claude .meio.centro{align-content:center;justify-items:center;text-align:center}
+.bt-login{width:100%;text-align:left;border:1px solid #3c3c3c;border-radius:6px;padding:8px 10px;background:#222}
+.bt-login strong{display:block;font-size:12px;color:#eee;font-weight:600}
+.bt-login span{font-size:10.5px;color:#999}
+.caixa-msg{margin:10px;border:1px solid #3c3c3c;border-radius:8px;padding:9px 10px;font-size:11.5px;color:#888;background:#1f1f1f}
+.msg-voce{background:#2a2d31;border-radius:8px;padding:8px 10px;color:#ddd;font-size:11.5px}
+.msg-ia{color:#ccc;font-size:11.5px;line-height:1.6}
+.msg-ia b{color:#fff;font-weight:600}
+.navegador{position:absolute;left:70px;bottom:16px;width:330px;height:220px;border-radius:9px;overflow:hidden;background:#f5f4ef;box-shadow:0 20px 50px #000c,0 0 0 1px #0004}
+.navegador .url{height:26px;background:#e3e1da;display:flex;align-items:center;gap:6px;padding:0 10px;font-size:11px;color:#555}
+.navegador .url i{width:8px;height:8px;border-radius:50%;background:#c9c6bd}
+.navegador .url span{flex:1;background:#fff;border-radius:5px;padding:1px 8px;margin-left:6px}
+.navegador .pag{padding:22px 24px;color:#2b2a27;text-align:center}
+.navegador .pag strong{display:block;font-size:15px;margin:10px 0 6px;font-weight:600}
+.navegador .pag p{font-size:11.5px;color:#6b6860;margin-bottom:16px}
+.navegador .pag .bt{display:inline-block;background:#2b2a27;color:#fff;font-size:12px;padding:6px 22px;border-radius:7px}
+
+/* seletor de sistema: esconde o bloco do outro sistema */
+body[data-so=mac] [data-so=win], body[data-so=win] [data-so=mac]{display:none !important}
+/* janela no estilo Windows */
+body[data-so=win] .jan-topo i{display:none}
+body[data-so=win] .jan-topo span{text-align:left;margin:0}
+body[data-so=win] .jan-topo::after{content:"\5F\00A0\00A0\00A0\00A0\25A1\00A0\00A0\00A0\00A0\2715";flex:none;font:12px/1 -apple-system,"Segoe UI",sans-serif;color:#aaa;position:relative;top:-2px}
+/* terminal e PowerShell */
+.term{background:#0c0c0c}
+.term .jan-topo{background:#1f1f1f;border-bottom:1px solid #000}
+.term .saida{flex:1;padding:14px 16px;font:12px/1.65 ui-monospace,Menlo,Consolas,monospace;color:#d4d4d4;white-space:pre-wrap;overflow:hidden}
+.term .saida .pr{color:#6bd968}
+.term .saida .pr.win{color:#d4d4d4}
+.term .saida .cmd{color:#fff}
+.term .saida .ok{color:#7ee787}
+.term .saida .cin{color:#79c0ff}
+.term.win{background:#012456}
+.term.win .jan-topo{background:#0a1a33}
+.mesa{position:absolute;inset:0;background:radial-gradient(120% 90% at 30% 10%,#2c3e66,#0d1424 70%)}
+.spot{position:absolute;left:50%;top:30%;transform:translateX(-50%);width:470px;border-radius:14px;background:#2b2b2bee;box-shadow:0 30px 80px #000c,0 0 0 1px #ffffff22}
+.spot .campo{padding:14px 18px;font-size:22px;color:#eee;display:flex;gap:12px;align-items:center;border-bottom:1px solid #444}
+.spot .campo i{width:16px;height:16px;border:2px solid #aaa;border-radius:50%}
+.spot .res{border-radius:0 0 14px 14px;display:flex;gap:12px;align-items:center;padding:10px 16px;font-size:14px;color:#fff;background:#0a64d6}
+.spot .res b{width:26px;height:26px;border-radius:6px;background:#111;border:1px solid #555;font:600 11px ui-monospace,monospace;color:#ccc;display:grid;place-items:center}
+.iniciar{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);width:520px;height:330px;border-radius:10px;background:#242424f2;box-shadow:0 20px 70px #000c,0 0 0 1px #ffffff1a;padding:16px;display:grid;grid-template-rows:auto 1fr;gap:14px}
+.iniciar .campo{background:#1c1c1c;border:1px solid #3a3a3a;border-bottom:2px solid #4cc2ff;border-radius:18px;padding:7px 14px;font-size:13px;color:#eee}
+.iniciar .res{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.iniciar .melhor{background:#2e2e2e;border-radius:8px;padding:12px;display:flex;gap:10px;align-items:center;color:#eee;font-size:13px}
+.iniciar .melhor b{width:30px;height:30px;border-radius:6px;background:#012456;color:#fff;font:700 13px ui-monospace,monospace;display:grid;place-items:center}
+.iniciar .lado{background:#2a2a2a;border-radius:8px;padding:16px 12px;display:grid;justify-items:center;align-content:start;gap:10px;color:#eee;font-size:13px}
+.iniciar .lado b{width:46px;height:46px;border-radius:10px;background:#012456;color:#fff;font:700 18px ui-monospace,monospace;display:grid;place-items:center}
+.iniciar .lado span{width:100%;padding:5px 8px;border-radius:5px;font-size:12px;color:#ddd}
+.barra-tarefas{position:absolute;left:0;right:0;bottom:0;height:36px;background:#1c1c1ccc;border-top:1px solid #333;display:flex;justify-content:center;align-items:center;gap:12px}
+.barra-tarefas i{width:20px;height:20px;border-radius:4px;background:#3a3a3a}
+.barra-tarefas i:first-child{background:linear-gradient(90deg,#4cc2ff 0 45%,transparent 45% 55%,#4cc2ff 55%) 0 0/20px 9px no-repeat,linear-gradient(90deg,#4cc2ff 0 45%,transparent 45% 55%,#4cc2ff 55%) 0 11px/20px 9px no-repeat}
+.explorer{flex:1;display:grid;grid-template-columns:150px 1fr;background:#202020}
+.explorer .pa{background:#1c1c1c;padding:12px 10px;font-size:12px;color:#ccc;display:grid;align-content:start;gap:4px}
+.explorer .pa span{padding:4px 8px;border-radius:4px}
+.explorer .pa span.sel{background:#333}
+.explorer .pm{padding:12px}
+.explorer .end{grid-column:1/-1;background:#2b2b2b;border-bottom:1px solid #111;padding:6px 12px;font-size:12px;color:#ccc}
+.explorer .linha-arq{grid-template-columns:22px 1fr 120px}
+.explorer .linha-arq.sel{background:#264f78}
+.rodape-win{display:flex;justify-content:flex-end;align-items:center;gap:10px;padding:10px 14px;background:#202020;border-top:1px solid #111;font-size:12px;color:#ccc}
+.rodape-win .entrada{min-width:220px}
+.bt-win{font-size:12.5px;padding:5px 16px;border-radius:4px;background:#3a3a3a;color:#eee;border:1px solid #4a4a4a}
+.bt-win.azul{background:#4cc2ff;color:#000;border-color:#4cc2ff}
+.codigo-script{margin-top:12px;font:12.5px/1.6 var(--mono);white-space:pre;color:#e6ecf4;max-height:340px;overflow:auto;background:#0a0e14;border:1px solid var(--linha);border-radius:10px;padding:14px}
+.lista-faz{margin-top:14px;display:grid;gap:6px;font-size:15px}
+.lista-faz div{display:grid;grid-template-columns:auto 1fr;gap:10px}
+.lista-faz b{font:600 12px var(--mono);color:var(--cor);padding-top:3px}
+
+@media (max-width:860px){
+  .passo .corpo{grid-template-columns:1fr}
+  .passo .num-grande{font-size:48px}
+  .passo h4{font-size:25px}
+  .etapa-titulo{margin-top:50px}
+}
+
+.comando-inst{display:flex;align-items:center;gap:10px;margin-top:16px;background:#0a0e14;border:1px solid var(--linha);border-radius:10px;padding:8px 8px 8px 14px}
+.comando-inst code{background:none;padding:0;flex:1;white-space:normal;overflow-wrap:anywhere;font:13.5px var(--mono);color:var(--texto)}
+.comando-inst button{flex:none;font:500 12px var(--display);background:rgba(255,255,255,.1);color:var(--texto);border:0;border-radius:7px;padding:6px 10px;cursor:pointer}
+.seletor-so{display:inline-flex;width:fit-content;justify-self:start;gap:2px;padding:3px;border-radius:999px;border:1px solid var(--linha);margin-top:14px}
+.seletor-so button{font:500 13px var(--display);color:var(--texto-2);background:none;border:0;padding:6px 14px;border-radius:999px;cursor:pointer}
+.seletor-so button[aria-pressed=true]{background:var(--texto);color:#04060a}
+
+/* celular: terminal desenhado mais estreito para a letra ficar maior */
+@media (max-width:600px){
+  .tela-print.estreita{aspect-ratio:440/450}
+  .tela-print.estreita .palco{width:440px}
+  .tela-print.estreita .saida{font-size:13px}
+}
+/* janela de permissão do Windows (UAC) */
+.uac{position:absolute;inset:0;background:#0d1b2e;display:grid;place-items:center}
+.uac .caixa{width:440px;background:#1f1f1f;border:1px solid #3a3a3a;border-radius:8px;overflow:hidden;box-shadow:0 20px 60px #000c}
+.uac .cab{background:#2b2b2b;padding:10px 16px;font-size:12px;color:#ccc}
+.uac .meio{padding:18px 18px 8px;color:#eee}
+.uac .meio strong{display:block;font-size:17px;font-weight:600;margin-bottom:12px;line-height:1.3}
+.uac .meio span{font-size:12.5px;color:#aaa}
+.uac .bts{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px 18px 18px}
+.uac .bts span{text-align:center;padding:7px;border-radius:4px;font-size:13px;background:#3a3a3a;color:#eee}
+.uac .bts span.sim{background:#4cc2ff;color:#000}
+.dupla-print{display:grid;gap:22px;min-width:0}
+@media (max-width:600px){.tela-print.estreita .uac .caixa{width:400px}}
+
 </style>
 </head>
 <body data-programa="vscode">
@@ -770,34 +1018,34 @@ body.travado{overflow:hidden}
   <div class="titulo"><div class="rotulo">Parte 5 · Instalação</div><h2>Preparar o <b>canteiro</b></h2><p class="resumo">Os programas, o kit e os dois primeiros prompts. Uns 30 minutos.</p></div>
 </section>
 <section class="parte" style="--cor:var(--cobre)">
+  <!-- Parte 5: passo a passo com prints. Modelo único dos dois manuais (genérico e engenharia). Marcadores trocados pelo gerar-site.py de cada um. -->
   <article class="slide">
-    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">Instalação</span><span class="fim">Parte 5 · 1 de 3</span></div>
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">Instalação</span><span class="fim">Antes dos passos</span></div>
     <div class="corpo topo-alinhado">
       <div>
-        <h3>O que <b>instalar</b></h3>
-        <p>Instruções para <strong data-prog="vscode">o VS Code</strong><strong data-prog="app">o app do Claude</strong>. Troque no topo se usar o outro.</p>
-        <div class="aviso">Os passos de instalação mudam de vez em quando. Se algo falhar, o prompt 00 confere o seu computador e diz como resolver, com o link oficial.</div>
+        <h3>Escolha o seu <b>computador</b></h3>
+        <p>Os passos, atalhos e prints mudam conforme o seu sistema. Escolha aqui (dá para trocar a qualquer momento):</p>
+        <div class="seletor-so" role="group" aria-label="Sistema do computador"><button type="button" data-escolher-so="mac" aria-pressed="true">Mac</button><button type="button" data-escolher-so="win" aria-pressed="false">Windows</button></div>
+        <p>Cada passo mostra <strong>onde clicar</strong> (o número na tela) e <strong>o que você deve ver</strong> quando der certo.</p>
+        <div class="aviso">Os programas mudam de visual de vez em quando. Se um botão estiver num lugar um pouco diferente, procure pelo mesmo nome. Travou? Tire um print e mande no chat do Claude em claude.ai perguntando o que fazer.</div>
       </div>
       <ol class="passos">
-        <li><div><strong>Assinatura do Claude</strong> (Pro ou maior) em <a href="https://claude.com" target="_blank" rel="noopener">claude.com</a>, em Planos.</div></li>
-        <li><div><strong>Obsidian</strong> (grátis): baixe em <a href="https://obsidian.md" target="_blank" rel="noopener">obsidian.md</a> e instale.</div></li>
-        <li data-prog="vscode"><div><strong>VS Code</strong>: baixe em <a href="https://code.visualstudio.com" target="_blank" rel="noopener">code.visualstudio.com</a>. Depois, na barra da esquerda, abra <em>Extensões</em>, procure <strong>Claude Code</strong> (da Anthropic) e clique em Instalar.</div></li>
-        <li data-prog="app"><div><strong>App do Claude</strong>: baixe em <a href="https://claude.com/download" target="_blank" rel="noopener">claude.com/download</a> (Mac ou Windows) e entre com a sua conta.</div></li>
-        <li><div><strong>Git e Python</strong>: no Mac costumam vir; se faltar, cole <code>xcode-select --install</code> no Terminal. No Windows, o Claude te guia no prompt 00.</div></li>
-        <li><div><strong>Ditado por voz</strong> (opcional): falar em vez de digitar, inclusive na obra. Mac: VoiceInk ou o ditado do sistema. Windows: tecla Windows + H.</div></li>
+        <li><div><strong>Assinatura do Claude</strong> (Pro ou Max), feita em <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a>. Guarde o e-mail: é com ele que você entra no VSCode.</div></li>
+        <li><div><strong>O kit</strong> (zip), baixado e descompactado na pasta Downloads. O botão está no próximo slide.</div></li>
+        <li><div><strong>Todo o resto</strong> (Obsidian, VSCode, Git, Python e a extensão do Claude) o comando do passo 2 instala sozinho. Quem já tem algum, ele só atualiza.</div></li>
       </ol>
     </div>
   </article>
+
   <article class="slide" id="baixar-dentro">
-    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">Instalação</span><span class="fim">Parte 5 · 2 de 3</span></div>
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">Instalação</span><span class="fim">O kit</span></div>
     <div class="corpo">
       <div>
-        <h3>Baixar o kit e <b>abrir a pasta</b></h3>
+        <h3>Baixar o <b>kit</b></h3>
         <ol class="passos" style="margin-top:20px">
-          <li><div>Baixe o zip e descompacte na pasta <strong>Downloads</strong>. Vai aparecer a pasta <code>kit-cerebro-engenharia-e-arquitetura</code> (se o nome ficar diferente, renomeie).</div></li>
-          <li><div>Crie uma pasta vazia para o seu cérebro, por exemplo <code>Documentos/cerebro</code>.</div></li>
-          <li data-prog="vscode"><div>No VS Code: Arquivo &gt; Abrir Pasta &gt; escolha <code>cerebro</code>. Depois clique no ícone do Claude e entre com a sua conta.</div></li>
-          <li data-prog="app"><div>No app do Claude: abra a aba <strong>Code</strong> e escolha a pasta <code>cerebro</code>.</div></li>
+          <li><div>Clique em <strong>Baixar o kit no Google Drive</strong>. O arquivo vai para a pasta <strong>Downloads</strong>.</div></li>
+          <li><div><span data-so="mac">No Mac, dê dois cliques no zip: ele vira uma pasta.</span><span data-so="win">No Windows, clique com o botão direito no zip, <strong>Extrair tudo</strong> e depois <strong>Extrair</strong>.</span></div></li>
+          <li><div>Confira que apareceu a pasta <code>kit-cerebro-engenharia-e-arquitetura</code> dentro de Downloads. Se o nome ficou diferente (com "(1)" no fim, por exemplo), renomeie.</div></li>
         </ol>
       </div>
       <div class="vidro" style="text-align:center;padding:34px 24px">
@@ -807,8 +1055,751 @@ body.travado{overflow:hidden}
       </div>
     </div>
   </article>
+
+
+  <!-- ETAPA 0: INSTALAR TUDO -->
+  <header class="etapa-titulo" id="etapa-0">
+    <div class="rotulo">Etapa 0 · Instalar tudo</div>
+    <h3>Um comando, <b>tudo no lugar</b></h3>
+    <p>Acaba com o problema de versão velha, instalação pela metade e Python que não acha. Pode rodar quantas vezes quiser: ele instala o que falta e atualiza o que está velho.</p>
+    <div class="seletor-so" role="group" aria-label="Sistema do computador"><button type="button" data-escolher-so="mac" aria-pressed="true">Mac</button><button type="button" data-escolher-so="win" aria-pressed="false">Windows</button></div>
+  </header>
+
+  <article class="slide passo">
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">Instalar tudo</span><span class="fim">Passo 1</span></div>
+    <div class="corpo">
+      <div>
+        <div class="num-grande">01</div>
+        <h4 data-so="mac">Abrir o <b>Terminal</b></h4>
+        <h4 data-so="win">Abrir o <b>PowerShell</b></h4>
+        <ul class="faca" data-so="mac">
+          <li><div>Aperte <span class="tecla">⌘</span> + <span class="tecla">espaço</span>. Abre a busca do Mac (Spotlight).</div></li>
+          <li><div>Escreva <strong>Terminal</strong> e aperte <strong>Enter</strong>.</div></li>
+        </ul>
+        <ul class="faca" data-so="win">
+          <li><div>Clique no botão <strong>Iniciar</strong> (o logo do Windows) na barra de baixo.</div></li>
+          <li><div>Escreva <strong>PowerShell</strong>.</div></li>
+          <li><div>Clique em <strong>Abrir</strong>. Não precisa ser "como administrador".</div></li>
+        </ul>
+        <div class="ver"><span>O que você deve ver</span><span data-so="mac" style="display:inline;font:inherit;color:inherit;letter-spacing:0;text-transform:none;margin:0">Uma janela com texto e o cursor piscando, terminando em <code>%</code>.</span><span data-so="win" style="display:inline;font:inherit;color:inherit;letter-spacing:0;text-transform:none;margin:0">Uma janela azul ou preta terminando em <code>PS C:\Users\seu-nome&gt;</code>.</span></div>
+        <p class="dica">Parece coisa de programador, mas é só uma caixa onde você cola um texto. Não precisa escrever nada.</p>
+      </div>
+      <figure class="print" data-so="mac">
+        <div class="tela-print"><div class="palco">
+          <div class="mesa"></div>
+          <div class="spot">
+            <div class="campo"><i></i>Terminal</div>
+            <div class="res alvo" data-n="1"><b>&gt;_</b>Terminal<span style="margin-left:auto;font-size:12px;opacity:.8">Aplicativo</span></div>
+          </div>
+        </div></div>
+        <figcaption><span>⌘ + espaço, escreva Terminal, <b>1</b> Enter</span><span>ilustração da tela</span></figcaption>
+      </figure>
+      <figure class="print" data-so="win">
+        <div class="tela-print"><div class="palco">
+          <div class="mesa" style="background:radial-gradient(120% 90% at 50% 100%,#2a5a9a,#0b1a33 70%)"></div>
+          <div class="iniciar">
+            <div class="campo">PowerShell</div>
+            <div class="res">
+              <div><div style="font-size:12px;color:#aaa;margin-bottom:8px">Melhor correspondência</div><div class="melhor"><b>&gt;_</b><div>Windows PowerShell<br><span style="font-size:11px;color:#aaa">Aplicativo</span></div></div></div>
+              <div class="lado"><b>&gt;_</b>Windows PowerShell<span class="alvo" data-n="1" style="background:#3a3a3a">Abrir</span><span>Executar como administrador</span></div>
+            </div>
+          </div>
+          <div class="barra-tarefas"><i></i><i></i><i></i><i></i></div>
+        </div></div>
+        <figcaption><span>Iniciar, escreva PowerShell, <b>1</b> Abrir</span><span>ilustração da tela</span></figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <article class="slide passo">
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">Instalar tudo</span><span class="fim">Passo 2</span></div>
+    <div class="corpo">
+      <div>
+        <div class="num-grande">02</div>
+        <h4>Colar o <b>comando</b></h4>
+        <ul class="faca">
+          <li><div>Clique em <strong>Copiar</strong>:
+<div class="comando-inst" data-so="mac"><code id="cmd-mac">curl -fsSL https://manual.nascocompany.com/instalar-mac.sh | bash</code><button type="button" data-copiar="cmd-mac">Copiar</button></div>
+<div class="comando-inst" data-so="win"><code id="cmd-win">irm https://manual.nascocompany.com/instalar-windows.ps1 | iex</code><button type="button" data-copiar="cmd-win">Copiar</button></div></div></li>
+          <li><div>Clique dentro da janela e cole: <span data-so="mac"><span class="tecla">⌘</span> + <span class="tecla">V</span></span><span data-so="win">botão direito do mouse, ou <span class="tecla">Ctrl</span> + <span class="tecla">V</span></span>. Aperte <strong>Enter</strong>.</div></li>
+          <li data-so="mac"><div>Ele pede a <strong>senha do Mac</strong>. Digite e aperte Enter. A senha não aparece enquanto você digita: é normal.</div></li>
+          <li data-so="win"><div>O Windows vai perguntar algumas vezes <strong>"Deseja permitir que este aplicativo faça alterações?"</strong>. Clique em <strong>Sim</strong>.</div></li>
+          <li><div>Espere a conferência no fim. Leva de 5 a 15 minutos na primeira vez.</div></li>
+        </ul>
+        <div class="ver"><span>O que você deve ver</span>A <strong>CONFERÊNCIA</strong> com <b data-so="mac">✅</b><b data-so="win">[OK]</b> em Git, Python, VSCode, Obsidian e na extensão do Claude. Feche a janela e siga para o passo 3.</div>
+        <p class="dica"><strong>Apareceu algum ❌ ou [FALTA]?</strong> Rode o mesmo comando mais uma vez. Se continuar, copie a mensagem antes de fechar a janela e mande no chat do Claude. Se o problema for só a extensão, o passo 9 mostra como instalar à mão.</p>
+        <details>
+          <summary>O que o comando faz, linha por linha</summary>
+          <div class="lista-faz" data-so="mac">
+            <div><b>1</b><span>Instala o Homebrew, o instalador de programas do Mac, se ainda não tiver.</span></div>
+            <div><b>2</b><span>Git e Python: instala ou atualiza para a versão mais nova.</span></div>
+            <div><b>3</b><span>VSCode e Obsidian: instala se faltar. Se já tiver, deixa (os dois se atualizam sozinhos).</span></div>
+            <div><b>4</b><span>Instala ou atualiza a extensão oficial do Claude Code no VSCode.</span></div>
+            <div><b>5</b><span>Confere tudo e mostra ✅ ou ❌.</span></div>
+          </div>
+          <div class="lista-faz" data-so="win">
+            <div><b>1</b><span>Usa o winget, o instalador que já vem no Windows 10 e 11.</span></div>
+            <div><b>2</b><span>Git, Python 3, VSCode e Obsidian: instala o que falta e atualiza o que está velho.</span></div>
+            <div><b>3</b><span>Python já entra no PATH, que é o erro mais comum no Windows.</span></div>
+            <div><b>4</b><span>Instala ou atualiza a extensão oficial do Claude Code no VSCode.</span></div>
+            <div><b>5</b><span>Confere tudo. Se o Python ainda abrir a Microsoft Store, mostra como desligar o atalho falso.</span></div>
+          </div>
+          <pre class="codigo-script" data-so="mac"># Segundo cérebro by NASCO: instala o que falta e atualiza o que já existe (Mac)
+# Roda com: curl -fsSL &lt;endereço&gt;/instalar-tudo-mac.sh | bash
+
+echo &quot;&gt;&gt; Digite a senha do Mac (ela não aparece enquanto digita) e aperte Enter&quot;
+sudo -v
+
+# 1. Homebrew (o instalador de programas do Mac)
+if ! command -v brew &gt;/dev/null 2&gt;&amp;1; then
+  for b in /opt/homebrew/bin/brew /usr/local/bin/brew; do [ -x &quot;$b&quot; ] &amp;&amp; eval &quot;$(&quot;$b&quot; shellenv)&quot;; done
+fi
+if ! command -v brew &gt;/dev/null 2&gt;&amp;1; then
+  echo &quot;&gt;&gt; Instalando o Homebrew...&quot;
+  NONINTERACTIVE=1 /bin/bash -c &quot;$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)&quot;
+  for b in /opt/homebrew/bin/brew /usr/local/bin/brew; do [ -x &quot;$b&quot; ] &amp;&amp; eval &quot;$(&quot;$b&quot; shellenv)&quot;; done
+  grep -q &#x27;brew shellenv&#x27; ~/.zprofile 2&gt;/dev/null || echo &quot;eval \&quot;\$($(command -v brew) shellenv)\&quot;&quot; &gt;&gt; ~/.zprofile
+fi
+brew update
+
+# 2. Git e Python: instala ou atualiza
+for f in git python; do
+  if brew list &quot;$f&quot; &gt;/dev/null 2&gt;&amp;1; then echo &quot;&gt;&gt; Atualizando $f&quot;; brew upgrade &quot;$f&quot;
+  else echo &quot;&gt;&gt; Instalando $f&quot;; brew install &quot;$f&quot;; fi
+done
+
+# 3. VSCode e Obsidian: instala se não tiver (os dois se atualizam sozinhos depois)
+instalar_app() {
+  if brew list --cask &quot;$1&quot; &gt;/dev/null 2&gt;&amp;1; then echo &quot;&gt;&gt; Atualizando $2&quot;; brew upgrade --cask &quot;$1&quot;
+  elif [ -d &quot;/Applications/$2.app&quot; ]; then echo &quot;&gt;&gt; $2 já instalado (ele se atualiza sozinho)&quot;
+  else echo &quot;&gt;&gt; Instalando $2&quot;; brew install --cask &quot;$1&quot;; fi
+}
+instalar_app visual-studio-code &quot;Visual Studio Code&quot;
+instalar_app obsidian &quot;Obsidian&quot;
+
+# 4. Extensão do Claude Code no VSCode: instala ou atualiza
+CODE=&quot;/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code&quot;
+&quot;$CODE&quot; --install-extension anthropic.claude-code --force
+
+# 5. Conferência final
+echo &quot;&quot;; echo &quot;===== CONFERÊNCIA =====&quot;
+command -v git &gt;/dev/null &amp;&amp; echo &quot;✅ Git $(git --version | awk &#x27;{print $3}&#x27;)&quot; || echo &quot;❌ Git&quot;
+command -v python3 &gt;/dev/null &amp;&amp; echo &quot;✅ $(python3 --version)&quot; || echo &quot;❌ Python&quot;
+[ -d &quot;/Applications/Visual Studio Code.app&quot; ] &amp;&amp; echo &quot;✅ VSCode $(&quot;$CODE&quot; --version | head -1)&quot; || echo &quot;❌ VSCode&quot;
+[ -d &quot;/Applications/Obsidian.app&quot; ] &amp;&amp; echo &quot;✅ Obsidian&quot; || echo &quot;❌ Obsidian&quot;
+&quot;$CODE&quot; --list-extensions 2&gt;/dev/null | grep -qi anthropic.claude-code &amp;&amp; echo &quot;✅ Extensão Claude Code&quot; || echo &quot;❌ Extensão Claude Code&quot;
+echo &quot;Tudo ✅? Feche o Terminal e siga para o próximo passo do manual.&quot;
+</pre>
+          <pre class="codigo-script" data-so="win"># Segundo cerebro by NASCO: instala o que falta e atualiza o que ja existe (Windows 10 e 11)
+# Cole no PowerShell e aperte Enter. Se o Windows perguntar &quot;Deseja permitir...&quot;, clique em Sim.
+# Arquivo so com letras sem acento de proposito: o PowerShell antigo embaralha acento baixado da internet.
+
+if (-not (Get-Command winget -ErrorAction SilentlyContinue)) {
+  Write-Host &quot;[FALTA] Instalador de Aplicativo da Microsoft Store. Instale, feche e cole de novo.&quot; -ForegroundColor Red
+  Start-Process &quot;ms-windows-store://pdp/?ProductId=9NBLGGH4NNS1&quot;
+  return
+}
+$acordos = @(&#x27;--accept-package-agreements&#x27;,&#x27;--accept-source-agreements&#x27;,&#x27;--silent&#x27;,&#x27;-e&#x27;)
+
+function Instalar-Ou-Atualizar($id, $nome, $extra) {
+  $tem = winget list --id $id -e --accept-source-agreements 2&gt;$null | Select-String -SimpleMatch $id
+  if ($tem) { Write-Host &quot;&gt;&gt; Atualizando $nome&quot; -ForegroundColor Cyan; winget upgrade --id $id @acordos }
+  else      { Write-Host &quot;&gt;&gt; Instalando $nome&quot;  -ForegroundColor Cyan; winget install --id $id @acordos @extra }
+}
+
+Instalar-Ou-Atualizar &#x27;Git.Git&#x27; &#x27;Git&#x27; @()
+Instalar-Ou-Atualizar &#x27;Python.Python.3.13&#x27; &#x27;Python 3&#x27; @(&#x27;--override&#x27;,&#x27;/quiet InstallAllUsers=0 PrependPath=1 Include_launcher=1&#x27;)
+Instalar-Ou-Atualizar &#x27;Microsoft.VisualStudioCode&#x27; &#x27;VSCode&#x27; @()
+Instalar-Ou-Atualizar &#x27;Obsidian.Obsidian&#x27; &#x27;Obsidian&#x27; @()
+
+# Recarrega o PATH nesta janela para enxergar o que acabou de instalar
+$env:Path = [Environment]::GetEnvironmentVariable(&#x27;Path&#x27;,&#x27;Machine&#x27;) + &#x27;;&#x27; + [Environment]::GetEnvironmentVariable(&#x27;Path&#x27;,&#x27;User&#x27;)
+
+# Extensao do Claude Code no VSCode: instala ou atualiza
+code --install-extension anthropic.claude-code --force
+
+# Conferencia final
+Write-Host &quot;&quot;
+Write-Host &quot;===== CONFERENCIA =====&quot; -ForegroundColor Yellow
+function Conferir($ok, $texto) {
+  if ($ok) { Write-Host &quot;[OK]    $texto&quot; -ForegroundColor Green } else { Write-Host &quot;[FALTA] $texto&quot; -ForegroundColor Red }
+}
+Conferir (Get-Command git -ErrorAction SilentlyContinue) &quot;Git $(git --version 2&gt;$null)&quot;
+$py = ((python --version 2&gt;&amp;1) | Out-String).Trim()
+Conferir ($py -match &#x27;Python 3&#x27;) &quot;Python ($py)&quot;
+if ($py -notmatch &#x27;Python 3&#x27;) {
+  Write-Host &quot;   Se abriu a Microsoft Store: Configuracoes &gt; Aplicativos &gt; Configuracoes avancadas de aplicativos &gt;&quot; -ForegroundColor Red
+  Write-Host &quot;   Aliases de execucao do aplicativo &gt; desligue python.exe e python3.exe. Feche e abra o PowerShell.&quot; -ForegroundColor Red
+}
+Conferir (Get-Command code -ErrorAction SilentlyContinue) &quot;VSCode $((code --version 2&gt;$null) | Select-Object -First 1)&quot;
+Conferir ((Test-Path &quot;$env:LOCALAPPDATA\Programs\Obsidian&quot;) -or (Test-Path &quot;$env:ProgramFiles\Obsidian&quot;)) &quot;Obsidian&quot;
+Conferir ((code --list-extensions 2&gt;$null) -match &#x27;anthropic.claude-code&#x27;) &quot;Extensao Claude Code&quot;
+Write-Host &quot;Tudo [OK]? Feche o PowerShell e o VSCode (se estiver aberto) e siga o manual.&quot;
+</pre>
+        </details>
+      </div>
+      <div class="dupla-print">
+      <figure class="print" data-so="win">
+        <div class="tela-print estreita"><div class="palco">
+          <div class="uac"><div class="caixa">
+            <div class="cab">Controle de Conta de Usuário</div>
+            <div class="meio"><strong>Deseja permitir que este aplicativo faça alterações no seu dispositivo?</strong><span>Git, Python ou outro programa da lista. Editor verificado.</span></div>
+            <div class="bts"><span class="sim alvo" data-n="1">Sim</span><span>Não</span></div>
+          </div></div>
+        </div></div>
+        <figcaption><span><b>1</b> confira o nome: se for Git, Python, VSCode ou Obsidian, clique em Sim</span><span>ilustração da tela</span></figcaption>
+      </figure>
+      <figure class="print" data-so="mac">
+        <div class="tela-print estreita"><div class="palco">
+          <div class="jan term">
+            <div class="jan-topo"><i></i><i></i><i></i><span>voce · zsh</span></div>
+<div class="saida"><span class="pr">voce@Mac ~ %</span> <span class="cmd">curl -fsSL https://manual.nascocompany.com/instalar-mac.sh | bash</span>
+<span class="cin">&gt;&gt; Digite a senha do Mac</span>
+Password:
+<span class="cin">&gt;&gt; Atualizando git</span>
+<span class="cin">&gt;&gt; Instalando python</span>
+<span class="cin">&gt;&gt; Instalando Visual Studio Code</span>
+<span class="cin">&gt;&gt; Obsidian já instalado (ele se atualiza sozinho)</span>
+Extension 'anthropic.claude-code' was successfully installed.
+
+<span class="alvo esq" data-n="1" style="display:inline-block;padding:2px 6px">===== CONFERÊNCIA =====
+<span class="ok">✅ Git 2.52.0
+✅ Python 3.13.9
+✅ VSCode 1.107.0
+✅ Obsidian
+✅ Extensão Claude Code</span></span></div>
+          </div>
+        </div></div>
+        <figcaption><span><b>1</b> tudo ✅ no fim</span><span>ilustração (versões de exemplo)</span></figcaption>
+      </figure>
+      <figure class="print" data-so="win">
+        <div class="tela-print estreita"><div class="palco">
+          <div class="jan term win">
+            <div class="jan-topo"><i></i><i></i><i></i><span>Windows PowerShell</span></div>
+<div class="saida"><span class="pr win">PS C:\Users\voce&gt;</span> <span class="cmd">irm https://manual.nascocompany.com/instalar-windows.ps1 | iex</span>
+<span class="cin">&gt;&gt; Atualizando Git</span>
+<span class="cin">&gt;&gt; Instalando Python 3</span>
+<span class="cin">&gt;&gt; Atualizando VSCode</span>
+<span class="cin">&gt;&gt; Atualizando Obsidian</span>
+Extension 'anthropic.claude-code' was successfully installed.
+
+<span class="alvo esq" data-n="1" style="display:inline-block;padding:2px 6px">===== CONFERENCIA =====
+<span class="ok">[OK]    Git git version 2.52.0.windows.1
+[OK]    Python (Python 3.13.9)
+[OK]    VSCode 1.107.0
+[OK]    Obsidian
+[OK]    Extensao Claude Code</span></span></div>
+          </div>
+        </div></div>
+        <figcaption><span><b>1</b> tudo [OK] no fim</span><span>ilustração (versões de exemplo)</span></figcaption>
+      </figure>
+      </div>
+    </div>
+  </article>
+
+  <!-- ETAPA A: OBSIDIAN -->
+  <header class="etapa-titulo" id="etapa-a">
+    <div class="rotulo">Etapa A · Obsidian</div>
+    <h3>Criar a <b>pasta do cérebro</b></h3>
+    <p>O Obsidian cria a pasta para você. Tudo que a IA escrever vai morar nela.</p>
+    <div class="seletor-so" role="group" aria-label="Sistema do computador"><button type="button" data-escolher-so="mac" aria-pressed="true">Mac</button><button type="button" data-escolher-so="win" aria-pressed="false">Windows</button></div>
+  </header>
+
+  <article class="slide passo">
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">Obsidian</span><span class="fim">Passo 3</span></div>
+    <div class="corpo">
+      <div>
+        <div class="num-grande">03</div>
+        <h4>Criar um <b>cofre novo</b></h4>
+        <p>No Obsidian, a pasta do cérebro se chama <strong>cofre</strong> (vault, em inglês). É só uma pasta comum no seu computador.</p>
+        <ul class="faca">
+          <li><div>Abra o Obsidian: <span data-so="mac"><span class="tecla">⌘</span> + <span class="tecla">espaço</span>, escreva Obsidian, Enter.</span><span data-so="win">Iniciar, escreva Obsidian, clique nele.</span></div></li>
+          <li><div>Na linha <strong>Criar novo cofre</strong>, clique no botão roxo <strong>Criar</strong>.</div></li>
+        </ul>
+        <div class="ver"><span>O que você deve ver</span>Uma janela pedindo o nome do cofre e o lugar onde salvar.</div>
+        <p class="dica" data-so="mac"><strong>Apareceu "app baixado da internet"?</strong> Clique em Abrir.</p>
+      </div>
+      <figure class="print">
+        <div class="tela-print"><div class="palco">
+          <div class="jan obs">
+            <div class="jan-topo"><i></i><i></i><i></i><span></span></div>
+            <div class="obs-boas">
+              <div class="pa">Nenhum cofre ainda</div>
+              <div class="pm">
+                <div class="obs-logo"><div class="gema"></div><strong>Obsidian</strong><small>Versão 1.x</small></div>
+                <div class="obs-op"><div><strong>Criar novo cofre</strong><span>Criar um novo cofre do Obsidian dentro de uma pasta.</span></div><span class="bt-obs roxo alvo" data-n="1">Criar</span></div>
+                <div class="obs-op"><div><strong>Abrir pasta como cofre</strong><span>Escolher uma pasta existente de arquivos Markdown.</span></div><span class="bt-obs">Abrir</span></div>
+                <div class="obs-op"><div><strong>Abrir cofre do Obsidian Sync</strong><span>Sincronizar um cofre remoto (pago, não precisa).</span></div><span class="bt-obs">Entrar</span></div>
+              </div>
+            </div>
+          </div>
+        </div></div>
+        <figcaption><span><b>1</b> Criar, na linha "Criar novo cofre"</span><span>ilustração da tela</span></figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <article class="slide passo">
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">Obsidian</span><span class="fim">Passo 4</span></div>
+    <div class="corpo">
+      <div>
+        <div class="num-grande">04</div>
+        <h4>Dar nome e escolher <b>onde salvar</b></h4>
+        <ul class="faca">
+          <li><div>Em <strong>Nome do cofre</strong>, escreva <code>cerebro</code>. Sem acento e sem espaço evita dor de cabeça.</div></li>
+          <li><div>Em <strong>Localização</strong>, clique em <strong>Procurar</strong> e escolha <strong>Documentos</strong>.</div></li>
+          <li><div>Clique em <strong>Criar</strong>.</div></li>
+        </ul>
+        <div class="ver"><span>O que você deve ver</span>A pasta <code>Documentos/cerebro</code> passa a existir. Grave esse nome: você vai abrir ela no VSCode.</div>
+        <p class="dica" data-so="win"><strong>OneDrive:</strong> se os seus Documentos ficam no OneDrive, prefira <code>C:\Users\seu-nome\cerebro</code>. A sincronização do OneDrive costuma travar arquivos enquanto a IA escreve.</p>
+      </div>
+      <figure class="print">
+        <div class="tela-print"><div class="palco">
+          <div class="jan obs">
+            <div class="jan-topo"><i></i><i></i><i></i><span></span></div>
+            <div class="obs-boas" style="filter:brightness(.45)">
+              <div class="pa">Nenhum cofre ainda</div>
+              <div class="pm"><div class="obs-logo"><div class="gema"></div><strong>Obsidian</strong></div></div>
+            </div>
+            <div class="obs-dialogo">
+              <h5>Criar novo cofre</h5>
+              <div class="campo-obs"><div><strong>Nome do cofre</strong><span>Escolha um nome para o seu cofre.</span></div><span class="entrada alvo" data-n="1">cerebro</span></div>
+              <div class="campo-obs"><div><strong>Localização</strong><span data-so="mac">/Users/voce/Documents</span><span data-so="win">C:\Users\voce\Documents</span></div><span class="bt-obs alvo" data-n="2">Procurar</span></div>
+              <div style="display:flex;justify-content:flex-end;margin-top:14px"><span class="bt-obs roxo alvo" data-n="3">Criar</span></div>
+            </div>
+          </div>
+        </div></div>
+        <figcaption><span><b>1</b> nome · <b>2</b> Documentos · <b>3</b> Criar</span><span>ilustração da tela</span></figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <article class="slide passo">
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">Obsidian</span><span class="fim">Passo 5</span></div>
+    <div class="corpo">
+      <div>
+        <div class="num-grande">05</div>
+        <h4>O cofre abre <b>vazio</b>. Está certo.</h4>
+        <p>Não crie nada à mão agora. Quem vai encher essa pasta é o Claude, a partir da primeira mensagem. Pode deixar o Obsidian aberto: quando a IA criar as notas, elas aparecem aqui sozinhas.</p>
+        <div class="ver"><span>O que você deve ver</span>O nome <strong>cerebro</strong> no alto da coluna da esquerda e o aviso "Nenhum arquivo aberto".</div>
+        <p class="dica"><strong>Apareceu uma nota "Boas-vindas"?</strong> Tudo bem, pode deixar ou apagar.</p>
+      </div>
+      <figure class="print">
+        <div class="tela-print"><div class="palco">
+          <div class="jan obs">
+            <div class="jan-topo"><i></i><i></i><i></i><span>cerebro · Obsidian</span></div>
+            <div class="obs-app">
+              <div class="obs-faixa"><i></i><i></i><i></i></div>
+              <div class="obs-lateral"><div class="cofre alvo" data-n="1">cerebro</div><div class="vazio">Nenhum arquivo ainda</div></div>
+              <div class="obs-centro"><div><b>Nenhum arquivo aberto</b><a>Criar nova nota</a><a>Ir para arquivo</a><a>Fechar</a></div></div>
+            </div>
+          </div>
+        </div></div>
+        <figcaption><span><b>1</b> o cofre criado, ainda vazio</span><span>ilustração da tela</span></figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <!-- ETAPA B: VSCODE -->
+  <header class="etapa-titulo" id="etapa-b" data-prog="vscode">
+    <div class="rotulo">Etapa B · VSCode</div>
+    <h3>Primeiro acesso e <b>abrir a pasta</b></h3>
+    <p>O VSCode costuma vir em inglês. Os nomes dos botões estão aqui do jeito que aparecem na tela.</p>
+    <div class="seletor-so" role="group" aria-label="Sistema do computador"><button type="button" data-escolher-so="mac" aria-pressed="true">Mac</button><button type="button" data-escolher-so="win" aria-pressed="false">Windows</button></div>
+  </header>
+
+  <article class="slide passo" data-prog="vscode">
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">VSCode</span><span class="fim">Passo 6</span></div>
+    <div class="corpo">
+      <div>
+        <div class="num-grande">06</div>
+        <h4>Primeira abertura: <b>abrir a pasta</b></h4>
+        <p>Abra o VSCode<span data-so="mac"> (<span class="tecla">⌘</span> + <span class="tecla">espaço</span>, escreva Visual Studio Code)</span><span data-so="win"> (Iniciar, escreva Visual Studio Code)</span>. Ele abre numa aba chamada <strong>Welcome</strong> e pode oferecer tema de cor e outras coisas: pode pular tudo.</p>
+        <ul class="faca">
+          <li><div>Em <strong>Start</strong>, clique em <strong data-so="mac">Open...</strong><strong data-so="win">Open Folder...</strong></div></li>
+        </ul>
+        <div class="ver"><span>O que você deve ver</span>A janela de escolher pasta do computador.</div>
+        <p class="dica"><strong>Caminho alternativo:</strong> menu <strong>File</strong>, depois <strong>Open Folder...</strong>. <strong>Painel de chat à direita (Copilot)?</strong> Pode fechar no X. Não é o Claude.</p>
+      </div>
+      <figure class="print">
+        <div class="tela-print"><div class="palco">
+          <div class="jan vsc">
+            <div class="jan-topo"><i></i><i></i><i></i><span>Welcome</span></div>
+            <div class="vsc-corpo">
+              <div class="atividade"><i class="ativo"></i><i></i><i></i><i class="ext"></i></div>
+              <div class="editor">
+                <div class="abas"><span>Welcome</span></div>
+                <div class="boas">
+                  <h5>Visual Studio Code</h5>
+                  <p>Editing evolved</p>
+                  <small>Start</small>
+                  <div class="ln"><i></i>New File...</div>
+                  <div class="ln alvo" data-n="1"><i></i><span data-so="mac">Open...</span><span data-so="win">Open Folder...</span></div>
+                  <div class="ln"><i></i>Clone Git Repository...</div>
+                  <small>Recent</small>
+                  <span style="color:#888;font-size:12.5px">You have no recent folders, open a folder to start.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div></div>
+        <figcaption><span><b>1</b> <span data-so="mac">Open...</span><span data-so="win">Open Folder...</span></span><span>ilustração da tela</span></figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <article class="slide passo" data-prog="vscode">
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">VSCode</span><span class="fim">Passo 7</span></div>
+    <div class="corpo">
+      <div>
+        <div class="num-grande">07</div>
+        <h4>Escolher o <b>cerebro</b></h4>
+        <ul class="faca">
+          <li><div>Na coluna da esquerda, clique em <strong>Documentos</strong>.</div></li>
+          <li><div>Clique <strong>uma vez</strong> na pasta <strong>cerebro</strong> (a que o Obsidian criou no passo 4). Não entre nela.</div></li>
+          <li><div>Clique em <strong data-so="mac">Abrir</strong><strong data-so="win">Selecionar pasta</strong>.</div></li>
+        </ul>
+        <div class="ver"><span>O que você deve ver</span>O VSCode recarrega com <strong>CEREBRO</strong> escrito na coluna da esquerda.</div>
+        <p class="dica"><strong>Tem uma pasta .obsidian lá dentro?</strong> Normal, é a configuração do Obsidian. Não apague.</p>
+      </div>
+      <figure class="print" data-so="mac">
+        <div class="tela-print"><div class="palco">
+          <div class="jan mac">
+            <div class="jan-topo"><i></i><i></i><i></i><span>Documentos</span></div>
+            <div class="finder">
+              <div class="pa"><small>Favoritos</small><span>Aplicativos</span><span>Mesa</span><span class="sel alvo esq" data-n="1">Documentos</span><span>Downloads</span></div>
+              <div class="pm">
+                <div class="linha-arq"><i class="mini-pasta"></i>Contratos<em>Pasta</em></div>
+                <div class="linha-arq sel alvo" data-n="2"><i class="mini-pasta" style="background:#fff"></i>cerebro<em>Pasta</em></div>
+                <div class="linha-arq"><i class="mini-pasta"></i>Fotos antigas<em>Pasta</em></div>
+              </div>
+            </div>
+            <div class="rodape-dialogo"><span class="bt-mac">Cancelar</span><span class="bt-mac azul alvo" data-n="3">Abrir</span></div>
+          </div>
+        </div></div>
+        <figcaption><span><b>1</b> Documentos · <b>2</b> cerebro · <b>3</b> Abrir</span><span>ilustração da tela</span></figcaption>
+      </figure>
+      <figure class="print" data-so="win">
+        <div class="tela-print"><div class="palco">
+          <div class="jan" style="background:#202020">
+            <div class="jan-topo" style="background:#202020"><i></i><i></i><i></i><span>Abrir pasta</span></div>
+            <div class="explorer">
+              <div class="end">Este Computador  ›  Documentos</div>
+              <div class="pa"><span>Área de Trabalho</span><span>Downloads</span><span class="sel alvo esq" data-n="1">Documentos</span><span>Imagens</span><span>Este Computador</span></div>
+              <div class="pm">
+                <div class="linha-arq"><i class="mini-pasta" style="background:#e8b84a"></i>Contratos<em>Pasta de arquivos</em></div>
+                <div class="linha-arq sel alvo" data-n="2"><i class="mini-pasta" style="background:#e8b84a"></i>cerebro<em>Pasta de arquivos</em></div>
+                <div class="linha-arq"><i class="mini-pasta" style="background:#e8b84a"></i>Fotos antigas<em>Pasta de arquivos</em></div>
+              </div>
+            </div>
+            <div class="rodape-win">Pasta: <span class="entrada">cerebro</span><span class="bt-win azul alvo" data-n="3">Selecionar pasta</span><span class="bt-win">Cancelar</span></div>
+          </div>
+        </div></div>
+        <figcaption><span><b>1</b> Documentos · <b>2</b> cerebro · <b>3</b> Selecionar pasta</span><span>ilustração da tela</span></figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <article class="slide passo" data-prog="vscode">
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">VSCode</span><span class="fim">Passo 8</span></div>
+    <div class="corpo">
+      <div>
+        <div class="num-grande">08</div>
+        <h4>Dizer que a pasta é <b>sua</b></h4>
+        <p>O VSCode pergunta se você confia em quem criou os arquivos da pasta. Como foi você, pode confiar.</p>
+        <ul class="faca">
+          <li><div>Clique em <strong>Yes, I trust the authors</strong>.</div></li>
+        </ul>
+        <div class="ver"><span>O que você deve ver</span>A janela some e a pasta fica aberta, sem "Restricted Mode" na barra de baixo.</div>
+        <p class="dica"><strong>Clicou em No sem querer?</strong> Na barra de baixo aparece "Restricted Mode". Clique nela e escolha Trust.</p>
+      </div>
+      <figure class="print">
+        <div class="tela-print"><div class="palco">
+          <div class="jan vsc">
+            <div class="jan-topo"><i></i><i></i><i></i><span>cerebro</span></div>
+            <div class="vsc-corpo com-lateral" style="filter:brightness(.5)">
+              <div class="atividade"><i class="ativo"></i><i></i><i></i><i class="ext"></i></div>
+              <div class="lateral"><h6>EXPLORER</h6><span style="font-size:12px;color:#ccc">CEREBRO</span></div>
+              <div class="editor"></div>
+            </div>
+            <div class="vsc-confia">
+              <div class="caixa-confia">
+                <h5><i></i>Do you trust the authors of the files in this folder?</h5>
+                <p>Code provides features that may automatically execute files in this folder. If you don't trust the authors, use Restricted Mode.</p>
+                <label><i></i>Trust the authors of all files in the parent folder 'Documents'</label>
+                <div class="bts"><span>No, I don't trust the authors</span><span class="azul alvo" data-n="1">Yes, I trust the authors</span></div>
+              </div>
+            </div>
+          </div>
+        </div></div>
+        <figcaption><span><b>1</b> Yes, I trust the authors</span><span>ilustração da tela</span></figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <!-- ETAPA C: CLAUDE -->
+  <header class="etapa-titulo" id="etapa-c" data-prog="vscode">
+    <div class="rotulo">Etapa C · Claude no VSCode</div>
+    <h3>Conferir, entrar e <b>dar oi</b></h3>
+    <p>A extensão é o Claude Code dentro do VSCode. Ela usa a sua assinatura do Claude, sem chave de API.</p>
+    <div class="seletor-so" role="group" aria-label="Sistema do computador"><button type="button" data-escolher-so="mac" aria-pressed="true">Mac</button><button type="button" data-escolher-so="win" aria-pressed="false">Windows</button></div>
+  </header>
+
+  <article class="slide passo" data-prog="vscode">
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">Claude no VSCode</span><span class="fim">Passo 9</span></div>
+    <div class="corpo">
+      <div>
+        <div class="num-grande">09</div>
+        <h4>Conferir a <b>extensão</b></h4>
+        <p>O comando do passo 2 já instalou. Aqui você só confere. Se na conferência deu ❌ na extensão, é aqui que instala à mão.</p>
+        <ul class="faca">
+          <li><div>Na faixa fina da esquerda, clique no ícone de <strong>quatro quadradinhos</strong> (Extensions). Atalho: <span data-so="mac"><span class="tecla">⌘</span> <span class="tecla">⇧</span> <span class="tecla">X</span></span><span data-so="win"><span class="tecla">Ctrl</span> <span class="tecla">Shift</span> <span class="tecla">X</span></span>.</div></li>
+          <li><div>Na busca, escreva <code>Claude Code</code>.</div></li>
+          <li><div>Na <strong>Claude Code for VS Code</strong>, confira <strong>Anthropic</strong> com o selo azul embaixo do nome. Se aparecer <strong>Install</strong>, clique.</div></li>
+        </ul>
+        <div class="ver"><span>O que você deve ver</span>Uma engrenagem no lugar do Install e o ícone do Claude (uma faísca) na faixa da esquerda.</div>
+        <p class="dica"><strong>Cuidado:</strong> existem extensões com nome parecido feitas por outras pessoas. Só a da Anthropic serve.</p>
+      </div>
+      <figure class="print">
+        <div class="tela-print"><div class="palco">
+          <div class="jan vsc">
+            <div class="jan-topo"><i></i><i></i><i></i><span>Extensions · cerebro</span></div>
+            <div class="vsc-corpo com-lateral">
+              <div class="atividade"><i></i><i></i><i></i><i class="ext alvo baixo" data-n="1" style="outline-offset:5px"></i></div>
+              <div class="lateral">
+                <h6>EXTENSIONS: MARKETPLACE</h6>
+                <div class="busca alvo" data-n="2">Claude Code</div>
+                <div class="ext-item">
+                  <div class="logo"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="#fff" d="M12 2l1.6 7.1L20 6l-4.6 5.4L22 13l-7 .9 3.4 6.5-5.6-4.6L12 22l-.8-6.2-5.6 4.6L9 13.9 2 13l6.6-1.6L4 6l6.4 3.1z"/></svg></div>
+                  <div><strong>Claude Code for VS Code</strong><span>Claude Code no seu editor</span><span class="pub">Anthropic ✓</span><span class="bt-vsc alvo baixo" data-n="3" style="margin-top:4px">Install</span></div>
+                </div>
+                <div class="ext-item apagado"><div class="logo"></div><div><strong>Claude Helper Pro</strong><span>outra pessoa</span></div></div>
+              </div>
+              <div class="editor"><div class="abas"><span>Welcome</span></div></div>
+            </div>
+          </div>
+        </div></div>
+        <figcaption><span><b>1</b> Extensions · <b>2</b> buscar · <b>3</b> Install, se aparecer</span><span>ilustração da tela</span></figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <article class="slide passo" data-prog="vscode">
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">Claude no VSCode</span><span class="fim">Passo 10</span></div>
+    <div class="corpo">
+      <div>
+        <div class="num-grande">10</div>
+        <h4>Abrir o <b>Claude</b></h4>
+        <ul class="faca">
+          <li><div>No canto de <strong>cima, à direita</strong>, clique no ícone laranja do Claude (a faísca). Ele também fica na faixa da esquerda.</div></li>
+        </ul>
+        <div class="ver"><span>O que você deve ver</span>O painel do Claude abre na tela.</div>
+        <p class="dica"><strong>Não achou o ícone?</strong> Aperte <span data-so="mac"><span class="tecla">⌘</span> <span class="tecla">⇧</span> <span class="tecla">P</span></span><span data-so="win"><span class="tecla">Ctrl</span> <span class="tecla">Shift</span> <span class="tecla">P</span></span>, escreva <code>Claude Code: Open</code> e aperte Enter.</p>
+      </div>
+      <figure class="print">
+        <div class="tela-print"><div class="palco">
+          <div class="jan vsc">
+            <div class="jan-topo"><i></i><i></i><i></i><span>cerebro</span></div>
+            <div class="vsc-corpo com-lateral">
+              <div class="atividade"><i class="ativo"></i><i></i><i></i><i class="ext"></i><span class="faisca"><svg viewBox="0 0 24 24"><path fill="#858585" d="M12 2l1.6 7.1L20 6l-4.6 5.4L22 13l-7 .9 3.4 6.5-5.6-4.6L12 22l-.8-6.2-5.6 4.6L9 13.9 2 13l6.6-1.6L4 6l6.4 3.1z"/></svg></span></div>
+              <div class="lateral"><h6>EXPLORER</h6><span style="font-size:12px;color:#ccc;font-weight:600">CEREBRO</span><div style="font-size:12px;color:#888;margin-top:8px">› .obsidian</div></div>
+              <div class="editor">
+                <div class="abas"><span>Welcome</span><span class="acoes"><span class="faisca alvo" data-n="1"><svg viewBox="0 0 24 24"><path fill="#d97757" d="M12 2l1.6 7.1L20 6l-4.6 5.4L22 13l-7 .9 3.4 6.5-5.6-4.6L12 22l-.8-6.2-5.6 4.6L9 13.9 2 13l6.6-1.6L4 6l6.4 3.1z"/></svg></span><span style="color:#888">⋯</span></span></div>
+              </div>
+            </div>
+          </div>
+        </div></div>
+        <figcaption><span><b>1</b> ícone do Claude, canto de cima à direita</span><span>ilustração da tela</span></figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <article class="slide passo" data-prog="vscode">
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">Claude no VSCode</span><span class="fim">Passo 11</span></div>
+    <div class="corpo">
+      <div>
+        <div class="num-grande">11</div>
+        <h4>Entrar com a <b>sua conta</b></h4>
+        <ul class="faca">
+          <li><div>No painel do Claude, escolha a opção da <strong>assinatura do Claude</strong> (Claude.ai Subscription). Não escolha a do Console: aquela cobra por uso.</div></li>
+          <li><div>O navegador abre sozinho no claude.ai. Se pedir, entre com o <strong>mesmo e-mail da assinatura</strong>.</div></li>
+          <li><div>Clique em <strong>Autorizar</strong> e volte para o VSCode.</div></li>
+        </ul>
+        <div class="ver"><span>O que você deve ver</span>O painel do Claude mostra uma caixa de mensagem embaixo, pronta para escrever.</div>
+        <p class="dica"><strong>O navegador pediu para abrir o VSCode?</strong> Clique em Abrir. É o aviso de que o login deu certo.</p>
+      </div>
+      <figure class="print">
+        <div class="tela-print"><div class="palco">
+          <div class="jan vsc">
+            <div class="jan-topo"><i></i><i></i><i></i><span>cerebro</span></div>
+            <div class="vsc-corpo com-painel">
+              <div class="atividade"><i class="ativo"></i><i></i><i></i><i class="ext"></i></div>
+              <div class="lateral"><h6>EXPLORER</h6><span style="font-size:12px;color:#ccc;font-weight:600">CEREBRO</span></div>
+              <div class="editor"></div>
+              <div class="painel-claude">
+                <header>Claude Code</header>
+                <div class="meio centro">
+                  <svg viewBox="0 0 24 24" width="30" height="30"><path fill="#d97757" d="M12 2l1.6 7.1L20 6l-4.6 5.4L22 13l-7 .9 3.4 6.5-5.6-4.6L12 22l-.8-6.2-5.6 4.6L9 13.9 2 13l6.6-1.6L4 6l6.4 3.1z"/></svg>
+                  <span style="color:#ddd;font-size:13px;margin-bottom:6px">Como você quer entrar?</span>
+                  <div class="bt-login alvo" data-n="1"><strong>Claude.ai Subscription</strong><span>Use sua assinatura Pro ou Max</span></div>
+                  <div class="bt-login" style="opacity:.6"><strong>Anthropic Console</strong><span>Cobrança por uso da API</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="navegador">
+              <div class="url"><i></i><i></i><i></i><span>claude.ai/oauth/authorize</span></div>
+              <div class="pag">
+                <svg viewBox="0 0 24 24" width="26" height="26"><path fill="#d97757" d="M12 2l1.6 7.1L20 6l-4.6 5.4L22 13l-7 .9 3.4 6.5-5.6-4.6L12 22l-.8-6.2-5.6 4.6L9 13.9 2 13l6.6-1.6L4 6l6.4 3.1z"/></svg>
+                <strong>O Claude Code quer acessar sua conta</strong>
+                <p>voce@email.com</p>
+                <span class="bt alvo" data-n="2">Autorizar</span>
+              </div>
+            </div>
+          </div>
+        </div></div>
+        <figcaption><span><b>1</b> assinatura · <b>2</b> Autorizar no navegador</span><span>ilustração da tela</span></figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <article class="slide passo" data-prog="vscode">
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">Claude no VSCode</span><span class="fim">Passo 12</span></div>
+    <div class="corpo">
+      <div>
+        <div class="num-grande">12</div>
+        <h4>A primeira <b>mensagem</b></h4>
+        <ul class="faca">
+          <li><div>Copie o <strong>Prompt 00</strong> (botão Copiar prompt, logo abaixo).</div></li>
+          <li><div>Clique na caixa de mensagem do Claude, cole com <span data-so="mac"><span class="tecla">⌘</span> <span class="tecla">V</span></span><span data-so="win"><span class="tecla">Ctrl</span> <span class="tecla">V</span></span> e aperte <strong>Enter</strong>.</div></li>
+          <li><div>Espere a lista com ✅ e ❌. Para cada ❌, faça o que ele disser e pergunte de novo.</div></li>
+        </ul>
+        <div class="ver"><span>O que você deve ver</span>Tudo ✅. Aí vem o Prompt 01, que monta o cofre: volte no Obsidian e veja as pastas aparecendo.</div>
+        <p class="dica"><strong>Python com ❌?</strong> Rode o comando do passo 2 de novo e reabra o VSCode. <strong>Ele vai pedir permissão várias vezes</strong>: leia o que ele explica e clique em Yes. É de propósito, degrau 1 da escada.</p>
+      </div>
+      <figure class="print">
+        <div class="tela-print"><div class="palco">
+          <div class="jan vsc">
+            <div class="jan-topo"><i></i><i></i><i></i><span>cerebro</span></div>
+            <div class="vsc-corpo com-painel" style="grid-template-columns:44px 150px 1fr 310px">
+              <div class="atividade"><i class="ativo"></i><i></i><i></i><i class="ext"></i></div>
+              <div class="lateral"><h6>EXPLORER</h6><span style="font-size:12px;color:#ccc;font-weight:600">CEREBRO</span></div>
+              <div class="editor"></div>
+              <div class="painel-claude">
+                <header>Claude Code</header>
+                <div class="meio">
+                  <div class="msg-voce">Oi. Vou montar meu segundo cérebro com você e estou começando do zero. Antes de qualquer coisa, só confira o meu ambiente...</div>
+                  <div class="msg-ia"><b>Conferência do ambiente</b><br>✅ Claude Code na extensão do VSCode<br>✅ Pasta cerebro, só com .obsidian<br>✅ Git e Python instalados<br>✅ Obsidian instalado<br>✅ Kit encontrado em Downloads<br><span style="color:#999">Tudo certo. Pode mandar o Prompt 01.</span></div>
+                </div>
+                <div class="caixa-msg alvo" data-n="1">Cole o prompt aqui e aperte Enter</div>
+              </div>
+            </div>
+          </div>
+        </div></div>
+        <figcaption><span><b>1</b> caixa de mensagem do Claude</span><span>ilustração da tela (exemplo)</span></figcaption>
+      </figure>
+    </div>
+  </article>
+
+    <!-- Caminho de quem usa o app do Claude (entra no lugar das etapas B e C do VS Code) -->
+  <header class="etapa-titulo" id="etapa-app" data-prog="app">
+    <div class="rotulo">Etapa B · App do Claude</div>
+    <h3>Instalar, entrar e <b>dar oi</b></h3>
+    <p>O app do Claude tem uma aba <strong>Code</strong>: é ela que trabalha dentro da pasta do seu cérebro.</p>
+    <div class="seletor-so" role="group" aria-label="Sistema do computador"><button type="button" data-escolher-so="mac" aria-pressed="true">Mac</button><button type="button" data-escolher-so="win" aria-pressed="false">Windows</button></div>
+  </header>
+
+  <article class="slide passo" data-prog="app">
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">App do Claude</span><span class="fim">Passo 6</span></div>
+    <div class="corpo">
+      <div>
+        <div class="num-grande">06</div>
+        <h4>Instalar o app e <b>entrar</b></h4>
+        <ul class="faca">
+          <li><div>Entre em <a href="https://claude.com/download" target="_blank" rel="noopener">claude.com/download</a> e baixe a versão <span data-so="mac">para Mac</span><span data-so="win">para Windows</span>.</div></li>
+          <li data-so="mac"><div>Abra o arquivo baixado e <strong>arraste o Claude para Aplicativos</strong>.</div></li>
+          <li data-so="win"><div>Abra o instalador baixado. Ele instala sozinho e abre o app.</div></li>
+          <li><div>Entre com o <strong>mesmo e-mail da assinatura</strong>.</div></li>
+        </ul>
+        <div class="ver"><span>O que você deve ver</span>O app aberto, com as abas <strong>Chat</strong> e <strong>Code</strong> no alto ou na lateral.</div>
+      </div>
+      <figure class="print">
+        <div class="tela-print"><div class="palco">
+          <div class="jan" style="background:#262624">
+            <div class="jan-topo" style="background:#1f1e1d"><i></i><i></i><i></i><span>Claude</span></div>
+            <div style="flex:1;display:grid;grid-template-columns:190px 1fr">
+              <div class="pa" style="background:#1f1e1d;padding:14px 12px;display:grid;align-content:start;gap:8px;font-size:12.5px;color:#ccc">
+                <span style="padding:6px 8px;border-radius:6px">Chat</span>
+                <span class="alvo" data-n="1" style="padding:6px 8px;border-radius:6px;background:#3a3936;color:#fff">Code</span>
+                <span style="color:#777;font-size:11px;margin-top:10px">voce@email.com</span>
+              </div>
+              <div class="pm" style="display:grid;place-items:center;text-align:center;color:#ddd">
+                <div><svg viewBox="0 0 24 24" width="34" height="34"><path fill="#d97757" d="M12 2l1.6 7.1L20 6l-4.6 5.4L22 13l-7 .9 3.4 6.5-5.6-4.6L12 22l-.8-6.2-5.6 4.6L9 13.9 2 13l6.6-1.6L4 6l6.4 3.1z"/></svg><div style="font-size:20px;margin-top:10px;font-weight:300">Boa tarde</div></div>
+              </div>
+            </div>
+          </div>
+        </div></div>
+        <figcaption><span><b>1</b> a aba Code, usada no próximo passo</span><span>ilustração da tela</span></figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <article class="slide passo" data-prog="app">
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">App do Claude</span><span class="fim">Passo 7</span></div>
+    <div class="corpo">
+      <div>
+        <div class="num-grande">07</div>
+        <h4>Abrir a pasta <b>cerebro</b></h4>
+        <ul class="faca">
+          <li><div>Clique na aba <strong>Code</strong>.</div></li>
+          <li><div>Na escolha de pasta, clique em <strong>escolher pasta</strong> e vá em <strong>Documentos</strong> &gt; <strong>cerebro</strong> (a que o Obsidian criou no passo 4).</div></li>
+          <li><div>Confirme que o nome <strong>cerebro</strong> aparece junto da caixa de mensagem.</div></li>
+        </ul>
+        <div class="ver"><span>O que você deve ver</span>A caixa de mensagem com a pasta cerebro escolhida.</div>
+        <p class="dica"><strong>O app mudou de visual?</strong> Procure o lugar de escolher a pasta perto da caixa de mensagem da aba Code.</p>
+      </div>
+      <figure class="print">
+        <div class="tela-print"><div class="palco">
+          <div class="jan" style="background:#262624">
+            <div class="jan-topo" style="background:#1f1e1d"><i></i><i></i><i></i><span>Claude · Code</span></div>
+            <div style="flex:1;display:grid;grid-template-columns:190px 1fr">
+              <div class="pa" style="background:#1f1e1d;padding:14px 12px;display:grid;align-content:start;gap:8px;font-size:12.5px;color:#ccc">
+                <span style="padding:6px 8px;border-radius:6px">Chat</span>
+                <span style="padding:6px 8px;border-radius:6px;background:#3a3936;color:#fff">Code</span>
+              </div>
+              <div class="pm" style="display:grid;align-content:end;padding:24px">
+                <div style="border:1px solid #4a4945;border-radius:12px;background:#30302e;padding:12px 14px">
+                  <div style="color:#999;font-size:13px;margin-bottom:12px">Cole o prompt aqui e aperte Enter</div>
+                  <span class="alvo" data-n="1" style="display:inline-block;font-size:12px;color:#eee;background:#3d3c39;border-radius:6px;padding:3px 10px"><i class="mini-pasta" style="display:inline-block;width:13px;height:10px;margin-right:6px;vertical-align:-1px"></i>cerebro</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div></div>
+        <figcaption><span><b>1</b> a pasta escolhida</span><span>ilustração da tela</span></figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <article class="slide passo" data-prog="app">
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">App do Claude</span><span class="fim">Passo 8</span></div>
+    <div class="corpo topo-alinhado">
+      <div>
+        <div class="num-grande">08</div>
+        <h4>A primeira <b>mensagem</b></h4>
+        <ul class="faca">
+          <li><div>Copie o <strong>Prompt 00</strong> (botão Copiar prompt, logo abaixo).</div></li>
+          <li><div>Cole na caixa da aba Code com <span data-so="mac"><span class="tecla">⌘</span> <span class="tecla">V</span></span><span data-so="win"><span class="tecla">Ctrl</span> <span class="tecla">V</span></span> e aperte <strong>Enter</strong>.</div></li>
+          <li><div>Espere a lista com ✅ e ❌. Para cada ❌, faça o que ele disser e pergunte de novo.</div></li>
+        </ul>
+        <div class="ver"><span>O que você deve ver</span>Tudo ✅. Aí vem o Prompt 01, que monta o cérebro: abra o Obsidian e veja as pastas aparecendo.</div>
+      </div>
+      <p class="dica"><strong>Ele vai pedir permissão várias vezes.</strong> Leia o que ele explica e aceite. É de propósito: degrau 1 da escada.</p>
+    </div>
+  </article>
+
+
   <article class="slide">
-    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">Instalação</span><span class="fim">Parte 5 · 3 de 3</span></div>
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">Instalação</span><span class="fim">Prompts 00 e 01</span></div>
     <div class="corpo topo-alinhado">
       <div>
         <h3>Os dois primeiros <b>prompts</b></h3>
@@ -1256,5 +2247,25 @@ Para cada uma:
   }
 })();
 </script>
+
+<script>
+(function(){
+  // Parte 5: escala os prints (desenhados em 720x450) e troca Mac ou Windows
+  function ajustar(t){var p=t.querySelector('.palco');t.style.setProperty('--s',t.clientWidth/((p&&p.offsetWidth)||720))}
+  var telas=document.querySelectorAll('.tela-print');
+  if('ResizeObserver' in window){var ro=new ResizeObserver(function(es){es.forEach(function(e){ajustar(e.target)})});telas.forEach(function(t){ro.observe(t)})}
+  else{telas.forEach(ajustar);addEventListener('resize',function(){telas.forEach(ajustar)})}
+  function escolher(so){
+    document.body.dataset.so=so;
+    document.querySelectorAll('[data-escolher-so]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.escolherSo===so?'true':'false')});
+    try{localStorage.setItem('sistema-do-leitor',so)}catch(e){}
+    telas.forEach(ajustar);
+  }
+  var salvo=null;try{salvo=localStorage.getItem('sistema-do-leitor')}catch(e){}
+  escolher(salvo==='mac'||salvo==='win'?salvo:(/Win/i.test(navigator.userAgent)?'win':'mac'));
+  document.querySelectorAll('[data-escolher-so]').forEach(function(b){b.addEventListener('click',function(){escolher(b.dataset.escolherSo)})});
+})();
+</script>
+
 </body>
 </html>
