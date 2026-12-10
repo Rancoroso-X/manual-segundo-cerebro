@@ -42,6 +42,11 @@ html{scrollbar-color:#3a352f var(--vazio)}
 .seletor{display:flex;gap:2px;padding:3px;border-radius:999px;border:1px solid var(--linha);background:rgba(11,10,9,.6);backdrop-filter:blur(10px)}
 .seletor button{font:500 13px var(--display);color:var(--texto-2);background:none;border:0;padding:6px 12px;border-radius:999px;cursor:pointer}
 .seletor button[aria-pressed=true]{background:var(--texto);color:#0b0a09}
+.seletor button.principal{display:inline-flex;align-items:center;gap:7px;color:var(--texto);box-shadow:inset 0 0 0 1.5px #e3c89a}
+.seletor button.principal::before{content:"★";color:#e3c89a;font-size:12px}
+.seletor button.principal small{font:600 10px var(--display);letter-spacing:.04em;text-transform:uppercase;color:#e3c89a}
+.seletor button.principal[aria-pressed=true]{background:#e3c89a;color:#0b0a09;box-shadow:0 0 22px -4px #e3c89a}
+.seletor button.principal[aria-pressed=true]::before,.seletor button.principal[aria-pressed=true] small{color:#0b0a09}
 
 /* conteúdo por programa */
 body[data-programa=vscode] [data-prog]:not([data-prog~=vscode]),body[data-programa=app] [data-prog]:not([data-prog~=app]){display:none!important}
@@ -263,7 +268,7 @@ h1 b{font-weight:600}
   html{scroll-padding-top:110px}
   .topo{padding:10px 14px;flex-wrap:wrap;gap:8px 12px}
   .trilho-partes{order:3;width:100%;margin:0}.trilho-partes a{flex:1}.trilho-partes span{display:none}
-  .seletor{margin-left:auto}.seletor button{padding:5px 9px;font-size:12px}
+  .seletor{margin-left:auto}.seletor button{padding:5px 9px;font-size:12px}.seletor button.principal small{display:none}
   .marca span{display:none}
   .nota{display:none}.abertura{padding:128px 16px 30vh}
   .abertura .cena{object-position:62% 50%}
@@ -536,6 +541,116 @@ body[data-so=win] .jan-topo::after{content:"\5F\00A0\00A0\00A0\00A0\25A1\00A0\00
 .dupla-print{display:grid;gap:22px;min-width:0}
 @media (max-width:600px){.tela-print.estreita .uac .caixa{width:400px}}
 
+/* seletor de sistema em evidência: rótulo "Escolha o seu sistema aqui:" e botões na cor da parte */
+.escolha-so{width:fit-content;max-width:100%;margin-top:18px;padding:14px 16px 16px;border-radius:18px;border:1px solid color-mix(in srgb,var(--cor) 65%,transparent);background:color-mix(in srgb,var(--cor) 13%,transparent);box-shadow:0 0 40px -14px var(--cor)}
+.escolha-so>strong{display:block;font:600 15px var(--display);color:var(--texto);margin-bottom:10px}
+.escolha-so .seletor-so{margin-top:0;border-color:color-mix(in srgb,var(--cor) 55%,transparent);background:rgba(4,6,10,.45)}
+.escolha-so .seletor-so button{font:600 16px var(--display);padding:10px 26px;color:var(--texto)}
+.escolha-so .seletor-so button[aria-pressed=true]{background:var(--cor);color:#04060a}
+.etapa-titulo .escolha-so{margin-left:auto;margin-right:auto}
+
+/* janelas de exemplo (.conv): a mesma marcação ganha a cara do programa e do sistema escolhidos.
+   Sem regra de programa = terminal. vscode = painel do Claude no VSCode. app = aplicativo do Claude. */
+.janela.conv{container-type:inline-size;background:#0c0c0c}
+.conv header{background:#1f1f1f;border-bottom:1px solid #000}
+body[data-so=win] .janela.conv header i,body[data-so=win] .janela.chatweb header i{display:none}
+body[data-so=win] .janela.conv header::after,body[data-so=win] .janela.chatweb header::after{content:"─   ☐   ✕";order:9;margin-left:auto;font:11px var(--mono);color:#9aa3b0;white-space:pre}
+body[data-so=win] .janela.conv header span{margin-left:0}
+.conv-corpo{display:flex;min-width:0}
+.conv-atividade,.conv-arvore,.conv-aba,.conv-rodape{display:none}
+.conv-painel{flex:1;min-width:0;padding:16px 18px;font:13.5px/1.7 var(--mono);color:#d4d4d4}
+.conv-msgs{display:grid;gap:10px}
+.janela .msg{position:relative;padding-left:1.4em;overflow-wrap:anywhere}
+.janela .msg::before{position:absolute;left:0}
+.janela .msg.ia{color:inherit}
+.conv .msg.voce{color:#fff}
+.conv .msg.voce::before{content:"›";color:#8b949e}
+.conv .msg.ia::before{content:"●";color:var(--cor)}
+.conv .msg b{font-weight:400;color:#fff}
+.conv .cmd{color:#fff;overflow-wrap:anywhere}
+.conv .cmd i{font-style:normal;color:#6bd968;margin-right:.6em}
+.janela .obs{color:var(--texto-2);font:13.5px/1.5 var(--texto-fonte)}
+.conv-opcoes{display:grid;gap:1px;padding-left:1.4em;counter-reset:opcao;color:#9aa3b0}
+.conv-opcoes span{counter-increment:opcao}
+.conv-opcoes span::before{content:counter(opcao) ". "}
+.conv-opcoes span:first-child{color:#fff}
+.conv-opcoes span:first-child::before{content:"❯ " counter(opcao) ". ";color:var(--cor)}
+.conv-campo{margin-top:12px;padding:7px 12px;border:1px solid #4a4a4a;border-radius:7px;color:#8b949e}
+.conv-campo::before{content:"> ";color:#d4d4d4}
+/* terminal no Windows: PowerShell azul */
+body[data-so=win]:not([data-programa=vscode]):not([data-programa=app]) .janela.conv{background:#012456}
+body[data-so=win]:not([data-programa=vscode]):not([data-programa=app]) .conv header{background:#0a1a33;border-bottom-color:#06122a}
+body[data-so=win]:not([data-programa=vscode]):not([data-programa=app]) .conv .cmd i{color:#d4d4d4}
+
+/* pele VSCode */
+body[data-programa=vscode] .janela.conv{background:#1f1f1f;border-color:#34363b}
+body[data-programa=vscode] .conv header{background:#181818;border-bottom:1px solid #2b2b2b}
+body[data-programa=vscode] .conv header span{flex:1;text-align:center;margin:0 44px 0 0;color:#cccccc}
+body[data-programa=vscode][data-so=win] .conv header span{margin:0 0 0 44px}
+body[data-programa=vscode] .conv-atividade{display:flex;flex:none;flex-direction:column;align-items:center;gap:15px;width:40px;padding:13px 0;background:#181818;border-right:1px solid #2b2b2b}
+body[data-programa=vscode] .conv-atividade i{width:17px;height:17px;border:1.5px solid #6e7681;border-radius:3px}
+body[data-programa=vscode] .conv-atividade i:first-child{border-color:#e6e6e6;box-shadow:-12px 0 0 -9px #0078d4}
+body[data-programa=vscode] .conv-atividade i:nth-child(2){border-radius:50%}
+body[data-programa=vscode] .conv-atividade i:last-child{border:0;width:auto;height:auto;font:400 17px/1 var(--texto-fonte);font-style:normal;color:#d97757}
+body[data-programa=vscode] .conv-atividade i:last-child::before{content:"✻"}
+body[data-programa=vscode] .conv-arvore{display:block;flex:none;width:136px;padding:10px 0 10px 12px;background:#181818;border-right:1px solid #2b2b2b;font:12.5px/1.95 var(--texto-fonte);color:#cccccc;white-space:nowrap;overflow:hidden}
+body[data-programa=vscode] .conv-arvore h6{font:600 10.5px/2 var(--texto-fonte);letter-spacing:.06em;color:#9da5b4}
+body[data-programa=vscode] .conv-arvore span{display:block}
+body[data-programa=vscode] .conv-arvore .pasta::before{content:"›";display:inline-block;width:12px;color:#8b949e}
+body[data-programa=vscode] .conv-arvore .arq{padding-left:12px}
+body[data-programa=vscode] .conv-arvore .arq.aberto{color:#fff;background:#37373d;margin-left:-12px;padding-left:24px}
+body[data-programa=vscode] .conv-painel{padding:0;font:13.5px/1.55 var(--texto-fonte);color:#d7d7d7;display:flex;flex-direction:column}
+body[data-programa=vscode] .conv-aba{display:flex;align-items:center;gap:8px;padding:8px 14px;background:#181818;border-bottom:1px solid #2b2b2b;font:500 12px var(--texto-fonte);color:#e6e6e6}
+body[data-programa=vscode] .conv-aba::before{content:"✻";font-size:15px;line-height:1;color:#d97757}
+body[data-programa=vscode] .conv-msgs{padding:14px;gap:12px;flex:1;align-content:start}
+body[data-programa=vscode] .conv .msg.voce{padding:8px 12px;background:#2a2c31;border:1px solid #3c3f44;border-radius:9px;color:#f2f2f2}
+body[data-programa=vscode] .conv .msg.voce::before{content:none}
+body[data-programa=vscode] .conv .msg.ia::before{color:#d97757}
+body[data-programa=vscode] .conv .cmd{display:none}
+body[data-programa=vscode] .conv-opcoes{display:flex;flex-wrap:wrap;gap:8px;padding-left:1.4em;color:#e6e6e6}
+body[data-programa=vscode] .conv-opcoes span{padding:5px 11px;border:1px solid #45484e;border-radius:6px;font-size:12.5px}
+body[data-programa=vscode] .conv-opcoes span::before,body[data-programa=vscode] .conv-opcoes span:first-child::before{content:none}
+body[data-programa=vscode] .conv-opcoes span:first-child{background:#0078d4;border-color:#0078d4;color:#fff}
+body[data-programa=vscode] .conv-campo{display:flex;justify-content:space-between;margin:0 14px 14px;padding:9px 12px;border:1px solid #45484e;border-radius:9px;background:#252526;color:#8b949e;font-size:13px}
+body[data-programa=vscode] .conv-campo::before{content:none}
+body[data-programa=vscode] .conv-campo::after{content:"↵";color:#6e7681}
+body[data-programa=vscode] .conv-rodape{display:flex;gap:14px;padding:3px 10px;background:#181818;border-top:1px solid #2b2b2b;font:11px/1.6 var(--texto-fonte);color:#9da5b4}
+body[data-programa=vscode] .conv-rodape b{font-weight:400;background:#0078d4;color:#fff;margin:-3px 0 -3px -10px;padding:3px 9px}
+@container (max-width:400px){body[data-programa=vscode] .conv-arvore{display:none}}
+
+/* pele do aplicativo do Claude */
+body[data-programa=app] .janela.conv{background:#262624;border-color:#3f3e3a}
+body[data-programa=app] .conv header{background:#1f1e1d;border-bottom:1px solid #3a3936}
+body[data-programa=app] .conv header span{flex:1;text-align:center;margin:0 44px 0 0;color:#c9c6bc}
+body[data-programa=app] .conv-painel{font:14.5px/1.6 var(--texto-fonte);color:#ecebe4}
+body[data-programa=app] .conv-msgs{gap:14px}
+body[data-programa=app] .conv .msg{padding-left:0}
+body[data-programa=app] .conv .msg::before{content:none}
+body[data-programa=app] .conv .msg.voce{justify-self:end;max-width:90%;padding:8px 14px;background:#141413;border-radius:14px}
+body[data-programa=app] .conv .msg.ia{font-family:ui-serif,"Iowan Old Style",Georgia,serif;font-size:15.5px}
+body[data-programa=app] .conv .cmd{display:none}
+body[data-programa=app] .conv-opcoes{display:flex;flex-wrap:wrap;gap:8px;padding-left:0;color:#ecebe4}
+body[data-programa=app] .conv-opcoes span{padding:6px 12px;border:1px solid #55534d;border-radius:9px;font-size:13px}
+body[data-programa=app] .conv-opcoes span::before,body[data-programa=app] .conv-opcoes span:first-child::before{content:none}
+body[data-programa=app] .conv-opcoes span:first-child{background:#ecebe4;border-color:#ecebe4;color:#1f1e1d}
+body[data-programa=app] .conv-campo{display:flex;justify-content:space-between;margin-top:16px;padding:11px 14px;border:1px solid #4a4945;border-radius:16px;background:#30302e;color:#9c9a92}
+body[data-programa=app] .conv-campo::before{content:none}
+body[data-programa=app] .conv-campo::after{content:"↑";width:22px;height:22px;border-radius:7px;background:#d97757;color:#fff;display:grid;place-items:center;font-size:13px}
+
+/* chat comum no navegador (o exemplo de quem ainda não tem segundo cérebro) */
+.janela.chatweb{background:#212121}
+.chatweb header{background:#2b2b2b}
+.chatweb header span{flex:1;margin:0 34px 0 10px;padding:3px 12px;border-radius:999px;background:#1a1a1a;text-align:center;font-size:11.5px}
+.chatweb .conv-painel{font:14.5px/1.55 var(--texto-fonte);color:#ececec}
+.chatweb .conv-msgs{gap:12px}
+.chatweb .msg{padding-left:0}
+.chatweb .msg.voce{justify-self:end;max-width:88%;padding:8px 14px;background:#303030;border-radius:18px}
+.chatweb .conv-campo{display:flex;justify-content:space-between;margin-top:14px;padding:10px 16px;border:1px solid #424242;border-radius:999px;color:#8e8e8e}
+.chatweb .conv-campo::before{content:none}
+/* o chat comum não muda com o programa escolhido */
+body .janela.chatweb .conv-campo{display:flex;justify-content:space-between;align-items:center;margin:14px 0 0;padding:9px 10px 9px 16px;border:1px solid #424242;border-radius:999px;background:none;color:#8e8e8e;font-size:14px}
+body .janela.chatweb .conv-campo::after{content:"↑";width:22px;height:22px;border-radius:50%;background:#ececec;color:#212121;display:grid;place-items:center;font-size:12px}
+
 </style>
 </head>
 <body data-programa="vscode">
@@ -579,7 +694,9 @@ body.travado{overflow:hidden}
   // Liberação vale 24 horas. Chave nova (liberado-ate) zera quem entrou antes de 01/12/2026.
   var VALIDADE_EM_MS=24*60*60*1000;
   function liberado(){try{return Number(localStorage.getItem('manual-liberado-ate'))>Date.now()}catch(e){return false}}
-  function abrir(){porta.remove();document.body.classList.remove('travado')}
+  function irParaOTopo(){if(location.hash)return;var raiz=document.documentElement;raiz.style.scrollBehavior='auto';scrollTo(0,0);raiz.style.scrollBehavior=''}
+  // no celular o teclado empurra a página para baixo: ao liberar, solta o campo e volta para o topo
+  function abrir(){if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();porta.remove();document.body.classList.remove('travado');irParaOTopo();setTimeout(irParaOTopo,350);try{dispatchEvent(new Event('manual-liberado'))}catch(e){}}
   if(liberado()){abrir();return}
   document.body.classList.add('travado');
   var form=document.getElementById('porta-form'),campoNome=document.getElementById('porta-nome'),campo=document.getElementById('porta-email'),campoTelefone=document.getElementById('porta-telefone'),erro=document.getElementById('porta-erro');
@@ -611,7 +728,7 @@ body.travado{overflow:hidden}
     <span id="parte-atual">início</span>
   </nav>
   <div class="seletor" role="group" aria-label="Onde você usa o Claude">
-    <button type="button" data-escolher="vscode" aria-pressed="true">VS Code</button><button type="button" data-escolher="app" aria-pressed="false">App do Claude</button>
+    <button type="button" class="principal" data-escolher="vscode" aria-pressed="true" title="Recomendado neste manual">VS Code<small>recomendado</small></button><button type="button" data-escolher="app" aria-pressed="false">App do Claude</button>
   </div>
 </header>
 
@@ -656,13 +773,18 @@ body.travado{overflow:hidden}
         <div class="aviso"><strong>É a diferença entre</strong> contratar um estagiário novo toda manhã, que não sabe nada de ontem, e trabalhar com um braço direito que já leu todos os seus cadernos de obra.</div>
       </div>
       <div>
-        <div class="janela" aria-label="Exemplo de chat comum que esqueceu a conversa de outro dia">
-          <header><i></i><i></i><i></i><span>Chat comum · quinta-feira</span></header>
-          <div class="tela"><span class="voce">› como ficou o cronograma da obra do Jardim?</span><br><span class="ia">●</span> Não tenho informações sobre essa obra. Pode me contar mais sobre o projeto?<br><br><span class="voce">Na segunda você explicou tudo. Era outra conversa, então ela não sabe.</span></div>
+        <div class="janela chatweb" role="img" aria-label="Exemplo de chat comum que esqueceu a conversa de outro dia">
+          <header><i></i><i></i><i></i><span>chat de IA no navegador · quinta-feira</span></header>
+          <div class="conv-painel"><div class="conv-msgs"><div class="msg voce">como ficou o cronograma da obra do Jardim?</div><div class="msg ia">Não tenho informações sobre essa obra. Pode me contar mais sobre o projeto?</div><div class="obs">Na segunda você explicou tudo. Era outra conversa, então ela não sabe.</div></div><div class="conv-campo" aria-hidden="true">Pergunte alguma coisa</div></div>
         </div>
-        <div class="janela" style="margin-top:16px" aria-label="O mesmo pedido com o segundo cérebro">
-          <header><i></i><i></i><i></i><span>Com o segundo cérebro</span></header>
-          <div class="tela"><span class="voce">› como ficou o cronograma da obra do Jardim?</span><br><span class="ia">●</span> Pela ficha da obra e pelo diário de 27/11: a concretagem da laje passou para 05/12 por causa da chuva, e o cliente já foi avisado.</div>
+        <div class="janela conv" style="margin-top:16px" role="img" aria-label="O mesmo pedido com o segundo cérebro">
+          <header><i></i><i></i><i></i><span data-prog="vscode">cerebro · Visual Studio Code</span><span data-prog="app">Claude</span><span data-prog="claude"><span data-so="mac">cerebro · claude · zsh</span><span data-so="win">Windows PowerShell · claude</span></span><span data-prog="codex"><span data-so="mac">cerebro · codex · zsh</span><span data-so="win">Windows PowerShell · codex</span></span></header>
+          <div class="conv-corpo">
+            <div class="conv-atividade" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            
+            <div class="conv-painel"><div class="conv-aba" aria-hidden="true">Claude Code</div><div class="conv-msgs"><div class="msg voce">como ficou o cronograma da obra do Jardim?</div><div class="msg ia">Pela ficha da obra e pelo diário de 27/11: a concretagem da laje passou para 05/12 por causa da chuva, e o cliente já foi avisado.</div></div><div class="conv-campo" aria-hidden="true">Escreva a sua mensagem</div></div>
+          </div>
+          <div class="conv-rodape" aria-hidden="true"><b>cerebro</b><span>main</span></div>
         </div>
         <p class="legenda">Exemplo ilustrativo.</p>
       </div>
@@ -789,10 +911,15 @@ body.travado{overflow:hidden}
         <ul><li>Valor fixo por mês, sem chave de API e sem surpresa na fatura (o preço atual está em claude.com, em Planos).</li><li>Tem um limite de uso que renova a cada poucas horas e a cada semana. Para um profissional no dia a dia, o Pro costuma bastar; quem usar muito sobe para o Max depois.</li></ul>
         <p>Para render mais: conversas curtas, um assunto por conversa, e deixar o Claude buscar só as notas que importam.</p>
       </div>
-      <div class="janela" aria-label="Exemplo de conversa com o Claude">
-        <header><i></i><i></i><i></i><span>Claude Code · cerebro</span></header>
-        <div class="tela"><span class="voce">› o que eu decidi sobre o piso da Loja Centro?</span><br><span class="ia">●</span> Achei 1 nota: 04-DECISOES/2026-11-25-porcelanato-loja-centro.md. Você e o cliente aprovaram porcelanato 60x60 no salão, na reunião de 25/11 com o Paulo…<br><br><span class="voce">Leu 1 nota em vez de 300. Menos tokens, resposta com fonte. (exemplo ilustrativo)</span></div>
-      </div>
+      <div class="janela conv" role="img" aria-label="Exemplo de conversa com o Claude">
+          <header><i></i><i></i><i></i><span data-prog="vscode">cerebro · Visual Studio Code</span><span data-prog="app">Claude</span><span data-prog="claude"><span data-so="mac">cerebro · claude · zsh</span><span data-so="win">Windows PowerShell · claude</span></span><span data-prog="codex"><span data-so="mac">cerebro · codex · zsh</span><span data-so="win">Windows PowerShell · codex</span></span></header>
+          <div class="conv-corpo">
+            <div class="conv-atividade" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div class="conv-arvore" aria-hidden="true"><h6>CEREBRO</h6><span class="pasta">02-AREAS</span><span class="pasta">03-CONHECIMENTO</span><span class="pasta">04-DECISOES</span><span class="pasta">05-DIARIO</span><span class="arq">CLAUDE.md</span><span class="arq">HOJE.md</span></div>
+            <div class="conv-painel"><div class="conv-aba" aria-hidden="true">Claude Code</div><div class="conv-msgs"><div class="msg voce">o que eu decidi sobre o piso da Loja Centro?</div><div class="msg ia">Achei 1 nota: <b>04-DECISOES/2026-11-25-porcelanato-loja-centro.md</b>. Você e o cliente aprovaram porcelanato 60x60 no salão, na reunião de 25/11 com o Paulo…</div><div class="obs">Leu 1 nota em vez de 300. Menos tokens, resposta com fonte. (exemplo ilustrativo)</div></div><div class="conv-campo" aria-hidden="true">Escreva a sua mensagem</div></div>
+          </div>
+          <div class="conv-rodape" aria-hidden="true"><b>cerebro</b><span>main</span></div>
+        </div>
     </div>
   </article>
 </section>
@@ -926,10 +1053,15 @@ body.travado{overflow:hidden}
           <li><strong>Sua cidade:</strong> a skill <code>minha-cidade</code> guarda plano diretor, código de obras e uso do solo com link e data, e marca "a confirmar" o que não achou.</li>
         </ul>
       </div>
-      <div class="janela" aria-label="Exemplo de resposta sobre norma">
-        <header><i></i><i></i><i></i><span>Claude Code · cerebro</span></header>
-        <div class="tela"><span class="voce">› qual o item da NBR 5410 sobre DR no banheiro? vou pôr no memorial</span><br><span class="ia">●</span> O cofre não tem o texto da norma. Fontes secundárias (com link) apontam o item 5.1.3.2.2 da edição 2004. Confira no seu exemplar antes de emitir. O índice registra 2004, com revisão em andamento.<br>Rascunho para conferência do responsável técnico.<br><br><span class="voce">(exemplo ilustrativo)</span></div>
-      </div>
+      <div class="janela conv" role="img" aria-label="Exemplo de resposta sobre norma">
+          <header><i></i><i></i><i></i><span data-prog="vscode">cerebro · Visual Studio Code</span><span data-prog="app">Claude</span><span data-prog="claude"><span data-so="mac">cerebro · claude · zsh</span><span data-so="win">Windows PowerShell · claude</span></span><span data-prog="codex"><span data-so="mac">cerebro · codex · zsh</span><span data-so="win">Windows PowerShell · codex</span></span></header>
+          <div class="conv-corpo">
+            <div class="conv-atividade" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            
+            <div class="conv-painel"><div class="conv-aba" aria-hidden="true">Claude Code</div><div class="conv-msgs"><div class="msg voce">qual o item da NBR 5410 sobre DR no banheiro? vou pôr no memorial</div><div class="msg ia">O cofre não tem o texto da norma. Fontes secundárias (com link) apontam o item 5.1.3.2.2 da edição 2004. Confira no seu exemplar antes de emitir. O índice registra 2004, com revisão em andamento.</div><div class="msg ia">Rascunho para conferência do responsável técnico.</div><div class="obs">(exemplo ilustrativo)</div></div><div class="conv-campo" aria-hidden="true">Escreva a sua mensagem</div></div>
+          </div>
+          <div class="conv-rodape" aria-hidden="true"><b>cerebro</b><span>main</span></div>
+        </div>
     </div>
   </article>
   <article class="slide">
@@ -991,8 +1123,15 @@ body.travado{overflow:hidden}
       </div>
       <div class="vidro">
         <p style="margin-top:0">Quando o Claude pedir permissão, ele mostra exatamente o que quer fazer. Leia, e na dúvida pergunte:</p>
-        <div class="janela" style="margin-top:14px"><header><i></i><i></i><i></i><span>Pedido de permissão</span></header>
-          <div class="tela"><span class="ia">●</span> Quero criar <span style="color:#fff">07-obra/diario/rdo-2026-12-01.md</span><br><span class="voce">1. Sim &nbsp; 2. Sim, e não perguntar de novo &nbsp; 3. Não</span><br><br><span class="voce">› por que você precisa criar esse arquivo?</span></div></div>
+        <div class="janela conv" style="margin-top:14px" role="img" aria-label="Exemplo de pedido de permissão">
+          <header><i></i><i></i><i></i><span data-prog="vscode">cerebro · Visual Studio Code</span><span data-prog="app">Claude</span><span data-prog="claude"><span data-so="mac">cerebro · claude · zsh</span><span data-so="win">Windows PowerShell · claude</span></span><span data-prog="codex"><span data-so="mac">cerebro · codex · zsh</span><span data-so="win">Windows PowerShell · codex</span></span></header>
+          <div class="conv-corpo">
+            <div class="conv-atividade" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            
+            <div class="conv-painel"><div class="conv-aba" aria-hidden="true">Claude Code</div><div class="conv-msgs"><div class="msg ia">Quero criar <b>07-obra/diario/rdo-2026-12-01.md</b></div><div class="conv-opcoes"><span>Sim</span><span>Sim, e não perguntar de novo</span><span>Não</span></div><div class="msg voce">por que você precisa criar esse arquivo?</div></div></div>
+          </div>
+          <div class="conv-rodape" aria-hidden="true"><b>cerebro</b><span>main</span></div>
+        </div>
       </div>
     </div>
   </article>
@@ -1024,8 +1163,8 @@ body.travado{overflow:hidden}
     <div class="corpo topo-alinhado">
       <div>
         <h3>Escolha o seu <b>computador</b></h3>
-        <p>Os passos, atalhos e prints mudam conforme o seu sistema. Escolha aqui (dá para trocar a qualquer momento):</p>
-        <div class="seletor-so" role="group" aria-label="Sistema do computador"><button type="button" data-escolher-so="mac" aria-pressed="true">Mac</button><button type="button" data-escolher-so="win" aria-pressed="false">Windows</button></div>
+        <p>Os passos, atalhos e prints mudam conforme o seu sistema. Dá para trocar a qualquer momento.</p>
+        <div class="escolha-so"><strong>Escolha o seu sistema aqui:</strong><div class="seletor-so" role="group" aria-label="Sistema do computador"><button type="button" data-escolher-so="mac" aria-pressed="true">Mac</button><button type="button" data-escolher-so="win" aria-pressed="false">Windows</button></div></div>
         <p>Cada passo mostra <strong>onde clicar</strong> (o número na tela) e <strong>o que você deve ver</strong> quando der certo.</p>
         <div class="aviso">Os programas mudam de visual de vez em quando. Se um botão estiver num lugar um pouco diferente, procure pelo mesmo nome. Travou? Tire um print e mande no chat do Claude em claude.ai perguntando o que fazer.</div>
       </div>
@@ -1062,7 +1201,7 @@ body.travado{overflow:hidden}
     <div class="rotulo">Etapa 0 · Instalar tudo</div>
     <h3>Um comando, <b>tudo no lugar</b></h3>
     <p>Acaba com o problema de versão velha, instalação pela metade e Python que não acha. Pode rodar quantas vezes quiser: ele instala o que falta e atualiza o que está velho.</p>
-    <div class="seletor-so" role="group" aria-label="Sistema do computador"><button type="button" data-escolher-so="mac" aria-pressed="true">Mac</button><button type="button" data-escolher-so="win" aria-pressed="false">Windows</button></div>
+    <div class="escolha-so"><strong>Escolha o seu sistema aqui:</strong><div class="seletor-so" role="group" aria-label="Sistema do computador"><button type="button" data-escolher-so="mac" aria-pressed="true">Mac</button><button type="button" data-escolher-so="win" aria-pressed="false">Windows</button></div></div>
   </header>
 
   <article class="slide passo">
@@ -1302,7 +1441,7 @@ Extension 'anthropic.claude-code' was successfully installed.
     <div class="rotulo">Etapa A · Obsidian</div>
     <h3>Criar a <b>pasta do cérebro</b></h3>
     <p>O Obsidian cria a pasta para você. Tudo que a IA escrever vai morar nela.</p>
-    <div class="seletor-so" role="group" aria-label="Sistema do computador"><button type="button" data-escolher-so="mac" aria-pressed="true">Mac</button><button type="button" data-escolher-so="win" aria-pressed="false">Windows</button></div>
+    <div class="escolha-so"><strong>Escolha o seu sistema aqui:</strong><div class="seletor-so" role="group" aria-label="Sistema do computador"><button type="button" data-escolher-so="mac" aria-pressed="true">Mac</button><button type="button" data-escolher-so="win" aria-pressed="false">Windows</button></div></div>
   </header>
 
   <article class="slide passo">
@@ -1405,7 +1544,7 @@ Extension 'anthropic.claude-code' was successfully installed.
     <div class="rotulo">Etapa B · VSCode</div>
     <h3>Primeiro acesso e <b>abrir a pasta</b></h3>
     <p>O VSCode costuma vir em inglês. Os nomes dos botões estão aqui do jeito que aparecem na tela.</p>
-    <div class="seletor-so" role="group" aria-label="Sistema do computador"><button type="button" data-escolher-so="mac" aria-pressed="true">Mac</button><button type="button" data-escolher-so="win" aria-pressed="false">Windows</button></div>
+    <div class="escolha-so"><strong>Escolha o seu sistema aqui:</strong><div class="seletor-so" role="group" aria-label="Sistema do computador"><button type="button" data-escolher-so="mac" aria-pressed="true">Mac</button><button type="button" data-escolher-so="win" aria-pressed="false">Windows</button></div></div>
   </header>
 
   <article class="slide passo" data-prog="vscode">
@@ -1506,7 +1645,7 @@ Extension 'anthropic.claude-code' was successfully installed.
       <div>
         <div class="num-grande">08</div>
         <h4>Dizer que a pasta é <b>sua</b></h4>
-        <p>O VSCode pergunta se você confia em quem criou os arquivos da pasta. Como foi você, pode confiar.</p>
+        <p>O VSCode pergunta se você confia em quem criou os arquivos da pasta. A pasta é sua, e o que vai entrar nela é o kit baixado pelo link deste manual. Pode confiar.</p>
         <ul class="faca">
           <li><div>Clique em <strong>Yes, I trust the authors</strong>.</div></li>
         </ul>
@@ -1542,7 +1681,7 @@ Extension 'anthropic.claude-code' was successfully installed.
     <div class="rotulo">Etapa C · Claude no VSCode</div>
     <h3>Conferir, entrar e <b>dar oi</b></h3>
     <p>A extensão é o Claude Code dentro do VSCode. Ela usa a sua assinatura do Claude, sem chave de API.</p>
-    <div class="seletor-so" role="group" aria-label="Sistema do computador"><button type="button" data-escolher-so="mac" aria-pressed="true">Mac</button><button type="button" data-escolher-so="win" aria-pressed="false">Windows</button></div>
+    <div class="escolha-so"><strong>Escolha o seu sistema aqui:</strong><div class="seletor-so" role="group" aria-label="Sistema do computador"><button type="button" data-escolher-so="mac" aria-pressed="true">Mac</button><button type="button" data-escolher-so="win" aria-pressed="false">Windows</button></div></div>
   </header>
 
   <article class="slide passo" data-prog="vscode">
@@ -1906,7 +2045,15 @@ No fim, me dê um resumo de 5 linhas e me diga qual é o próximo prompt.</pre><
       <div>
         <h3>Fazer e <b>testar</b></h3>
         <p>Cole o prompt 02 e reserve uns 30 minutos. Quando terminar, abra uma <strong>conversa nova</strong> e pergunte:</p>
-        <div class="janela" style="margin-top:16px"><header><i></i><i></i><i></i><span>Conversa nova</span></header><div class="tela"><span class="voce">› quem sou eu e quais obras eu toco?</span><br><span class="ia">●</span> Você é engenheiro civil autônomo em Ilhéus e atende a Construtora Mar Azul. Duas obras: Residencial Jardim Atlântico (alvenaria do térreo, entrega 30/04/2027) e Reforma da Loja Centro (entrega 20/12/2026).<br><span class="voce">(exemplo ilustrativo)</span></div></div>
+        <div class="janela conv" style="margin-top:16px" role="img" aria-label="Exemplo de conversa nova depois da entrevista">
+          <header><i></i><i></i><i></i><span data-prog="vscode">cerebro · Visual Studio Code</span><span data-prog="app">Claude</span><span data-prog="claude"><span data-so="mac">cerebro · claude · zsh</span><span data-so="win">Windows PowerShell · claude</span></span><span data-prog="codex"><span data-so="mac">cerebro · codex · zsh</span><span data-so="win">Windows PowerShell · codex</span></span></header>
+          <div class="conv-corpo">
+            <div class="conv-atividade" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            
+            <div class="conv-painel"><div class="conv-aba" aria-hidden="true">Claude Code</div><div class="conv-msgs"><div class="msg voce">quem sou eu e quais obras eu toco?</div><div class="msg ia">Você é engenheiro civil autônomo em Ilhéus e atende a Construtora Mar Azul. Duas obras: Residencial Jardim Atlântico (alvenaria do térreo, entrega 30/04/2027) e Reforma da Loja Centro (entrega 20/12/2026).</div><div class="obs">(exemplo ilustrativo)</div></div><div class="conv-campo" aria-hidden="true">Escreva a sua mensagem</div></div>
+          </div>
+          <div class="conv-rodape" aria-hidden="true"><b>cerebro</b><span>main</span></div>
+        </div>
         <p>Se ele acertar, o cérebro está funcionando. Já tem planilha, cronograma ou pranchas em outro lugar? O prompt 03 traz o resumo para dentro, sem mexer nos originais.</p>
       </div>
       <div><div class="vidro prompt" id="prompt-02"><header><span class="prompt-nome">Prompt 02 · entrevista</span><button class="copiar" type="button" data-copiar="texto-02"><b aria-hidden="true"></b><span>Copiar prompt</span></button></header><dl class="prompt-info"><div><dt>Quando mandar</dt><dd>depois da fundação, com o Claude aberto de novo na pasta do cérebro.</dd></div><div><dt>O que faz</dt><dd>o Claude te entrevista sobre como você trabalha, liga os módulos certos, cria as pastas das suas empresas e obras, e guarda a legislação da sua cidade.</dd></div><div><dt>O que você deve ver no fim</dt><dd>a seção &quot;Quem é o dono&quot; do CLAUDE.md preenchida, os módulos marcados no MODULOS.md, uma pasta por empresa ou empreendimento com a ficha, e a lista de skills ligadas no INICIO.</dd></div></dl><details><summary>Ver o texto do prompt</summary><pre id="texto-02">Agora me entreviste para o cérebro me conhecer. Modo professor ligado. Leia antes o CLAUDE.md e o MODULOS.md.
@@ -2191,6 +2338,10 @@ Para cada uma:
 <script>
 (function(){
   var corpo=document.body;
+  // abre sempre no topo: sem isto o navegador devolvia a rolagem da visita anterior
+  function irParaOTopo(){if(location.hash)return;var raiz=document.documentElement,antes=raiz.style.scrollBehavior;raiz.style.scrollBehavior='auto';scrollTo(0,0);raiz.style.scrollBehavior=antes}
+  try{history.scrollRestoration='manual'}catch(e){}
+  irParaOTopo();addEventListener('pageshow',irParaOTopo);addEventListener('manual-liberado',irParaOTopo);
   function guardar(v){try{localStorage.setItem('programa-engenharia',v)}catch(e){}}
   function ler(){try{return localStorage.getItem('programa-engenharia')}catch(e){return null}}
   function escolher(p){
