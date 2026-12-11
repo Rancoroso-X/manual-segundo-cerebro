@@ -35,9 +35,11 @@ html{scrollbar-color:#3a352f var(--vazio)}
 .topo{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;gap:20px;padding:14px 36px;background:linear-gradient(#0b0a09e8,#0b0a0900)}
 .marca{font:600 14px var(--display);letter-spacing:-.01em;display:flex;align-items:center;gap:10px;text-decoration:none}
 .trilho-partes{display:flex;gap:4px;margin-left:auto;align-items:center}
-.trilho-partes a{width:24px;height:14px;display:flex;align-items:center}
+.trilho-partes a{width:26px;height:30px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;text-decoration:none}
+.trilho-partes a::after{content:attr(data-n);order:-1;font:500 12px var(--mono);color:var(--texto-2);line-height:1}
+.trilho-partes a[aria-current]::after{color:var(--texto);font-weight:700}
 .trilho-partes a::before{content:"";width:100%;height:3px;border-radius:2px;background:var(--c);opacity:.35;transition:opacity .3s,height .3s}
-.trilho-partes a[aria-current]::before{opacity:1;height:4px}
+.trilho-partes a[aria-current]::before{opacity:1;height:5px}
 .trilho-partes span{font:500 12px var(--mono);color:var(--texto-2);margin-left:10px;min-width:52px}
 .seletor{display:flex;gap:2px;padding:3px;border-radius:999px;border:1px solid var(--linha);background:rgba(11,10,9,.6);backdrop-filter:blur(10px)}
 .seletor button{font:500 13px var(--display);color:var(--texto-2);background:none;border:0;padding:6px 12px;border-radius:999px;cursor:pointer}
@@ -57,18 +59,18 @@ body[data-programa=vscode] [data-prog]:not([data-prog~=vscode]),body[data-progra
 /* abertura */
 .abertura{position:relative;min-height:100vh;display:grid;place-items:start center;overflow:hidden;text-align:center;padding:124px 24px 34vh}
 .abertura .cena{transform:translate3d(0,calc(var(--rolar)*.18),0) scale(1.06);filter:brightness(.58) contrast(1.08)}
-.abertura::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(70% 55% at 50% 22%,rgba(11,10,9,.82),rgba(11,10,9,.25) 70%,transparent),linear-gradient(transparent 70%,var(--vazio))}
+.abertura::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(75% 62% at 50% 28%,rgba(11,10,9,.9),rgba(11,10,9,.5) 68%,transparent),linear-gradient(90deg,rgba(11,10,9,.55),transparent 55%),linear-gradient(transparent 70%,var(--vazio))}
 .abertura .dentro{position:relative;z-index:2;max-width:1000px}
 h1{font:200 clamp(54px,9vw,138px)/.9 var(--display);letter-spacing:-.05em}
 h1 b{font-weight:600}
-.assina{font:500 13px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--areia);margin-top:20px}
-.abre{max-width:54ch;margin:22px auto 0;color:#d9d2c6;font-size:19px}.abre-curta{display:none}
+.assina{font:500 13px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--areia);margin-top:20px;text-shadow:0 1px 14px rgba(11,10,9,.95)}
+.abre{max-width:54ch;margin:22px auto 0;color:#f0eadf;font-size:19px;text-shadow:0 1px 20px rgba(11,10,9,.95),0 0 3px rgba(11,10,9,.8)}.abre-curta{display:none}
 .botoes{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:32px}
 .acao{display:inline-flex;align-items:center;gap:14px;padding:8px 8px 8px 22px;border-radius:999px;border:1px solid var(--linha);background:rgba(255,248,236,.06);backdrop-filter:blur(10px);font:500 15px var(--display);text-decoration:none;transition:background .25s}
 .acao:hover{background:rgba(255,248,236,.12)}
 .acao b{width:36px;height:36px;border-radius:50%;background:var(--texto);display:grid;place-items:center}
 .acao.clara{background:var(--texto);color:#0b0a09;padding:8px 22px;min-height:52px}
-.nota{position:absolute;z-index:3;display:flex;gap:12px;font-size:14px;color:#c9c1b4;max-width:230px;text-align:left}
+.nota{position:absolute;z-index:3;display:flex;gap:12px;font-size:14.5px;color:#e6dfd3;max-width:250px;text-align:left;background:rgba(11,10,9,.72);border:1px solid var(--linha);border-radius:14px;padding:12px 16px 12px 14px;backdrop-filter:blur(8px)}
 .nota i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--areia);box-shadow:0 0 0 5px rgba(227,200,154,.14);margin-top:4px}
 .nota strong{display:block;color:var(--texto);font:600 15px var(--display)}
 .nota.dir{left:6%;top:34%}.nota.esq{left:6%;top:58%}
@@ -92,8 +94,8 @@ h1 b{font-weight:600}
 .capa.kit::before{display:none}
 
 /* abertura de parte */
-.cena-parte{position:relative;height:76vh;min-height:520px;overflow:hidden;display:flex;align-items:flex-end}
-.cena-parte .cena{transform:translate3d(0,var(--foto-y,0px),0) scale(1.14);will-change:transform;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 66%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 66%,transparent)}
+.cena-parte{position:relative;height:min(76vh,740px);min-height:480px;margin-top:-30px;overflow:hidden;display:flex;align-items:flex-end}
+.cena-parte .cena{transform:translate3d(0,var(--foto-y,0px),0) scale(1.14);will-change:transform;-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 66%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 66%,transparent)}
 .cena-parte::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 46%,rgba(11,10,9,.82) 86%),radial-gradient(60% 50% at 30% 80%,color-mix(in srgb,var(--cor) 18%,transparent),transparent 70%)}
 .cena-parte .titulo{position:relative;z-index:2;max-width:1240px;width:100%;margin:0 auto;padding:0 36px 9vh;text-shadow:0 2px 30px rgba(11,10,9,.9);transform:translate3d(0,var(--titulo-y,0px),0)}
 .rotulo{display:flex;align-items:center;gap:12px;font:500 13px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--cor)}
@@ -104,7 +106,7 @@ h1 b{font-weight:600}
 .cena-parte .resumo{max-width:50ch;margin-top:18px;color:#e0d9cd;font-size:18px}
 
 /* slides: luz rasante entrando pela quina, sombra no resto */
-.parte{position:relative;padding:0 36px 110px}
+.parte{position:relative;padding:0 36px 56px}
 .slide{position:relative;max-width:1240px;margin:0 auto 24px;border-radius:22px;overflow:hidden;border:1px solid var(--linha);background:linear-gradient(var(--angulo,104deg),transparent 0 var(--corte,61%),rgba(0,0,0,.34) var(--corte,61%) 100%),radial-gradient(70% 90% at 0% 0%,color-mix(in srgb,var(--cor) 11%,transparent),transparent 65%),linear-gradient(160deg,#17140f,#0d0b0a 70%)}
 .parte .slide:nth-of-type(2n){--corte:47%;--angulo:98deg}.parte .slide:nth-of-type(3n){--corte:70%;--angulo:110deg}
 .barra{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:16px 28px;font:500 13px var(--display);color:#cfc7ba;border-bottom:1px solid var(--linha)}
@@ -128,12 +130,12 @@ h1 b{font-weight:600}
 .def strong{font-weight:600;color:var(--texto)}
 .vidro{background:linear-gradient(160deg,rgba(255,246,230,.08),rgba(255,246,230,.02));border:1px solid rgba(255,240,220,.13);border-radius:18px;padding:22px;backdrop-filter:blur(14px)}
 .vidro+.vidro,.vidro+.janela,.janela+.vidro{margin-top:16px}
-.legenda{font-size:14px;color:var(--texto-2);margin-top:12px}
+.legenda{font-size:14.5px;color:#cfc7ba;margin-top:12px}
 .tokens{display:flex;flex-wrap:wrap;gap:8px}
 .tk{font:500 15px var(--mono);padding:8px 11px;border-radius:9px;border:1px solid color-mix(in srgb,var(--cor) 55%,transparent);background:color-mix(in srgb,var(--cor) calc(var(--n)*7%),transparent)}
 .cont{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:16px;padding-top:14px;border-top:1px solid var(--linha)}
 .cont strong{font:200 52px/1 var(--display);letter-spacing:-.04em}
-.cont span{font-size:14px;color:var(--texto-2);max-width:30ch;text-align:right}
+.cont span{font-size:14.5px;color:#cfc7ba;max-width:30ch;text-align:right}
 .janela{border-radius:14px;overflow:hidden;border:1px solid rgba(255,240,220,.13);background:#100e0c;box-shadow:0 30px 60px -30px #000}
 .janela header{display:flex;align-items:center;gap:8px;padding:11px 14px;background:#1a1714;font:500 12px var(--display);color:var(--texto-2)}
 .janela header i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.janela header i:nth-child(2){background:#febc2e}.janela header i:nth-child(3){background:#28c840}
@@ -144,7 +146,7 @@ h1 b{font-weight:600}
 .vagao span{border-radius:4px;background:color-mix(in srgb,var(--cor) 55%,#100e0c)}
 .vagao span.novo{background:var(--cor)}
 .vagao span.saiu{background:transparent;border:1.5px dashed rgba(255,240,220,.28)}
-.rotulos{display:flex;justify-content:space-between;font:500 12px var(--mono);color:var(--texto-2);margin-top:8px}
+.rotulos{display:flex;justify-content:space-between;font:500 13px var(--mono);color:#cfc7ba;margin-top:8px}
 .duas{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}
 .duas .vidro+.vidro{margin-top:0}
 .duas .vidro h4{font:600 17px var(--display)}
@@ -174,9 +176,11 @@ h1 b{font-weight:600}
 .fonte span{font-size:14px;color:var(--texto-2)}
 .fonte.nao{margin-top:12px;padding:14px 16px;border:1px dashed rgba(255,240,220,.28);border-radius:12px}
 .fonte.nao b{color:var(--texto-2)}
-.vagas{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
-.vagas span{aspect-ratio:1;border-radius:6px;border:1px solid color-mix(in srgb,var(--cor) 55%,transparent);background:color-mix(in srgb,var(--cor) 30%,transparent)}
-.vagas span.livre{background:none;border-style:dashed}
+.vagas{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.vagas span{display:flex;align-items:center;gap:10px;min-width:0;padding:8px 11px;border-radius:8px;border:1px solid color-mix(in srgb,var(--cor) 55%,transparent);background:color-mix(in srgb,var(--cor) 22%,transparent);font:500 13px var(--mono);color:var(--texto);overflow-wrap:anywhere}
+.vagas span i{flex:none;width:22px;height:22px;display:grid;place-items:center;border-radius:5px;background:var(--cor);color:#0b0a09;font:600 12px var(--mono);font-style:normal}
+.vagas span.livre{background:none;border-style:dashed;color:#cfc7ba;font-family:var(--texto-fonte);font-size:13.5px}
+.vagas span.livre i{background:none;border:1px dashed rgba(255,240,220,.4);color:transparent}
 .reserva{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 .reserva span{font:500 12.5px var(--mono);padding:5px 9px;border-radius:7px;border:1px dashed rgba(255,240,220,.25);color:var(--texto-2)}
 .dia{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative}
@@ -232,7 +236,7 @@ h1 b{font-weight:600}
 .comparar td:first-of-type{font-weight:400;color:var(--texto-2)}
 .comparar td:last-child{background:color-mix(in srgb,var(--cor) 9%,transparent);color:var(--texto)}
 .comparar tr:last-child th{border-bottom:0}
-.glossario{max-width:1240px;margin:0 auto;padding:110px 36px 80px;--cor:var(--cal)}
+.glossario{max-width:1240px;margin:0 auto;padding:56px 36px 80px;--cor:var(--cal)}
 .glossario dl{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:44px;border-top:1px solid var(--linha)}
 .glossario dl div{padding:20px 20px 22px 0;border-bottom:1px solid var(--linha)}
 .glossario dt{font:600 18px var(--display);letter-spacing:-.01em}
@@ -262,12 +266,12 @@ h1 b{font-weight:600}
 .com-movimento .slide,.com-movimento .grade-capas{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .com-movimento .slide.visivel,.com-movimento .grade-capas.visivel{opacity:1;transform:none}
 
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.abertura{--sol:.4}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.abertura{--sol:.4}.abertura .dentro{opacity:1!important}}
 @media (max-width:1000px){.skills{grid-template-columns:1fr 1fr}.glossario dl{grid-template-columns:1fr 1fr}.contato{grid-template-columns:1fr}}
 @media (max-width:860px){
   html{scroll-padding-top:110px}
   .topo{padding:10px 14px;flex-wrap:wrap;gap:8px 12px}
-  .trilho-partes{order:3;width:100%;margin:0}.trilho-partes a{flex:1}.trilho-partes span{display:none}
+  .trilho-partes{order:3;width:100%;margin:0;flex-wrap:wrap}.trilho-partes a{flex:1;height:30px}.trilho-partes span{display:block;flex-basis:100%;margin:2px 0 0;min-width:0;font-size:13px;color:var(--texto)}
   .seletor{margin-left:auto}.seletor button{padding:5px 9px;font-size:12px}.seletor button.principal small{display:none}
   .marca span{display:none}
   .nota{display:none}.abertura{padding:128px 16px 30vh}
@@ -276,8 +280,9 @@ h1 b{font-weight:600}
   .abertura::before{background:linear-gradient(rgba(11,10,9,.9) 0,rgba(11,10,9,.8) 62%,rgba(11,10,9,.2) 82%,var(--vazio))}
   .capas{padding:24px 16px 70px}.grade-capas{grid-template-columns:1fr 1fr;gap:10px}
   .capa{padding:14px}.capa strong{font-size:18px}.capa span{font-size:13px}
-  .cena-parte{height:66vh;min-height:440px}.cena-parte .titulo{padding:0 16px 7vh}
-  .parte{padding:0 10px 70px}
+  .abertura{min-height:min(100vh,760px)}
+  .cena-parte{height:min(66vh,560px);min-height:400px;margin-top:-20px}.cena-parte .titulo{padding:0 16px min(6vh,48px)}
+  .parte{padding:0 10px 40px}
   .barra{padding:12px 16px;grid-template-columns:1fr auto}.barra .meio{display:none}
   .corpo{grid-template-columns:1fr;padding:26px 18px 30px;gap:26px}
   .duas,.skills,.glossario dl,.modulos-prompts{grid-template-columns:1fr}
@@ -292,7 +297,8 @@ h1 b{font-weight:600}
   .tabela{font-size:14px}.tabela .some{display:none}
   .fim-manual{padding:110px 16px 80px}
 }
-@media (max-width:480px){.escada{grid-template-columns:1fr;gap:12px}.degrau{min-height:0!important}.vagas{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:600px){.degrau{min-height:0!important}.escada{grid-template-columns:1fr}}
+@media (max-width:480px){.escada{grid-template-columns:1fr;gap:12px}.degrau{min-height:0!important}.escada{grid-template-columns:1fr}.vagas{grid-template-columns:1fr}}
 /* Parte 5: passo a passo com prints (modelo único dos manuais; gerado para dentro do <style> pelo gerar-site.py) */
 .trilho-etapas{max-width:1240px;margin:0 auto 28px;display:flex;gap:10px;flex-wrap:wrap}
 .trilho-etapas a{font:500 13px var(--mono);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:1px solid var(--linha);border-radius:10px;padding:10px 14px;color:var(--texto-2)}
@@ -312,7 +318,7 @@ h1 b{font-weight:600}
 .passo .faca li strong{color:var(--texto)}
 .passo .ver{margin-top:18px;border-left:2px solid var(--cor);padding:4px 0 4px 14px;font-size:15px;color:#d7dee8}
 .passo .ver span{display:block;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--cor);margin-bottom:2px}
-.passo .dica{margin-top:14px;font-size:14px;color:var(--texto-2)}
+.passo .dica{margin-top:14px;font-size:14.5px;color:#c3ccd8}
 .passo .dica strong{color:#d7dee8}
 .tecla{display:inline-block;font:500 13px var(--mono);border:1px solid rgba(255,255,255,.25);border-bottom-width:2px;border-radius:6px;padding:0 6px;color:var(--texto)}
 
@@ -320,7 +326,7 @@ h1 b{font-weight:600}
 .print{margin:0}
 .print .tela-print{position:relative;width:100%;aspect-ratio:720/450;border-radius:12px;overflow:hidden;box-shadow:0 30px 80px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.14)}
 .print .palco{position:absolute;left:0;top:0;width:720px;height:450px;transform-origin:0 0;transform:scale(var(--s,1));font:13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#ccc}
-.print figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font:500 12px var(--mono);color:#ffffffad;letter-spacing:.03em}
+.print figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font:500 13px var(--mono);color:#d3dae6;letter-spacing:.03em}
 .print figcaption b{color:var(--cor);font-weight:600}
 
 /* marcador de clique */
@@ -348,7 +354,7 @@ h1 b{font-weight:600}
 .seta-arraste{font:300 54px/1 -apple-system,sans-serif;color:var(--cor)}
 .finder{flex:1;display:grid;grid-template-columns:150px 1fr}
 .finder .pa{background:#262626;padding:12px 10px;font-size:12px;color:#bbb;display:grid;align-content:start;gap:6px}
-.finder .pa small{color:#777;font-size:10px;text-transform:uppercase;letter-spacing:.06em;margin:6px 0 2px}
+.finder .pa small{color:#b4b4b4;font-size:10px;text-transform:uppercase;letter-spacing:.06em;margin:6px 0 2px}
 .finder .pa span{padding:3px 6px;border-radius:5px}
 .finder .pa span.sel{background:#3a3a3a;color:#fff}
 .finder .pm{background:#1e1e1e;padding:14px}
@@ -389,7 +395,7 @@ h1 b{font-weight:600}
 .obs-faixa i{width:16px;height:16px;border:1.6px solid #888;border-radius:4px}
 .obs-lateral{background:#262626;border-right:1px solid #303030;padding:12px}
 .obs-lateral .cofre{font-size:12.5px;color:#ddd;font-weight:600;padding:5px 6px;border-radius:5px}
-.obs-lateral .vazio{font-size:11.5px;color:#777;margin-top:10px;padding:0 6px}
+.obs-lateral .vazio{font-size:11.5px;color:#9a9a9a;margin-top:10px;padding:0 6px}
 .obs-centro{display:grid;place-items:center;text-align:center;color:#888;font-size:13px}
 .obs-centro b{display:block;color:#ccc;font-size:17px;font-weight:500;margin-bottom:10px}
 .obs-centro a{display:block;color:#a88bfa;text-decoration:none;margin-top:4px}
@@ -569,7 +575,7 @@ body[data-so=win] .janela.conv header span{margin-left:0}
 .conv .msg b{font-weight:400;color:#fff}
 .conv .cmd{color:#fff;overflow-wrap:anywhere}
 .conv .cmd i{font-style:normal;color:#6bd968;margin-right:.6em}
-.janela .obs{color:var(--texto-2);font:13.5px/1.5 var(--texto-fonte)}
+.janela .obs{color:#c3ccd8;font:14px/1.5 var(--texto-fonte)}
 .conv-opcoes{display:grid;gap:1px;padding-left:1.4em;counter-reset:opcao;color:#9aa3b0}
 .conv-opcoes span{counter-increment:opcao}
 .conv-opcoes span::before{content:counter(opcao) ". "}
@@ -651,6 +657,73 @@ body[data-programa=app] .conv-campo::after{content:"↑";width:22px;height:22px;
 body .janela.chatweb .conv-campo{display:flex;justify-content:space-between;align-items:center;margin:14px 0 0;padding:9px 10px 9px 16px;border:1px solid #424242;border-radius:999px;background:none;color:#8e8e8e;font-size:14px}
 body .janela.chatweb .conv-campo::after{content:"↑";width:22px;height:22px;border-radius:50%;background:#ececec;color:#212121;display:grid;place-items:center;font-size:12px}
 
+/* se travar: um cartão por problema (sintoma, causa provável, o que fazer) */
+.travou{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.caso{border:1px solid var(--linha);border-radius:16px;padding:20px 22px;background:rgba(255,255,255,.03);min-width:0}
+.caso h4{font:600 18px/1.3 var(--display);color:var(--texto)}
+.caso dl{display:grid;gap:10px;margin-top:14px}
+.caso dt{font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--cor)}
+.caso dd{margin:2px 0 0;font-size:15.5px;line-height:1.55;color:#d7dee8}
+.caso .comando-inst{margin-top:10px}
+.caso .comando-inst code{font-size:13px}
+/* tabela de planos */
+.planos td:first-child{white-space:normal}
+.planos small{display:block;font-size:14px;color:#c3ccd8;margin-top:3px;font-weight:400}
+/* como desfazer */
+.desfazer{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.desfazer .caso h4{font-size:17px}
+/* cofre já preenchido (Obsidian desenhado) */
+.obs-arv{font-size:12.5px;line-height:1.75;color:#aaa;margin-top:8px;white-space:nowrap}
+.obs-arv .raiz{font-weight:600;color:#ddd;padding:2px 6px}
+.obs-arv .p{color:#ddd;padding:0 6px}
+.obs-arv .p::before{content:"\25BE\00A0";color:#888}
+.obs-arv .p.fechada::before{content:"\25B8\00A0"}
+.obs-arv .f{padding:0 6px 0 22px;color:#aaa}
+.obs-arv .f.n2{padding-left:38px}
+.obs-arv .f.aberta{background:#3b3556;color:#fff;border-radius:4px}
+.obs-nota{padding:20px 26px;color:#cfcfcf;font-size:13px;line-height:1.6;overflow:hidden}
+.obs-nota .aba{font-size:12px;color:#999;border-bottom:1px solid #333;padding-bottom:8px;margin:-4px 0 14px}
+.obs-nota h5{font-size:22px;color:#eee;font-weight:700;margin-bottom:8px}
+.obs-nota h6{font-size:14.5px;color:#e4e4e4;font-weight:600;margin:12px 0 3px}
+.obs-nota .li{padding-left:14px;position:relative}
+.obs-nota .li::before{content:"";position:absolute;left:3px;top:.72em;width:4px;height:4px;border-radius:50%;background:#a88bfa}
+.obs-nota .lig{color:#a88bfa}
+@media (max-width:860px){.travou,.desfazer{grid-template-columns:1fr}}
+.caso ol,.caso ul{max-width:none;margin:4px 0 0;padding-left:20px;display:grid;gap:7px;color:#d7dee8}
+.caso li::marker{color:var(--cor)}
+.caso .larga,.caso.larga{grid-column:1/-1}
+.caso code{font-size:.9em}
+@media (max-width:860px){
+  .planos{border:0;border-radius:0;overflow:visible}.planos thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.planos tbody{display:grid;gap:12px}
+  .planos tr{display:block;border:1px solid var(--linha);border-radius:14px;padding:14px 16px;background:rgba(255,255,255,.03)}
+  .planos td,.planos tr.principal td{display:block;padding:0;border:0;background:none;box-shadow:none!important}
+  .planos td:first-child{font-size:17px;margin-bottom:8px}.planos td+td{margin-top:8px}
+  .planos td[data-lado]::before{content:attr(data-lado);display:block;font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--cor)}
+}
+@media (max-width:600px){
+  .tela-print.cofre-pronto .obs-app{grid-template-columns:30px 168px 1fr}
+  .tela-print.cofre-pronto .obs-nota{padding:16px 14px;font-size:12px}
+  .tela-print.cofre-pronto .obs-nota h5{font-size:17px}
+  .tela-print.cofre-pronto .obs-arv{font-size:12px}
+}
+
+/*R3*/
+.print .tela-print.ampliavel{cursor:zoom-in}
+.print .tela-print.ampliavel:focus-visible{outline:3px solid #fff;outline-offset:3px}
+em.so-programa{font-style:normal}
+@media(max-width:600px){
+  .print .tela-print:not(.estreita)::after{content:"Toque para ampliar";position:absolute;right:8px;bottom:8px;z-index:5;font:600 13px var(--display);color:#fff;background:rgba(0,0,0,.78);padding:5px 11px;border-radius:999px;pointer-events:none}
+  .print .tela-print.ampliada{aspect-ratio:auto;height:450px;overflow:auto;cursor:zoom-out;-webkit-overflow-scrolling:touch}
+  .print .tela-print.ampliada::after{content:"Toque para reduzir";position:sticky;display:block;left:auto;float:right;margin-top:420px}
+  .finder .pa small{color:#b4b4b4}
+}
+
+@media(max-width:600px){
+  .print .tela-print.estreita.cofre-pronto::after{content:"Toque para ampliar";position:absolute;right:8px;bottom:8px;z-index:5;font:600 13px var(--display);color:#fff;background:rgba(0,0,0,.78);padding:5px 11px;border-radius:999px;pointer-events:none}
+  .print .tela-print.estreita.cofre-pronto.ampliada::after{content:"Toque para reduzir"}
+  .tela-print.cofre-pronto .obs-arv .f{white-space:normal;overflow-wrap:anywhere}
+}
+
 </style>
 </head>
 <body data-programa="vscode">
@@ -722,9 +795,9 @@ body.travado{overflow:hidden}
 
 <a class="pular" href="#antes">Pular para o conteúdo</a>
 <header class="topo">
-  <a class="marca" href="#inicio"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 15V4M8 15V4M12 15V4M16 15V4" stroke="#e3c89a" stroke-width="1.5"/><path d="M1.5 16.5h15" stroke="#f3efe8" stroke-width="1.3"/></svg><span>Segundo cérebro · Engenharia e Arquitetura</span></a>
+  <a class="marca" href="#inicio" aria-label="Segundo cérebro, ir para o início"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 15V4M8 15V4M12 15V4M16 15V4" stroke="#e3c89a" stroke-width="1.5"/><path d="M1.5 16.5h15" stroke="#f3efe8" stroke-width="1.3"/></svg><span>Segundo cérebro · Engenharia e Arquitetura</span></a>
   <nav class="trilho-partes" aria-label="Partes do manual">
-    <a href="#parte-1" style="--c:var(--areia)" aria-label="Parte 1: A IA e o Claude"></a><a href="#parte-2" style="--c:var(--pedra)" aria-label="Parte 2: O cérebro de obra"></a><a href="#parte-3" style="--c:var(--tijolo)" aria-label="Parte 3: Responsabilidade técnica"></a><a href="#parte-4" style="--c:var(--aco)" aria-label="Parte 4: Programa e segurança"></a><a href="#parte-5" style="--c:var(--cobre)" aria-label="Parte 5: Instalação"></a><a href="#parte-6" style="--c:var(--luz)" aria-label="Parte 6: Entrevista e módulos"></a><a href="#parte-7" style="--c:var(--cal)" aria-label="Parte 7: O dia a dia"></a>
+    <a href="#parte-1" data-n="1" style="--c:var(--areia)" aria-label="Parte 1: A IA e o Claude"></a><a href="#parte-2" data-n="2" style="--c:var(--pedra)" aria-label="Parte 2: O cérebro de obra"></a><a href="#parte-3" data-n="3" style="--c:var(--tijolo)" aria-label="Parte 3: Responsabilidade técnica"></a><a href="#parte-4" data-n="4" style="--c:var(--aco)" aria-label="Parte 4: Programa e segurança"></a><a href="#parte-5" data-n="5" style="--c:var(--cobre)" aria-label="Parte 5: Instalação"></a><a href="#parte-6" data-n="6" style="--c:var(--luz)" aria-label="Parte 6: Entrevista e módulos"></a><a href="#parte-7" data-n="7" style="--c:var(--cal)" aria-label="Parte 7: O dia a dia"></a>
     <span id="parte-atual">início</span>
   </nav>
   <div class="seletor" role="group" aria-label="Onde você usa o Claude">
@@ -734,7 +807,7 @@ body.travado{overflow:hidden}
 
 <main>
 <section class="abertura" id="inicio">
-  <img class="cena" src="assets/cenas/abertura.webp" alt="" decoding="async">
+  <img class="cena" src="assets/cenas/abertura.webp" alt="">
   <div class="nota dir"><i></i><span><strong>Quem assina é você</strong>O cérebro prepara, confere e organiza. Norma, área e preço saem como rascunho para a sua conferência.</span></div>
   <div class="nota esq"><i></i><span><strong>Do zero</strong>Nada de programação. Você copia, cola e o Claude explica cada passo antes de fazer.</span></div>
   <div class="dentro">
@@ -749,13 +822,13 @@ body.travado{overflow:hidden}
 <section class="capas" aria-label="As partes do manual">
   <h2 class="titulo-secao">Sete partes, <span>do que é IA até o<br>primeiro diário de obra</span></h2>
   <div class="grade-capas">
-    <a class="capa" href="#parte-1" style="--c:var(--areia)"><img class="cena" src="assets/cenas/horizonte-capa.webp" alt="" loading="lazy" decoding="async"><small>Parte 1</small><strong>A IA e o Claude</strong><span>Como ela pensa e por que esquece.</span></a>
-    <a class="capa" href="#parte-2" style="--c:var(--pedra)"><img class="cena" src="assets/cenas/monolitos-capa.webp" alt="" loading="lazy" decoding="async"><small>Parte 2</small><strong>O cérebro de obra</strong><span>A pasta, o Obsidian e os módulos.</span></a>
-    <a class="capa" href="#parte-3" style="--c:var(--tijolo)"><img class="cena" src="assets/cenas/colunata-capa.webp" alt="" loading="lazy" decoding="async"><small>Parte 3</small><strong>Responsabilidade técnica</strong><span>O que a IA faz e o que é seu.</span></a>
-    <a class="capa" href="#parte-4" style="--c:var(--aco)"><img class="cena" src="assets/cenas/escada-capa.webp" alt="" loading="lazy" decoding="async"><small>Parte 4</small><strong>Programa e segurança</strong><span>VS Code ou app, e você no controle.</span></a>
-    <a class="capa" href="#parte-5" style="--c:var(--cobre)"><img class="cena" src="assets/cenas/pilares-capa.webp" alt="" loading="lazy" decoding="async"><small>Parte 5</small><strong>Instalação</strong><span>Programas, kit e os dois primeiros prompts.</span></a>
-    <a class="capa" href="#parte-6" style="--c:var(--luz)"><img class="cena" src="assets/cenas/arcos-capa.webp" alt="" loading="lazy" decoding="async"><small>Parte 6</small><strong>Entrevista e módulos</strong><span>O cérebro se monta pelo seu perfil.</span></a>
-    <a class="capa" href="#parte-7" style="--c:var(--cal)"><img class="cena" src="assets/cenas/geometria-capa.webp" alt="" loading="lazy" decoding="async"><small>Parte 7</small><strong>O dia a dia</strong><span>RDO, prancha, orçamento e a semana.</span></a>
+    <a class="capa" href="#parte-1" style="--c:var(--areia)"><img class="cena" src="assets/cenas/horizonte-capa.webp" alt="" loading="lazy"><small>Parte 1</small><strong>A IA e o Claude</strong><span>Como ela pensa e por que esquece.</span></a>
+    <a class="capa" href="#parte-2" style="--c:var(--pedra)"><img class="cena" src="assets/cenas/monolitos-capa.webp" alt="" loading="lazy"><small>Parte 2</small><strong>O cérebro de obra</strong><span>A pasta, o Obsidian e os módulos.</span></a>
+    <a class="capa" href="#parte-3" style="--c:var(--tijolo)"><img class="cena" src="assets/cenas/colunata-capa.webp" alt="" loading="lazy"><small>Parte 3</small><strong>Responsabilidade técnica</strong><span>O que a IA faz e o que é seu.</span></a>
+    <a class="capa" href="#parte-4" style="--c:var(--aco)"><img class="cena" src="assets/cenas/escada-capa.webp" alt="" loading="lazy"><small>Parte 4</small><strong>Programa e segurança</strong><span>VS Code ou app, e você no controle.</span></a>
+    <a class="capa" href="#parte-5" style="--c:var(--cobre)"><img class="cena" src="assets/cenas/pilares-capa.webp" alt="" loading="lazy"><small>Parte 5</small><strong>Instalação</strong><span>Programas, kit e os dois primeiros prompts.</span></a>
+    <a class="capa" href="#parte-6" style="--c:var(--luz)"><img class="cena" src="assets/cenas/arcos-capa.webp" alt="" loading="lazy"><small>Parte 6</small><strong>Entrevista e módulos</strong><span>O cérebro se monta pelo seu perfil.</span></a>
+    <a class="capa" href="#parte-7" style="--c:var(--cal)"><img class="cena" src="assets/cenas/geometria-capa.webp" alt="" loading="lazy"><small>Parte 7</small><strong>O dia a dia</strong><span>RDO, prancha, orçamento e a semana.</span></a>
     <a class="capa kit" href="#baixar" style="--c:var(--luz)"><small>Kit</small><strong>Baixar o kit</strong><span>Zip com o cofre-modelo, skills e prompts.</span></a>
   </div>
 </section>
@@ -848,7 +921,7 @@ body.travado{overflow:hidden}
 
 <!-- PARTE 1 -->
 <section class="cena-parte" id="parte-1" data-parte="1" style="--cor:var(--areia)">
-  <img class="cena" src="assets/cenas/horizonte.webp" alt="" loading="lazy" decoding="async">
+  <img class="cena" src="assets/cenas/horizonte.webp" alt="" loading="lazy">
   <div class="titulo"><div class="rotulo">Parte 1 · A IA e o Claude</div><h2>Como a IA <b>pensa</b></h2><p class="resumo">Antes de instalar qualquer coisa: o que a IA faz de verdade, o que é token e por que ela esquece.</p></div>
 </section>
 <section class="parte" style="--cor:var(--areia)">
@@ -926,7 +999,7 @@ body.travado{overflow:hidden}
 
 <!-- PARTE 2 -->
 <section class="cena-parte" id="parte-2" data-parte="2" style="--cor:var(--pedra)">
-  <img class="cena" src="assets/cenas/monolitos.webp" alt="" loading="lazy" decoding="async">
+  <img class="cena" src="assets/cenas/monolitos.webp" alt="" loading="lazy">
   <div class="titulo"><div class="rotulo">Parte 2 · O cérebro de obra</div><h2>Uma pasta que <b>lembra</b></h2><p class="resumo">Do que o segundo cérebro é feito, como ele organiza obras e empresas, e por que o cofre é o índice e não a cópia.</p></div>
 </section>
 <section class="parte" style="--cor:var(--pedra)">
@@ -1004,7 +1077,7 @@ body.travado{overflow:hidden}
 
 <!-- PARTE 3 -->
 <section class="cena-parte" id="parte-3" data-parte="3" style="--cor:var(--tijolo)">
-  <img class="cena" src="assets/cenas/colunata.webp" alt="" loading="lazy" decoding="async">
+  <img class="cena" src="assets/cenas/colunata.webp" alt="" loading="lazy">
   <div class="titulo"><div class="rotulo">Parte 3 · Responsabilidade técnica</div><h2>Quem assina é <b>você</b></h2><p class="resumo">As regras que já vêm escritas no kit: de onde vem preço, como o cérebro trata norma, lei, conta e estrutura.</p></div>
 </section>
 <section class="parte" style="--cor:var(--tijolo)">
@@ -1076,7 +1149,7 @@ body.travado{overflow:hidden}
       </div>
       <div>
         <ul style="margin-top:0">
-          <li><strong>Várias empresas:</strong> sigilo entre clientes. Pergunta sobre uma empresa é respondida só com o que é dela.</li>
+          <li><strong>Várias empresas:</strong> cuidado com o sigilo entre clientes. O cérebro organiza cada empresa na sua pasta e orienta o Claude a responder só com o que é dela, mas isso é regra de trabalho, não um muro: se o contrato exige isolamento total, use um cofre separado para cada cliente.</li>
           <li><strong>LGPD:</strong> CPF, RG, contrato e dado de comprador ficam no sistema da empresa. O cofre guarda só a referência ("contrato da unidade 302 no Sienge").</li>
           <li><strong>Senha e dado bancário</strong> nunca entram em nota.</li>
         </ul>
@@ -1088,12 +1161,12 @@ body.travado{overflow:hidden}
 
 <!-- PARTE 4 -->
 <section class="cena-parte" id="parte-4" data-parte="4" style="--cor:var(--aco)">
-  <img class="cena" src="assets/cenas/escada.webp" alt="" loading="lazy" decoding="async">
+  <img class="cena" src="assets/cenas/escada.webp" alt="" loading="lazy">
   <div class="titulo"><div class="rotulo">Parte 4 · Programa e segurança</div><h2>Você no <b>controle</b></h2><p class="resumo">Onde conversar com o Claude, o que ele pode e não pode fazer, e como você libera mais aos poucos.</p></div>
 </section>
 <section class="parte" style="--cor:var(--aco)">
   <article class="slide">
-    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">Programa e segurança</span><span class="fim">Parte 4 · 1 de 3</span></div>
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">Programa e segurança</span><span class="fim">Parte 4 · 1 de 5</span></div>
     <div class="corpo cheio">
       <h3>VS Code ou <b>app do Claude</b></h3>
       <table class="tabela" style="margin-top:26px">
@@ -1109,13 +1182,22 @@ body.travado{overflow:hidden}
     </div>
   </article>
   <article class="slide">
-    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">Programa e segurança</span><span class="fim">Parte 4 · 2 de 3</span></div>
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">Programa e segurança</span><span class="fim">Parte 4 · 2 de 5</span></div>
+    <div class="corpo cheio">
+      <h3>Qual plano <b>serve</b></h3>
+      <p>A sua assinatura do Claude libera os dois jeitos de usar o kit. O limite de uso é da conta: o que você gasta no VS Code conta também no app. Para um profissional no dia a dia o Pro costuma bastar; se o limite acabar toda hora, suba para o Max.</p>
+      <table class="tabela planos" style="margin-top:22px"><thead><tr><th>Onde você usa</th><th>Assinatura que serve</th><th>Preço por mês</th><th>Quando bate o limite</th></tr></thead><tbody><tr class="principal"><td>VS Code com a extensão Claude Code <span class="selo">recomendado</span></td><td data-lado="Assinatura">Claude Pro, Max ou Ultra. O plano grátis do Claude não inclui o Claude Code.</td><td data-lado="Preço por mês">Pro: US$ 20 (US$ 17 por mês no plano anual). Max: a partir de US$ 100. Ultra: US$ 200. O Pro anual é cobrado adiantado, US$ 200 de uma vez. Valores em dólar, sem impostos, vistos em claude.com/pricing em 11/12/2026.</td><td data-lado="Quando bate o limite">O Claude para e mostra a hora em que volta (algo como &quot;You've hit your session limit&quot;). Existe um limite de uso a cada 5 horas e um da semana (no Ultra, contas verificadas ficam sem o de 5 horas). O que você já fez fica salvo na pasta. Espere a hora marcada ou suba de plano.</td></tr><tr><td>App do Claude (aba Code)</td><td data-lado="Assinatura">A mesma: Claude Pro, Max ou Ultra.</td><td data-lado="Preço por mês">O mesmo da linha de cima. É uma assinatura só para os dois.</td><td data-lado="Quando bate o limite">O mesmo: o limite é da sua conta, não do programa. Os dois dividem o mesmo uso.</td></tr><tr><td>ChatGPT, Codex ou o plano grátis do Claude</td><td data-lado="Assinatura">Não servem para este kit. Ele funciona só com o Claude Code.</td><td data-lado="Preço por mês">Não precisa assinar.</td><td data-lado="Quando bate o limite">Não se aplica.</td></tr></tbody></table>
+      <p class="legenda">Os valores acima são de planos individuais. O Claude Code também vem nos planos de equipe e empresa: se a sua conta é de trabalho, pergunte ao administrador. Preços mudam: confira o atual antes de assinar em <a href="https://claude.com/pricing" target="_blank" rel="noopener">claude.com/pricing</a>.</p>
+    </div>
+  </article>
+  <article class="slide">
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">Programa e segurança</span><span class="fim">Parte 4 · 3 de 5</span></div>
     <div class="corpo">
       <div>
         <h3>As regras que <b>não mudam</b></h3>
         <ul>
           <li>O Claude trabalha só dentro da pasta do cérebro. Ler fora dela, só perguntando e dizendo o caminho.</li>
-          <li>No começo pede o seu ok para cada ação e explica antes o que vai fazer (o "modo professor").</li>
+          <li>O cérebro age no "modo professor": explica antes o que vai fazer e espera o seu ok. É uma regra do kit, separada do modo de permissão do programa (veja a escada, logo adiante).</li>
           <li>Apagar, mover ou renomear: lista o que vai mudar e espera o seu "pode".</li>
           <li>Comando que instala programa: mostra o comando e de onde vem antes de rodar.</li>
           <li>Conector (Gmail, Agenda, Drive) entra depois, e só lendo.</li>
@@ -1136,24 +1218,33 @@ body.travado{overflow:hidden}
     </div>
   </article>
   <article class="slide">
-    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">Programa e segurança</span><span class="fim">Parte 4 · 3 de 3</span></div>
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">Programa e segurança</span><span class="fim">Parte 4 · 4 de 5</span></div>
     <div class="corpo cheio">
       <h3>A escada de <b>liberdade</b></h3>
       <p>Você começa no degrau 1 e sobe quando se sentir seguro. Toda liberação se desfaz ("volta a trava X"), e o cérebro só sugere subir quando você estiver aprovando a mesma coisa toda hora.</p>
       <div class="escada" style="margin-top:26px">
-        <div class="degrau" style="--n:1;min-height:150px"><small>Degrau 1</small><strong>Pede ok para tudo</strong><span>Já vem assim</span></div>
+        <div class="degrau" style="--n:1;min-height:150px"><small>Degrau 1</small><strong>Pede ok para tudo (menos o que você já liberou)</strong><span>Modo manual (o &quot;default&quot; da documentação). Confira: o Claude Code novo pode começar em &quot;Auto&quot;</span></div>
         <div class="degrau" style="--n:2;min-height:190px"><small>Degrau 2</small><strong>Edita notas sem pedir</strong><span>Modo "aceitar edições"; comandos ainda pedem</span></div>
         <div class="degrau" style="--n:3;min-height:230px"><small>Degrau 3</small><strong>Para de pedir no que você usa muito</strong><span>"Sempre permitir" no aviso, ou diga "libera X"</span></div>
         <div class="degrau" style="--n:4;min-height:270px"><small>Degrau 4</small><strong>Automático</strong><span>Modo automático: o Claude decide o que é seguro</span></div>
       </div>
-      <p>E a rede de segurança: o kit liga o <strong>Git</strong> no cérebro, um histórico que tira uma "foto" da pasta todo dia. Se algo der errado, dá para voltar no tempo. Fica só no seu computador, nada vai para a internet.</p>
+      <p class="legenda">Atenção: &quot;Pede ok&quot; vale para o que muda coisas (editar, rodar comandos). Ler arquivos pode passar sem perguntar, e regras que você já liberou antes continuam valendo. Trocar de modo e tirar uma regra são ações diferentes (veja &quot;Como desfazer&quot;). <span data-prog="vscode">Confira o modo antes de aprovar qualquer coisa. Segundo a documentação do Claude Code, a partir da versão 2.1.283 ele começa em <strong>Auto</strong> no VS Code. Clique no indicador de modo no pé da caixa de mensagem e escolha o modo manual.</span><span data-prog="app">No app, confira o modo ativo antes de aprovar e, se não for o manual, troque.</span> Os nomes podem mudar entre versões.</p>
+      <p>E a rede de segurança: o kit liga o <strong>Git</strong> no cérebro, um histórico que guarda "fotos" da pasta: uma na fundação e outra sempre que você diz "fecha o dia". Se algo der errado, dá para voltar no tempo (veja "Como desfazer", logo adiante). O histórico fica dentro da pasta do cérebro, só no seu computador: se a pasta for apagada, ele vai junto, então copie a pasta para outro lugar de vez em quando. O Git não envia nada; as conversas com o Claude, claro, passam pelo serviço dele.</p>
+    </div>
+  </article>
+  <article class="slide" id="como-desfazer">
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">Programa e segurança</span><span class="fim">Parte 4 · 5 de 5</span></div>
+    <div class="corpo cheio">
+      <h3>Como <b>desfazer</b></h3>
+      <p>Quase tudo que o kit faz tem volta, e aqui está como, uma coisa de cada vez. Duas ressalvas: restaurar uma nota só funciona se houve um ponto salvo com a versão que você quer, e o histórico mora dentro da pasta <code>cerebro</code>: se a pasta for apagada, ele vai junto. Para ter uma cópia separada, copie a pasta para outro lugar de vez em quando.</p>
+      <div class="desfazer"><div class="caso"><h4>Tirar uma permissão que você deu</h4><dl><div><dt>O que você vê</dt><dd>O Claude deixou de perguntar por algo, e você quer que volte a perguntar.</dd></div><div><dt>Causa provável</dt><dd>Você escolheu &quot;Sim, e não perguntar de novo&quot; ou subiu um degrau da escada.</dd></div><div><dt>O que fazer</dt><dd><ol><li data-prog="vscode">Digite o comando abaixo no campo do Claude: ele lista o que está liberado e deixa remover a regra.</li><li>Ou peça à IA: <strong>&quot;volta a trava de X&quot;</strong>. Para voltar ao modo que pede o seu ok, troque o modo perto da caixa de mensagem. Trocar o modo não apaga uma regra que você já salvou.</li><li data-prog="app">No app, peça: <strong>&quot;mostra as permissões liberadas nos arquivos .claude/settings.json e .claude/settings.local.json (e no ~/.claude/settings.json) e tira a de X&quot;</strong>. Depois peça para ler o arquivo de novo e confirme que a regra saiu.</li><li>Confira:<span data-prog="vscode"> rode o comando de novo e veja se a regra saiu da lista. Depois</span> peça uma ação inofensiva que antes passava (por exemplo, criar uma nota de teste) e veja se ele volta a perguntar.</li></ol><div class="comando-inst" data-prog="vscode"><code id="df-perm">/permissions</code><button type="button" data-copiar="df-perm">Copiar</button></div></dd></div></dl></div><div class="caso" data-prog="vscode"><h4>Desinstalar a extensão</h4><dl><div><dt>O que você vê</dt><dd>Você não quer mais o Claude dentro do VS Code.</dd></div><div><dt>Causa provável</dt><dd>Nada. Isso não mexe nas suas notas.</dd></div><div><dt>O que fazer</dt><dd><ol><li>Abra as extensões (<span class="tecla" data-so="mac">⌘</span><span class="tecla" data-so="win">Ctrl</span> + <span class="tecla">Shift</span> + <span class="tecla">X</span>) e procure <strong>Claude Code</strong>.</li><li>Clique na engrenagem da extensão e em <strong>Desinstalar</strong>. Para sair da conta, use antes <code>/logout</code>.</li></ol></dd></div></dl></div><div class="caso larga"><h4>Voltar uma nota ao que era antes</h4><dl><div><dt>O que você vê</dt><dd>Você mudou ou apagou uma nota e quer a versão anterior.</dd></div><div><dt>Causa provável</dt><dd>Só dá certo se houve um ponto salvo no histórico com a versão que você quer (fechar o dia, entrevista).</dd></div><div><dt>O que fazer</dt><dd><ol><li>Peça à IA: <strong>&quot;mostra o histórico da nota X e restaura a versão de ontem&quot;</strong> (troque X pelo nome da nota).</li><li>Ele lista os pontos salvos, mostra a diferença e, com o seu ok, restaura só essa nota. As outras ficam como estão.</li></ol></dd></div></dl></div><div class="caso larga"><h4>Apagar o cérebro sem perder outras coisas</h4><dl><div><dt>O que você vê</dt><dd>Você quer recomeçar ou parar de vez.</dd></div><div><dt>Causa provável</dt><dd>O kit mexe em poucos lugares, todos fáceis de achar.</dd></div><div><dt>O que fazer</dt><dd><ol><li>Quer guardar as notas? Copie a pasta <code>cerebro</code> para outro lugar antes.</li><li>Feche o Obsidian e <span data-prog="vscode">o VS Code</span><span data-prog="app">o app do Claude</span>. Arraste <strong>só a pasta <code>cerebro</code></strong> para a Lixeira e só esvazie quando tiver certeza. Obsidian, Git e Python continuam instalados e servem para outras coisas.</li><li>Se o prompt 01 copiou as 4 regras para <code>~/.claude/rules/</code> (comandos-destrutivos, comunicacao, nomenclatura e seguranca), elas valem em qualquer pasta. Confira que são as do kit antes de tirar. Mac: no Finder, <strong>Ir &gt; Ir para a pasta</strong> e <code>~/.claude/rules</code>. Windows: <span class="tecla">Win</span> + <span class="tecla">R</span> e <code>%USERPROFILE%\.claude\rules</code>.</li></ol></dd></div></dl></div></div>
     </div>
   </article>
 </section>
 
 <!-- PARTE 5 -->
 <section class="cena-parte" id="parte-5" data-parte="5" style="--cor:var(--cobre)">
-  <img class="cena" src="assets/cenas/pilares.webp" alt="" loading="lazy" decoding="async">
+  <img class="cena" src="assets/cenas/pilares.webp" alt="" loading="lazy">
   <div class="titulo"><div class="rotulo">Parte 5 · Instalação</div><h2>Preparar o <b>canteiro</b></h2><p class="resumo">Os programas, o kit e os dois primeiros prompts. Uns 30 minutos.</p></div>
 </section>
 <section class="parte" style="--cor:var(--cobre)">
@@ -1169,7 +1260,7 @@ body.travado{overflow:hidden}
         <div class="aviso">Os programas mudam de visual de vez em quando. Se um botão estiver num lugar um pouco diferente, procure pelo mesmo nome. Travou? Tire um print e mande no chat do Claude em claude.ai perguntando o que fazer.</div>
       </div>
       <ol class="passos">
-        <li><div><strong>Assinatura do Claude</strong> (Pro ou Max), feita em <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a>. Guarde o e-mail: é com ele que você entra no VSCode.</div></li>
+        <li data-prog="claude vscode app"><div><strong>Assinatura do Claude</strong> (Pro, Max ou Ultra), feita em <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a>. Guarde o e-mail: é com ele que você entra no Claude.</div></li><li data-prog="codex"><div><strong>Conta do ChatGPT com Codex</strong> (veja &quot;Qual plano serve&quot;, na Parte 3). Guarde o e-mail: é com ele que você entra no Codex.</div></li>
         <li><div><strong>O kit</strong> (zip), baixado e descompactado na pasta Downloads. O botão está no próximo slide.</div></li>
         <li><div><strong>Todo o resto</strong> (Obsidian, VSCode, Git, Python e a extensão do Claude) o comando do passo 2 instala sozinho. Quem já tem algum, ele só atualiza.</div></li>
       </ol>
@@ -1189,7 +1280,7 @@ body.travado{overflow:hidden}
       </div>
       <div class="vidro" style="text-align:center;padding:34px 24px">
         <p style="margin:0 auto;color:var(--texto-2)">kit-cerebro-engenharia-e-arquitetura.zip</p>
-        <p style="margin:8px auto 22px;font:300 30px/1.1 var(--display);letter-spacing:-.03em;color:var(--texto)">Cofre-modelo, 25 skills, 10 prompts, 21 modelos e o índice de normas e leis</p>
+        <p style="margin:8px auto 22px;font:300 30px/1.1 var(--display);letter-spacing:-.03em;color:var(--texto)">Cofre-modelo, 25 skills, 10 prompts, 26 modelos e o índice de normas e leis</p>
         <a class="acao clara" href="https://drive.google.com/uc?export=download&id=1n2k_cyj5FSrPSGiuZrPA4EB3xa5E1-10" target="_blank" rel="noopener">Baixar o kit no Google Drive</a>
       </div>
     </div>
@@ -1489,8 +1580,8 @@ Extension 'anthropic.claude-code' was successfully installed.
           <li><div>Em <strong>Localização</strong>, clique em <strong>Procurar</strong> e escolha <strong>Documentos</strong>.</div></li>
           <li><div>Clique em <strong>Criar</strong>.</div></li>
         </ul>
-        <div class="ver"><span>O que você deve ver</span>A pasta <code>Documentos/cerebro</code> passa a existir. Grave esse nome: você vai abrir ela no VSCode.</div>
-        <p class="dica" data-so="win"><strong>OneDrive:</strong> se os seus Documentos ficam no OneDrive, prefira <code>C:\Users\seu-nome\cerebro</code>. A sincronização do OneDrive costuma travar arquivos enquanto a IA escreve.</p>
+        <div class="ver"><span>O que você deve ver</span>A pasta <code>Documentos/cerebro</code> passa a existir. Grave esse nome<em class="so-programa" data-prog="vscode">: você vai abrir ela no VSCode</em>.</div>
+        <p class="dica" data-so="win"><strong>OneDrive:</strong> se os seus Documentos ficam no OneDrive, prefira <code>C:\Users\seu-nome\cerebro</code>. A sincronização do OneDrive costuma travar arquivos enquanto a IA escreve. <strong>Anote o caminho que você escolheu:</strong> nos passos seguintes, onde o manual diz Documentos &gt; <code>cerebro</code>, abra esse caminho.</p>
       </div>
       <figure class="print">
         <div class="tela-print"><div class="palco">
@@ -1519,7 +1610,7 @@ Extension 'anthropic.claude-code' was successfully installed.
       <div>
         <div class="num-grande">05</div>
         <h4>O cofre abre <b>vazio</b>. Está certo.</h4>
-        <p>Não crie nada à mão agora. Quem vai encher essa pasta é o Claude, a partir da primeira mensagem. Pode deixar o Obsidian aberto: quando a IA criar as notas, elas aparecem aqui sozinhas.</p>
+        <p>Não crie nada à mão agora. Quem vai encher essa pasta é o Claude, no prompt 01 (o prompt 00 só confere o ambiente, sem mexer em arquivo). Pode deixar o Obsidian aberto: quando a IA criar as notas, elas aparecem aqui sozinhas.</p>
         <div class="ver"><span>O que você deve ver</span>O nome <strong>cerebro</strong> no alto da coluna da esquerda e o aviso "Nenhum arquivo aberto".</div>
         <p class="dica"><strong>Apareceu uma nota "Boas-vindas"?</strong> Tudo bem, pode deixar ou apagar.</p>
       </div>
@@ -1806,14 +1897,14 @@ Extension 'anthropic.claude-code' was successfully installed.
     <div class="corpo">
       <div>
         <div class="num-grande">12</div>
-        <h4>A primeira <b>mensagem</b></h4>
+        <h4>O <b>teste de acesso</b> (prompt 00)</h4>
         <ul class="faca">
           <li><div>Copie o <strong>Prompt 00</strong> (botão Copiar prompt, logo abaixo).</div></li>
           <li><div>Clique na caixa de mensagem do Claude, cole com <span data-so="mac"><span class="tecla">⌘</span> <span class="tecla">V</span></span><span data-so="win"><span class="tecla">Ctrl</span> <span class="tecla">V</span></span> e aperte <strong>Enter</strong>.</div></li>
           <li><div>Espere a lista com ✅ e ❌. Para cada ❌, faça o que ele disser e pergunte de novo.</div></li>
         </ul>
         <div class="ver"><span>O que você deve ver</span>Tudo ✅. Aí vem o Prompt 01, que monta o cofre: volte no Obsidian e veja as pastas aparecendo.</div>
-        <p class="dica"><strong>Python com ❌?</strong> Rode o comando do passo 2 de novo e reabra o VSCode. <strong>Ele vai pedir permissão várias vezes</strong>: leia o que ele explica e clique em Yes. É de propósito, degrau 1 da escada.</p>
+        <p class="dica"><strong>Python com ❌?</strong> Rode o comando do passo 2 de novo e reabra o VSCode. <strong>Ele vai pedir permissão várias vezes</strong>: leia o que ele explica e clique em Yes só se fizer sentido. É de propósito, degrau 1 da escada.</p>
       </div>
       <figure class="print">
         <div class="tela-print"><div class="palco">
@@ -1890,7 +1981,7 @@ Extension 'anthropic.claude-code' was successfully installed.
         <h4>Abrir a pasta <b>cerebro</b></h4>
         <ul class="faca">
           <li><div>Clique na aba <strong>Code</strong>.</div></li>
-          <li><div>Na escolha de pasta, clique em <strong>escolher pasta</strong> e vá em <strong>Documentos</strong> &gt; <strong>cerebro</strong> (a que o Obsidian criou no passo 4).</div></li>
+          <li><div>Na aba Code, escolha o ambiente <strong>Local</strong> (o seu computador), não um ambiente remoto. Depois, na escolha de pasta, clique em <strong>escolher pasta</strong> e vá em <strong>Documentos</strong> &gt; <strong>cerebro</strong> (a que o Obsidian criou no passo 4; se usou outro caminho por causa do OneDrive, escolha esse). Antes de mandar o prompt 00, confira que o ambiente e a pasta aparecem junto da caixa de mensagem.</div></li>
           <li><div>Confirme que o nome <strong>cerebro</strong> aparece junto da caixa de mensagem.</div></li>
         </ul>
         <div class="ver"><span>O que você deve ver</span>A caixa de mensagem com a pasta cerebro escolhida.</div>
@@ -1924,7 +2015,7 @@ Extension 'anthropic.claude-code' was successfully installed.
     <div class="corpo topo-alinhado">
       <div>
         <div class="num-grande">08</div>
-        <h4>A primeira <b>mensagem</b></h4>
+        <h4>O <b>teste de acesso</b> (prompt 00)</h4>
         <ul class="faca">
           <li><div>Copie o <strong>Prompt 00</strong> (botão Copiar prompt, logo abaixo).</div></li>
           <li><div>Cole na caixa da aba Code com <span data-so="mac"><span class="tecla">⌘</span> <span class="tecla">V</span></span><span data-so="win"><span class="tecla">Ctrl</span> <span class="tecla">V</span></span> e aperte <strong>Enter</strong>.</div></li>
@@ -1932,7 +2023,7 @@ Extension 'anthropic.claude-code' was successfully installed.
         </ul>
         <div class="ver"><span>O que você deve ver</span>Tudo ✅. Aí vem o Prompt 01, que monta o cérebro: abra o Obsidian e veja as pastas aparecendo.</div>
       </div>
-      <p class="dica"><strong>Ele vai pedir permissão várias vezes.</strong> Leia o que ele explica e aceite. É de propósito: degrau 1 da escada.</p>
+      <p class="dica"><strong>Ele vai pedir permissão várias vezes.</strong> Leia o que ele pede e só aprove o que fizer sentido. É de propósito: é o degrau 1 da escada. Antes de mandar o prompt 00, confira o modo ativo (veja a escada, na Parte 4).</p>
     </div>
   </article>
 
@@ -1945,6 +2036,7 @@ Extension 'anthropic.claude-code' was successfully installed.
         <p>Um prompt é a mensagem que você cola para o Claude. Copie o 00, cole e espere tudo ficar ✅. Depois o 01, que monta o cérebro e explica cada passo.</p>
         <p>Leia o que o Claude explicar antes de aceitar cada permissão. Ele vai pedir muitas vezes de propósito: é o degrau 1 da escada.</p>
         <div class="aviso">No fim do 01, feche e abra o Claude de novo na pasta do cérebro. As regras de permissão só valem depois disso.</div>
+        <div class="aviso"><strong>Travou em algum ponto?</strong> Login que não completa, extensão que não aparece, Windows bloqueando: veja <a href="#se-travar">Se travar</a>, no fim do manual.</div>
       </div>
       <div><div class="vidro prompt" id="prompt-00"><header><span class="prompt-nome">Prompt 00 · conferir o ambiente</span><button class="copiar" type="button" data-copiar="texto-00"><b aria-hidden="true"></b><span>Copiar prompt</span></button></header><dl class="prompt-info"><div><dt>Quando mandar</dt><dd>a primeira mensagem, com a pasta vazia do cérebro (ex: <code>Documentos/cerebro</code>) aberta no VS Code ou na aba Code do app do Claude.</dd></div><div><dt>O que faz</dt><dd>confere se está tudo instalado, sem instalar nada e sem mexer em arquivo.</dd></div><div><dt>O que você deve ver no fim</dt><dd>uma lista com ✅ ou ❌ para cada item e o passo a passo dos ❌.</dd></div></dl><details><summary>Ver o texto do prompt</summary><pre id="texto-00">Oi, Claude. Sou engenheiro (ou arquiteto) e vou montar meu segundo cérebro com você, começando do zero.
 
@@ -1976,12 +2068,12 @@ No fim, me dê um resumo de 5 linhas e me diga qual é o próximo prompt.</pre><
 
 <!-- PARTE 6 -->
 <section class="cena-parte" id="parte-6" data-parte="6" style="--cor:var(--luz)">
-  <img class="cena" src="assets/cenas/arcos.webp" alt="" loading="lazy" decoding="async">
+  <img class="cena" src="assets/cenas/arcos.webp" alt="" loading="lazy">
   <div class="titulo"><div class="rotulo">Parte 6 · Entrevista e módulos</div><h2>O cérebro conhece <b>você</b></h2><p class="resumo">Oito perguntas de perfil, as suas empresas e obras, a sua cidade. No fim, só o que você usa fica ligado.</p></div>
 </section>
 <section class="parte" style="--cor:var(--luz)">
   <article class="slide">
-    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">Entrevista e módulos</span><span class="fim">Parte 6 · 1 de 4</span></div>
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">Entrevista e módulos</span><span class="fim">Parte 6 · 1 de 5</span></div>
     <div class="corpo">
       <div>
         <h3>Oito perguntas, <b>uma por vez</b></h3>
@@ -2002,7 +2094,7 @@ No fim, me dê um resumo de 5 linhas e me diga qual é o próximo prompt.</pre><
     </div>
   </article>
   <article class="slide">
-    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">Entrevista e módulos</span><span class="fim">Parte 6 · 2 de 4</span></div>
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">Entrevista e módulos</span><span class="fim">Parte 6 · 2 de 5</span></div>
     <div class="corpo cheio">
       <h3>Os <b>módulos</b></h3>
       <p>Um kit só, com um núcleo que todo mundo tem e módulos que a entrevista liga pelo que você respondeu.</p>
@@ -2024,23 +2116,23 @@ No fim, me dê um resumo de 5 linhas e me diga qual é o próximo prompt.</pre><
     </div>
   </article>
   <article class="slide">
-    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">Entrevista e módulos</span><span class="fim">Parte 6 · 3 de 4</span></div>
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">Entrevista e módulos</span><span class="fim">Parte 6 · 3 de 5</span></div>
     <div class="corpo">
       <div>
         <h3>No máximo <b>16</b> no dia 1</h3>
         <p>Skill é uma habilidade pronta: um passo a passo que o Claude segue quando você pede algo parecido. O kit tem 25, mas liga no máximo 16 no começo, para não confundir.</p>
         <p>As outras esperam na <strong>reserva</strong>. Quando o uso pedir, a skill <code>qualskill</code> oferece uma de lá e troca com o seu ok ("liga a skill ler-prancha"). Nada é apagado.</p>
       </div>
-      <div class="vidro" role="img" aria-label="Dezesseis vagas de skill, quatorze ocupadas, e a reserva com as demais">
-        <div class="vagas"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="livre"></span><span class="livre"></span></div>
-        <p class="legenda">Ativas no dia 1 (exemplo: engenheiro de obra autônomo, 14 de 16).</p>
+      <div class="vidro" role="img" aria-label="Dezesseis vagas de skill, catorze com o nome da skill e duas livres, e a reserva com as demais">
+        <div class="vagas"><span><i>1</i>perguntar-ao-cerebro</span><span><i>2</i>fechar-o-dia</span><span><i>3</i>ingerir</span><span><i>4</i>registrar-decisao</span><span><i>5</i>ata-de-reuniao</span><span><i>6</i>minha-cidade</span><span><i>7</i>revisar-cofre</span><span><i>8</i>continuar</span><span><i>9</i>criar-skill</span><span><i>10</i>escrita-direta</span><span><i>11</i>qualskill</span><span><i>12</i>diario-de-obra</span><span><i>13</i>relatorio-semanal-ao-cliente</span><span><i>14</i>checklist-de-norma</span><span class="livre"><i>15</i>vaga livre</span><span class="livre"><i>16</i>vaga livre</span></div>
+        <p class="legenda">Ativas no dia 1: cada quadrado é uma vaga e leva o nome da skill. Exemplo: engenheiro de obra autônomo, 14 de 16 (ilustrativo).</p>
         <div class="reserva"><span>ler-prancha</span><span>conferir-quadro-de-areas</span><span>memorial-descritivo</span><span>controle-de-alteracoes-e-horas</span><span>proposta-e-contrato-por-etapa</span><span>portfolio</span><span>pesquisa-profunda</span></div>
         <p class="legenda">Na reserva, prontas para ligar.</p>
       </div>
     </div>
   </article>
   <article class="slide">
-    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">Entrevista e módulos</span><span class="fim">Parte 6 · 4 de 4</span></div>
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">Entrevista e módulos</span><span class="fim">Parte 6 · 4 de 5</span></div>
     <div class="corpo topo-alinhado">
       <div>
         <h3>Fazer e <b>testar</b></h3>
@@ -2112,11 +2204,22 @@ Regras:
 No fim, me mostre o que criou e pergunte qual é a próxima fonte.</pre></details></div></div>
     </div>
   </article>
+  <article class="slide">
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">Entrevista e módulos</span><span class="fim">Parte 6 · 5 de 5</span></div>
+    <div class="corpo">
+      <div>
+        <h3>O seu cofre, <b>já preenchido</b></h3>
+        <p>Quando a entrevista termina, abra o Obsidian. Se deu certo, você vê:</p><ul><li>as <strong>pastas criadas</strong> na coluna da esquerda, com uma pasta para cada obra que você citou;</li><li>dentro de cada obra, a <strong>ficha</strong> com fase, prazo e cliente;</li><li>os painéis <strong>INICIO</strong>, <strong>HOJE</strong> e <strong>TAREFAS</strong>, já com as suas obras.</li></ul><p>Os nomes mudam conforme o que você respondeu: a pasta <code>01-EMPRESAS</code> aparece se você atende várias empresas.</p>
+        <div class="aviso"><strong>Não apareceu nada disso?</strong> Veja o caso &quot;O Obsidian não mostra as pastas&quot; em <a href="#se-travar">Se travar</a>, no fim do manual.</div>
+      </div>
+      <div><figure class="print"><div class="tela-print estreita cofre-pronto"><div class="palco"><div class="jan obs"><div class="jan-topo"><i></i><i></i><i></i><span>cerebro · Obsidian</span></div><div class="obs-app"><div class="obs-faixa"><i></i><i></i><i></i></div><div class="obs-lateral"><div class="cofre">cerebro</div><div class="obs-arv"><div class="p">00-ENTRADA</div><div class="p">01-EMPREENDIMENTOS</div><div class="f">residencial-jardim-atlantico</div><div class="f aberta n2">00-ficha-do-empreendimento.md</div><div class="p fechada">02-AREAS</div><div class="p fechada">03-CONHECIMENTO</div><div class="p fechada">04-DECISOES</div><div class="p fechada">05-DIARIO</div><div class="p fechada">99-MODELOS</div><div class="f" style="padding-left:6px">INICIO.md</div><div class="f" style="padding-left:6px">HOJE.md</div><div class="f" style="padding-left:6px">TAREFAS.md</div></div></div><div class="obs-nota"><div class="aba">00-ficha-do-empreendimento.md</div><h5>Residencial Jardim Atlântico</h5><h6>Dados</h6><div class="li">Fase: obra (alvenaria do térreo)</div><div class="li">Prazo: entrega em 30/04/2027</div><div class="li">Cliente: Construtora Mar Azul</div><h6>Ligações</h6><div class="li"><span class="lig">[[TAREFAS]]</span> · <span class="lig">[[INICIO]]</span></div></div></div></div></div></div><figcaption><span>cofre depois da entrevista (exemplo ilustrativo)</span><span>ilustração da tela</span></figcaption></figure></div>
+    </div>
+  </article>
 </section>
 
 <!-- PARTE 7 -->
 <section class="cena-parte" id="parte-7" data-parte="7" style="--cor:var(--cal)">
-  <img class="cena" src="assets/cenas/geometria.webp" alt="" loading="lazy" decoding="async">
+  <img class="cena" src="assets/cenas/geometria.webp" alt="" loading="lazy">
   <div class="titulo"><div class="rotulo">Parte 7 · O dia a dia</div><h2>Todo dia, <b>um pouco</b></h2><p class="resumo">A rotina, as skills de obra e projeto, os módulos um por um e como o cérebro cresce.</p></div>
 </section>
 <section class="parte" style="--cor:var(--cal)">
@@ -2274,6 +2377,17 @@ Para cada uma:
   </article>
 </section>
 
+<section class="parte se-travar" id="se-travar" style="--cor:var(--tijolo)" aria-label="Se travar">
+  <article class="slide">
+    <div class="barra"><span>Segundo cérebro · Engenharia</span><span class="meio">Se travar</span><span class="fim">Ajuda</span></div>
+    <div class="corpo cheio">
+      <h3>Se <b>travar</b></h3>
+      <p>Quase todo travamento tem uma saída curta. Ache o seu caso e siga os passos. Se não resolver, copie a mensagem de erro inteira, cole numa conversa comum do Claude ou do ChatGPT e pergunte: &quot;o que isso quer dizer e o que eu faço?&quot;.</p>
+      <div class="travou"><div class="caso"><h4>O login do Claude não completa</h4><dl><div><dt>O que você vê</dt><dd>O navegador abre e volta sem entrar, a tela fica esperando, ou aparece erro de autorização.</dd></div><div><dt>Causa provável</dt><dd>Você entrou com um e-mail que não é o da assinatura, ou ficou um login antigo preso.</dd></div><div><dt>O que fazer</dt><dd><ol><li>Confira, em claude.ai, que você está com o e-mail da assinatura (Pro ou maior).</li><li data-prog="vscode">Digite o comando abaixo no campo do Claude, feche o painel e abra de novo. Entre outra vez.</li><li data-prog="app">Saia da conta pelo menu do app e entre outra vez.</li><li>Se o navegador não abrir sozinho, o programa mostra um endereço: copie e abra no navegador.</li></ol><div class="comando-inst" data-prog="vscode"><code id="tv-logout">/logout</code><button type="button" data-copiar="tv-logout">Copiar</button></div></dd></div></dl></div><div class="caso" data-prog="vscode"><h4>A extensão não aparece no VS Code</h4><dl><div><dt>O que você vê</dt><dd>Não há o ícone do Claude (✻) nem a aba &quot;Claude Code&quot;.</dd></div><div><dt>Causa provável</dt><dd>O VS Code abriu antes da extensão terminar de instalar, ou a extensão não foi instalada.</dd></div><div><dt>O que fazer</dt><dd><ol><li>Feche o VS Code por inteiro e abra de novo. Ou aperte <span class="tecla" data-so="mac">⌘</span><span class="tecla" data-so="win">Ctrl</span> + <span class="tecla">Shift</span> + <span class="tecla">P</span> e escolha <strong>Developer: Reload Window</strong>.</li><li>Ainda nada? Abra as extensões (<span class="tecla" data-so="mac">⌘</span><span class="tecla" data-so="win">Ctrl</span> + <span class="tecla">Shift</span> + <span class="tecla">X</span>), procure <strong>Claude Code</strong> e clique em <strong>Install</strong>.</li><li>Sem o ícone de extensões? Instale pelo comando, numa janela do Terminal (Mac) ou do PowerShell (Windows), e abra o VS Code de novo:</li></ol><div class="comando-inst" data-so="mac"><code id="tv-ext-mac">"/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code" --install-extension anthropic.claude-code --force</code><button type="button" data-copiar="tv-ext-mac">Copiar</button></div><div class="comando-inst" data-so="win"><code id="tv-ext-win">code --install-extension anthropic.claude-code --force</code><button type="button" data-copiar="tv-ext-win">Copiar</button></div></dd></div></dl></div><div class="caso"><h4>&quot;python&quot; ou &quot;git&quot; não encontrado</h4><dl><div><dt>O que você vê</dt><dd>O prompt 00 marca ❌ em Python ou Git, ou a janela diz que o comando não existe.</dd></div><div><dt>Causa provável</dt><dd>A janela foi aberta antes da instalação e não enxerga o programa novo. No Windows, o &quot;python&quot; pode abrir a loja da Microsoft.</dd></div><div><dt>O que fazer</dt><dd><ol><li>Feche a janela do Terminal ou do PowerShell e abra uma nova. Feche também o programa em que você usa o Claude (VS Code ou app) e abra de novo na pasta <code>cerebro</code>. Depois, mande o prompt 00 de novo.</li><li>Teste:</li></ol><div class="comando-inst" data-so="mac"><code id="tv-py">python3 --version</code><button type="button" data-copiar="tv-py">Copiar</button></div><div class="comando-inst" data-so="win"><code id="tv-py-win">python --version</code><button type="button" data-copiar="tv-py-win">Copiar</button></div><div class="comando-inst"><code id="tv-git">git --version</code><button type="button" data-copiar="tv-git">Copiar</button></div><ol start="3"><li data-so="win">Windows: se abrir a loja, vá em Configurações &gt; Aplicativos &gt; Configurações avançadas de aplicativos &gt; Aliases de execução do aplicativo e desligue <strong>python.exe</strong> e <strong>python3.exe</strong>.</li><li>Continua faltando? Rode de novo o comando de instalação do passo 2 da parte 5: ele instala o que falta e atualiza o que já existe.</li></ol></dd></div></dl></div><div class="caso"><h4>No Windows: o sistema bloqueia o instalador ou o comando</h4><dl><div><dt>O que você vê</dt><dd>Texto vermelho dizendo que a execução de scripts está desabilitada, uma tela azul &quot;O Windows protegeu o computador&quot;, ou o antivírus apagando o arquivo.</dd></div><div><dt>Causa provável</dt><dd>A política de execução do PowerShell, o SmartScreen ou o antivírus desconfiam de script que vem da internet.</dd></div><div><dt>O que fazer</dt><dd><ol><li><strong>Política do PowerShell:</strong> rode o comando abaixo e responda <strong>S</strong>. Vale só para esta janela do PowerShell: se abrir outra, rode de novo.</li></ol><div class="comando-inst"><code id="tv-politica">Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process</code><button type="button" data-copiar="tv-politica">Copiar</button></div><p class="legenda">Script baixado e sem assinatura ainda pode ser bloqueado por essa política. Se precisar que a mudança valha sempre para o seu usuário, troque <code>Process</code> por <code>CurrentUser</code> e entenda que ela fica ligada depois de fechar a janela.</p><ol start="2"><li><strong>SmartScreen:</strong> clique em &quot;Mais informações&quot; e depois em &quot;Executar assim mesmo&quot;, só se o arquivo veio do link deste manual e o Windows não apontou nenhum problema além do aviso de editor desconhecido.</li><li><strong>Antivírus:</strong> se ele disse que detectou uma ameaça, pare aqui e não libere o arquivo por conta própria; confirme a origem com quem te passou o manual. Se você não tem certeza do que o alerta diz, não libere nada: tire um print e peça ajuda a quem te passou o manual ou ao suporte de TI. Nunca desligue o antivírus inteiro.</li></ol></dd></div></dl></div><div class="caso"><h4>O plano não dá acesso ao Claude Code</h4><dl><div><dt>O que você vê</dt><dd>Depois de entrar, o programa diz que o plano não inclui o Claude Code, ou só oferece a cobrança por uso da API.</dd></div><div><dt>Causa provável</dt><dd>A conta é a gratuita, ou o e-mail do login não é o da assinatura.</dd></div><div><dt>O que fazer</dt><dd><ol><li>Confira o plano em <a href="https://claude.com/pricing" target="_blank" rel="noopener">claude.com/pricing</a>: o kit pede Pro ou maior (Pro, Max ou Ultra).</li><li>Depois de assinar, saia (<code>/logout</code>) e entre de novo com o mesmo e-mail.</li><li>Assinar o ChatGPT não serve: este kit funciona só com o Claude.</li></ol></dd></div></dl></div><div class="caso"><h4>O prompt 01 falhou no meio</h4><dl><div><dt>O que você vê</dt><dd>A conversa parou, deu erro, o limite do plano acabou ou a janela fechou antes do resumo final. O cofre ficou pela metade.</dd></div><div><dt>Causa provável</dt><dd>Limite de uso, internet caindo, janela fechada, ou uma permissão negada sem querer.</dd></div><div><dt>O que fazer</dt><dd><ol><li>Não apague nada. Abra o programa de novo na pasta <code>cerebro</code> e confira que é a pasta certa.</li><li>Antes de reenviar, peça: <strong>&quot;liste o que já existe no cofre e o que falta, e não substitua nenhum arquivo sem me perguntar&quot;</strong>. Se você editou uma nota depois da falha, avise.</li><li>Peça um plano com os passos que faltam e quais arquivos seriam criados ou alterados, e aprove só depois de ler.</li><li>Então mande o prompt 01 outra vez. Ele foi feito para copiar o cofre-modelo sem apagar nem sobrescrever o que já existe.</li><li>Se o limite do plano acabou, espere a hora que o programa mostrou e mande de novo.</li></ol></dd></div></dl></div><div class="caso larga"><h4>O Obsidian não mostra as pastas</h4><dl><div><dt>O que você vê</dt><dd>O Obsidian abre, mas a coluna da esquerda está vazia ou só tem &quot;Boas-vindas&quot;, e o Claude disse que criou tudo.</dd></div><div><dt>Causa provável</dt><dd>O Obsidian abriu outra pasta como cofre, e não a mesma em que o Claude trabalhou.</dd></div><div><dt>O que fazer</dt><dd><ol><li>No Obsidian, clique no nome do cofre no canto de baixo à esquerda e escolha <strong>Gerenciar cofres</strong>.</li><li>Escolha <strong>Abrir pasta como cofre</strong> e selecione a pasta <code>cerebro</code>, a mesma que está aberta no VS Code ou no app do Claude.</li><li>Pastas que começam com ponto (como <code>.claude</code>) não aparecem no Obsidian. É normal.</li></ol></dd></div></dl></div></div>
+    </div>
+  </article>
+</section>
+
 <section class="glossario" aria-labelledby="titulo-glossario">
   <h2 class="titulo-secao" id="titulo-glossario">Glossário, <span>para voltar quando precisar</span></h2>
   <dl>
@@ -2304,8 +2418,8 @@ Para cada uma:
         <ul>
           <li><strong>cofre-modelo:</strong> as pastas, painéis, modelos de nota, buscador e as permissões iniciais.</li>
           <li><strong>25 skills</strong>, até 16 ligadas no dia 1 e o resto na reserva.</li>
-          <li><strong>10 prompts</strong>, de 00 a 09, na ordem deste manual.</li>
-          <li><strong>21 modelos</strong>: RDO, FVS, ata, relatório semanal, orçamento, memorial, proposta por etapa e mais.</li>
+          <li><strong>10 prompts</strong>, numerados de 00 a 09: cada um aparece no manual na hora de usar.</li>
+          <li><strong>26 modelos</strong>: RDO, FVS, ata, relatório semanal, orçamento, memorial, proposta por etapa e mais.</li>
           <li><strong>Índice de normas e leis</strong>, com edição, grau de certeza e link oficial.</li>
           <li><strong>Instalador do sinapi-mcp</strong> para Mac e Windows, e os créditos de cada peça de fora.</li>
         </ul>
@@ -2321,7 +2435,7 @@ Para cada uma:
 </main>
 
 <footer class="fim-manual">
-  <img class="cena" src="assets/cenas/horizonte.webp" alt="" loading="lazy" decoding="async">
+  <img class="cena" src="assets/cenas/horizonte.webp" alt="" loading="lazy">
   <h2>Obrigado por chegar <b>até aqui</b>.</h2>
   <p>Que o seu cérebro de obra cresça junto com a sua carreira: obras bem registradas, projetos conferidos, decisões guardadas e mais tempo para o que só você sabe fazer. Boa trajetória.</p>
   <p>A <strong>Nasco Company</strong> é um laboratório de IA aplicada. Desenhamos assistentes, agentes e segundos cérebros para empresas e profissionais, o trabalho que o mercado chama de engenharia de prompt e de contexto. Este kit nasceu do segundo cérebro que usamos todos os dias e foi adaptado para a rotina de engenheiros e arquitetos.</p>
@@ -2355,7 +2469,7 @@ Para cada uma:
   var aviso=document.querySelector('.aviso-copia'),tempo;
   function avisar(t){aviso.textContent=t;aviso.classList.add('mostrar');clearTimeout(tempo);tempo=setTimeout(function(){aviso.classList.remove('mostrar')},1800)}
   function copiar(texto,botao){
-    var ok=function(){avisar('Copiado. Agora cole no Claude.');if(botao){botao.classList.add('feito');setTimeout(function(){botao.classList.remove('feito')},2000)}};
+    var ok=function(){avisar('Copiado');if(botao){botao.classList.add('feito');setTimeout(function(){botao.classList.remove('feito')},2000)}};
     if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(texto).then(ok,function(){reserva(texto)?ok():avisar('Não deu para copiar. Selecione o texto e copie.')})}
     else{reserva(texto)?ok():avisar('Não deu para copiar. Selecione o texto e copie.')}
   }
@@ -2363,8 +2477,9 @@ Para cada uma:
   document.querySelectorAll('[data-copiar]').forEach(function(b){b.addEventListener('click',function(){copiar(document.getElementById(b.dataset.copiar).textContent,b)})});
 
   var marcadores=document.querySelectorAll('.trilho-partes a'),rotulo=document.getElementById('parte-atual');
+  var nomes=['A IA e o Claude','O cérebro de obra','Responsabilidade técnica','Programa e segurança','Instalação','Entrevista e módulos','O dia a dia'];
   if('IntersectionObserver' in window){
-    var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var n=+e.target.dataset.parte;marcadores.forEach(function(m,i){if(i===n-1)m.setAttribute('aria-current','true');else m.removeAttribute('aria-current')});rotulo.textContent=String(n).padStart(2,'0')+' / 07'}})},{rootMargin:'-40% 0px -55% 0px'});
+    var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var n=+e.target.dataset.parte;marcadores.forEach(function(m,i){if(i===n-1)m.setAttribute('aria-current','true');else m.removeAttribute('aria-current')});rotulo.textContent='Parte '+n+' de 7: '+nomes[n-1]}})},{rootMargin:'-40% 0px -55% 0px'});
     document.querySelectorAll('[data-parte]').forEach(function(s){obs.observe(s)});
     document.querySelectorAll('.parte').forEach(function(s){var f=s.previousElementSibling;if(f&&f.dataset.parte){s.dataset.parte=f.dataset.parte;obs.observe(s)}});
   }
@@ -2402,10 +2517,27 @@ Para cada uma:
 <script>
 (function(){
   // Parte 5: escala os prints (desenhados em 720x450) e troca Mac ou Windows
-  function ajustar(t){var p=t.querySelector('.palco');t.style.setProperty('--s',t.clientWidth/((p&&p.offsetWidth)||720))}
+  function ajustar(t){if(t.classList.contains('ampliada')){t.style.setProperty('--s',1);return}var p=t.querySelector('.palco');t.style.setProperty('--s',t.clientWidth/((p&&p.offsetWidth)||720))}
   var telas=document.querySelectorAll('.tela-print');
   if('ResizeObserver' in window){var ro=new ResizeObserver(function(es){es.forEach(function(e){ajustar(e.target)})});telas.forEach(function(t){ro.observe(t)})}
   else{telas.forEach(ajustar);addEventListener('resize',function(){telas.forEach(ajustar)})}
+  // celular: toque amplia o print largo para o tamanho real, com rolagem para os lados
+  telas.forEach(function(t){
+    if(t.classList.contains('estreita')&&!t.classList.contains('cofre-pronto'))return;
+    var celular=window.matchMedia?matchMedia('(max-width:600px)'):null;
+    function preparar(){
+      if(celular&&celular.matches){t.classList.add('ampliavel');t.setAttribute('tabindex','0');t.setAttribute('role','button');t.setAttribute('aria-expanded',t.classList.contains('ampliada')?'true':'false');t.setAttribute('aria-label',t.classList.contains('ampliada')?'Reduzir a ilustração':'Ampliar a ilustração')}
+      else{t.classList.remove('ampliavel','ampliada');['tabindex','role','aria-expanded','aria-label'].forEach(function(a){t.removeAttribute(a)});ajustar(t)}
+    }
+    preparar();if(celular&&celular.addEventListener)celular.addEventListener('change',preparar);
+    function alternar(){
+      if(!(window.matchMedia&&matchMedia('(max-width:600px)').matches))return;
+      var abriu=t.classList.toggle('ampliada');t.setAttribute('aria-expanded',abriu?'true':'false');t.setAttribute('aria-label',abriu?'Reduzir a ilustração':'Ampliar a ilustração');
+      if(abriu)t.style.setProperty('--s',1);else ajustar(t);
+    }
+    t.addEventListener('click',alternar);
+    t.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();alternar()}});
+  });
   function escolher(so){
     document.body.dataset.so=so;
     document.querySelectorAll('[data-escolher-so]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.escolherSo===so?'true':'false')});
